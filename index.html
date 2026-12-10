@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ArchiveMiner · 代码智能体自进化与公开生物档案双盲发现观测台</title>
+<meta name="description" content="An interactive Recursive Self-Improvement observatory tracking generation-by-generation solver evolution, hypothesis falsification, Wake-Sleep skill crystallization, and 378 verified biological discoveries across 7 public multi-omics archives.">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>
+try {
+  var q = new URLSearchParams(location.search);
+  var t = q.get("theme") || localStorage.getItem("ram-theme") || "light";
+  if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+} catch (e) {}
+</script>
+</head>
+<body>
+<nav class="nav" id="top-nav">
+  <a class="wordmark" href="#/">
+    <img class="mark-img" src="logo.svg" alt="ArchiveMiner Logo" width="28" height="28">
+    <span>ArchiveMiner</span>
+    <span class="wordmark-tag">RSI</span>
+  </a>
+  <div class="nav-links" id="nav-links">
+    <a href="#/" data-route="overview" data-i18n="nav_overview">自进化总览</a>
+    <a href="#/evolution" data-route="evolution" data-i18n="nav_evolution">睡眠复利</a>
+    <a href="#/discoveries" data-route="discoveries" data-i18n="nav_discoveries">未知发现库</a>
+    <a href="#/leaderboard" data-route="leaderboard" data-i18n="nav_leaderboard">五范式对比</a>
+    <a href="#/domains" data-route="domains" data-i18n="nav_domains">生物领域</a>
+    <a href="#/runs" data-route="runs" data-i18n="nav_runs">世界回放</a>
+    <a href="#/guide" data-route="guide" data-i18n="nav_guide">协议与源码</a>
+  </div>
+  <button type="button" class="icon-btn menu-btn" id="menu-toggle" aria-label="Menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <button type="button" class="lang-pill" id="lang-toggle" title="Switch language">EN</button>
+  <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle theme" title="Toggle light / dark">
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.2M12 19.8V22M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2 12h2.2M19.8 12H22M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"/></svg>
+  </button>
+</nav>
+
+<main id="app-root">
+  <div class="run-loading"><span class="spin"></span><span>Loading ArchiveMiner Self-Evolution Observatory…</span></div>
+</main>
+
+<div class="drawer-host" id="domain-drawer-host" hidden>
+  <div class="drawer-scrim" id="domain-drawer-scrim"></div>
+  <aside class="drawer" id="domain-drawer" role="dialog" aria-modal="true" aria-label="Domain Detail"></aside>
+</div>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <a class="wordmark" href="#/">
+        <img class="mark-img" src="logo.svg" alt="" width="26" height="26">
+        <span>ArchiveMiner</span>
+        <span class="wordmark-tag">RSI</span>
+      </a>
+      <p data-i18n="footer_desc">面向代码智能体的公开多组学大档案递归自我改进（RSI）与双盲科学发现观测台：追踪每一代求解程序的假说提出、反证淘汰、代码跃迁、跨波次睡眠结晶与五关核验新发现。</p>
+      <div class="prov" id="footer-prov"></div>
+    </div>
+    <div>
+      <h5 data-i18n="footer_col_nav">观测台导航</h5>
+      <ul>
+        <li><a href="#/" data-i18n="nav_overview">自进化总览</a></li>
+        <li><a href="#/evolution" data-i18n="nav_evolution">睡眠复利</a></li>
+        <li><a href="#/discoveries" data-i18n="nav_discoveries">未知发现库</a></li>
+        <li><a href="#/leaderboard" data-i18n="nav_leaderboard">五范式对比</a></li>
+        <li><a href="#/domains" data-i18n="nav_domains">生物领域</a></li>
+        <li><a href="#/runs" data-i18n="nav_runs">世界回放</a></li>
+        <li><a href="#/guide" data-i18n="nav_guide">协议与源码</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5 data-i18n="footer_col_domains">七大生物档案领域</h5>
+      <ul>
+        <li><a href="#/domains?open=open_ptm">D6 · Open-Modification Proteomics</a></li>
+        <li><a href="#/domains?open=noncoding_circuit">D7 · Non-Coding 3D Chromatin Circuits</a></li>
+        <li><a href="#/domains?open=riboswitch_operon">D5 · Bacterial Riboswitch Operons</a></li>
+        <li><a href="#/domains?open=cryptic_neoantigen">D4 · Cryptic Splice HLA-I Neoantigens</a></li>
+        <li><a href="#/domains?open=metagenome_sorf">D3 · Metagenomic Dark-Matter sORFs</a></li>
+        <li><a href="#/domains?open=sc_tumor_rna">D2 · scRNA Tumor Neo-Transcripts</a></li>
+        <li><a href="#/domains?open=bgc_ms">D1 · BGC-MS Metabolomics</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5 data-i18n="footer_col_protocol">自进化与反证契约</h5>
+      <ul>
+        <li><a href="#/guide?role=author">Dual-Side Zero-Overlap Split</a></li>
+        <li><a href="#/guide?role=climb_verifier">Open-Slot Blind FDR &lt;= 5% Guardrail</a></li>
+        <li><a href="#/guide?role=discovery_verifier">5-Gate Dual-Null q &lt;= 0.05 Falsification</a></li>
+        <li><a href="#/evolution">Gated Wake-Sleep Skill Crystallization</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
