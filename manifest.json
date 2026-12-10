@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-12-10T12:42:26Z",
+  "ui": "3ec82b5d05fbdf09",
+  "domains_count": 7,
+  "arms_count": 5,
+  "paired_runs_count": 35,
+  "ablation_runs_count": 6,
+  "total_worlds_count": 48,
+  "discoveries_count": 378,
+  "arms": [
+    "5-Role Unseen + Wake-Sleep (Ours)",
+    "B3 · AIDE Tree Search",
+    "B0 · Single-Agent (No-RSI)",
+    "B2 · MAP-Elites Evolution",
+    "B1 · Ungated Wake-Sleep"
+  ],
+  "index_sha256": "c22933966082d2bb66e738cbee5018be3e3a339ac0a79c1db4a5d32dcc6c2ec2"
+}

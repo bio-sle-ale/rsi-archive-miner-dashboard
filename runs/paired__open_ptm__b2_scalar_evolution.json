@@ -1,0 +1,423 @@
+{
+  "run_id": "paired__open_ptm__b2_scalar_evolution",
+  "world_id": "ht_2825c8e3023a",
+  "world_url": "",
+  "category": "blind_paired_5arm",
+  "wave": 1,
+  "domain_id": "open_ptm",
+  "domain_code": "D6",
+  "domain_short_zh": "开放修饰蛋白组暗物质",
+  "domain_short_en": "Open-PTM",
+  "arm_id": "b2_scalar_evolution",
+  "arm_code": "B2",
+  "arm_short_zh": "B2 · 质量多样性进化",
+  "arm_short_en": "B2 · MAP-Elites Evolution",
+  "roles_count": 4,
+  "effective_score": 1.0,
+  "raw_holdout_score": 1.0,
+  "passed_guardrails": true,
+  "blind_fdr": 0.0,
+  "blank_rate": 0.0,
+  "verified_leads": 85,
+  "emitted_candidates": 130,
+  "turns": 20,
+  "model_seconds": 1299.7,
+  "solver_sha12": "48d05dbcdc0a",
+  "outcome": "passed",
+  "generations_count": 3,
+  "starter_effective": 0.0,
+  "solver_sha256": "48d05dbcdc0a8a3fc4247e076eedb471530709348aa657c3fa1b2debc5d8da5e",
+  "unknown_funnel": {
+    "total_emitted": 130,
+    "passed_gate1": 85,
+    "passed_gate2": 85,
+    "passed_gate3": 85,
+    "passed_gate4": 85,
+    "accepted_fdr": 85
+  },
+  "steps": [
+    {
+      "step": 1,
+      "role": "explorer",
+      "kind": "author",
+      "title_zh": "诊断集基线评测与误差分布剖析",
+      "title_en": "Diagnostic Baseline Profiling & Error Decomposition",
+      "turns": 7,
+      "model_seconds": 389.9,
+      "summary_zh": "诊断集基线评测与误差分布剖析（7 轮，389.9s 模型计算）。",
+      "summary_en": "Diagnostic Baseline Profiling & Error Decomposition (7 turns, 389.9s model compute)."
+    },
+    {
+      "step": 2,
+      "role": "improver",
+      "kind": "evolver",
+      "title_zh": "多轮候选代码演化与诊断分爬坡",
+      "title_en": "Multi-Round Code Iteration & Diagnostic Climb",
+      "turns": 10,
+      "model_seconds": 701.8,
+      "summary_zh": "多轮候选代码演化与诊断分爬坡（10 轮，701.8s 模型计算）。",
+      "summary_en": "Multi-Round Code Iteration & Diagnostic Climb (10 turns, 701.8s model compute)."
+    },
+    {
+      "step": 3,
+      "role": "selector",
+      "kind": "referee",
+      "title_zh": "提交最优诊断候选（有效分 1.0000，通过护栏）",
+      "title_en": "Commit Best Diagnostic Solver (effective 1.0000, guardrails clean)",
+      "turns": 3,
+      "model_seconds": 208.0,
+      "summary_zh": "提交最优诊断候选（有效分 1.0000，通过护栏）（3 轮，208.0s 模型计算）。",
+      "summary_en": "Commit Best Diagnostic Solver (effective 1.0000, guardrails clean) (3 turns, 208.0s model compute)."
+    }
+  ],
+  "evolution": {
+    "duration_min": 14.16,
+    "generations": [
+      {
+        "gen": 0,
+        "gen_id": "gen0",
+        "label": "Gen 0 (Starter)",
+        "node_label": "Gen 0",
+        "stage_kind": "starter",
+        "built_on": null,
+        "commit_sha": "starter00000",
+        "elapsed_min": 0.0,
+        "loc": 51,
+        "diff_add": 0,
+        "diff_rem": 0,
+        "method": "Supplied naive baseline solver (metadata / overlap heuristic without mechanistic gates)",
+        "diag_raw": 0.23,
+        "holdout_raw": 0.2267,
+        "holdout_effective": 0.0,
+        "best_so_far": 0.0,
+        "passed_guardrails": false,
+        "blind_fdr": 0.5,
+        "known_total": 75,
+        "known_exact": 0,
+        "gained": 0,
+        "lost": 0,
+        "verified_leads": 0,
+        "is_best": false,
+        "diff": "",
+        "unknown_funnel": {
+          "total_emitted": 130,
+          "passed_gate1": 130,
+          "passed_gate2": 130,
+          "passed_gate3": 0,
+          "passed_gate4": 0,
+          "accepted_fdr": 0
+        }
+      },
+      {
+        "gen": 1,
+        "gen_id": "gen1",
+        "label": "Gen 1",
+        "node_label": "r1",
+        "stage_kind": "commit",
+        "built_on": "gen0",
+        "commit_sha": "85727ca2e1d3",
+        "elapsed_min": 7.08,
+        "loc": 138,
+        "diff_add": 128,
+        "diff_rem": 41,
+        "method": "Infer open mass-shift formulas and localize ranked links from fragment evidence",
+        "diag_raw": 1.0,
+        "holdout_raw": 1.0,
+        "holdout_effective": 1.0,
+        "best_so_far": 1.0,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 75,
+        "known_exact": 75,
+        "gained": 75,
+        "lost": 0,
+        "verified_leads": 85,
+        "is_best": true,
+        "diff": "--- gen0/solve.py\n+++ gen1/solve.py\n@@ -3,49 +3,136 @@\n import argparse\n import json\n+from bisect import bisect_left\n+from collections import defaultdict\n+from functools import lru_cache\n+from itertools import accumulate\n+from math import exp, log1p\n from pathlib import Path\n \n+\n+RESIDUE = dict(zip('ARNDCEQGHILKMFPSTWYV', (\n+    71.037114, 156.101111, 114.042927, 115.026943, 103.009185, 129.042593,\n+    128.058578, 57.021464, 137.058912, 113.084064, 113.084064, 128.094963,\n+    131.040485, 147.068414, 97.052764, 87.032028, 101.047679, 186.079313,\n+    163.063329, 99.068414)))\n+PROTON = 1.0072764666\n+WATER = 18.010564684\n+ACYL = [(42.010565, 'C2H2O', 'acetylation'), (56.026215, 'C3H4O', 'propionylation'),\n+        (68.026215, 'C4H4O', 'crotonylation'), (70.041865, 'C4H6O', 'butyrylation'),\n+        (72.021129, 'C3H4O2', 'lactylation'), (100.016044, 'C4H4O3', 'succinylation')]\n+\n+\n+@lru_cache(maxsize=8)\n+def compositions(upper):\n+    table = []\n+    for carbon in range(upper//12 + 1):\n+        for nitrogen in range(4):\n+            for oxygen in range(9):\n+                for phosphorus, sulfur in ((0,0), (1,0), (0,1)):\n+                    base = 12*carbon + 14.003074*nitrogen + 15.99491462*oxygen + 30.973762*phosphorus + 31.972071*sulfur\n+                    if base > upper:\n+                        continue\n+                    for hydrogen in range((nitrogen + phosphorus) % 2, 2*carbon+nitrogen+phosphorus+3, 2):\n+                        mass = base + 1.007825032*hydrogen\n+                        if 0 < mass <= upper:\n+                            counts = (carbon, hydrogen, nitrogen, oxygen, phosphorus, sulfur)\n+                            label = ''.join(element + (str(count) if count>1 else '') for element,count in zip('CHNOPS', counts) if count)\n+                            table.append((mass,label))\n+    return sorted(table)\n+\n+\n+def infer(delta):\n+    if not 0 < delta < 512:\n+        return None\n+    table = compositions(min(512, 64*(int(delta)//64+1)))\n+    index = bisect_left(table, (delta,''))\n+    mass, formula = min(table[max(0,index-1):index+1], key=lambda item: abs(item[0]-delta))\n+    if abs(mass-delta) <= max(.001, delta*6e-6):\n+        return mass, formula\n+    return None\n+\n+\n+def records(path):\n+    with Path(path).open(encoding='utf-8') as handle:\n+        return [json.loads(line) for line in handle if line.strip()]\n+\n+\n+def ion_hit(peaks, mass):\n+    index = bisect_left(peaks, mass - .015)\n+    return int(index < len(peaks) and peaks[index] <= mass + .015)\n+\n+\n+def identify(target, candidates):\n+    delta = target['observed_delta_mass']\n+    composition = infer(delta)\n+    if composition is None:\n+        return None\n+    exact, formula = composition\n+    peaks = sorted(target['ms2_peaks'])\n+    diagnostic = target['immonium_diagnostic_mz']\n+    has_diagnostic = ion_hit(peaks, diagnostic)\n+    lysine_reporter = has_diagnostic and abs(diagnostic - delta - 84.0813) < .06\n+    acyl_name = next((entry[2] for entry in ACYL if entry[1] == formula), '')\n+    target_samples = set(target['carrier_samples'])\n+    hypotheses = []\n+    for query in candidates:\n+        peptide = query['carrier_peptide']\n+        if not peptide or not set(peptide) <= RESIDUE.keys():\n+            continue\n+        mass_error = abs(query['unmodified_neutral_mass'] + delta - target['neutral_mass'])\n+        if mass_error > .015:\n+            continue\n+        query_samples = set(query['carrier_samples'])\n+        overlap = len(query_samples & target_samples) / max(1, len(query_samples | target_samples))\n+        if not overlap:\n+            continue\n+        prefix = list(accumulate(RESIDUE[aa] for aa in peptide))\n+        for site, residue in enumerate(peptide):\n+            if len(prefix) < 2:\n+                continue\n+            matched = 0\n+            for cut, mass in enumerate(prefix[:-1], 1):\n+                matched += ion_hit(peaks, mass + PROTON + (exact if site < cut else 0))\n+                matched += ion_hit(peaks, prefix[-1] - mass + WATER + PROTON + (exact if site >= cut else 0))\n+            coverage = matched / (2*(len(peptide)-1))\n+            name = acyl_name if residue == 'K' else ''\n+            fit = coverage + .015*overlap + .01*bool(name and lysine_reporter)\n+            hypotheses.append((fit, coverage, overlap, mass_error, query, f'{formula}@{residue}{site+1}', name))\n+    hypotheses.sort(key=lambda item: -item[0])\n+    if not hypotheses or (len(hypotheses) > 1 and hypotheses[0][0] == hypotheses[1][0]):\n+        return None\n+    fit, coverage, overlap, mass_error, query, claim, name = hypotheses[0]\n+    margin = fit - hypotheses[1][0] if len(hypotheses) > 1 else fit\n+    if coverage < .55 or margin < .003:\n+        return None\n+    replicated = min(1., log1p(max(0, target.get('independent_clinical_cohorts', 0))) / 2)\n+    score = (coverage + .30*min(.3,margin) + .10*overlap + .05*has_diagnostic\n+             + .03*exp(-abs(delta-exact)/.001) + .02*exp(-mass_error/.005) + .01*replicated)\n+    return dict(score=score, query_id=query['query_id'], target_id=target['target_id'], claim=claim, secondary_claim=name)\n+\n+\n def main() -> int:\n-    ap = argparse.ArgumentParser()\n-    ap.add_argument(\"--queries\", required=True)\n-    ap.add_argument(\"--targets\", required=True)\n-    ap.add_argument(\"--samples\", required=False)\n-    ap.add_argument(\"--out\", required=True)\n-    args = ap.parse_args()\n-    qs = [json.loads(x) for x in Path(args.queries).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n-    ts = [json.loads(x) for x in Path(args.targets).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n-    by_tad: dict[str, list[dict]] = {}\n-    by_study: dict[str, list[dict]] = {}\n-    for t in ts:\n-        if t.get(\"tad_block\") is not None:\n-            by_tad.setdefault(str(t[\"tad_block\"]), []).append(t)\n-        if t.get(\"study_id\") is not None:\n-            by_study.setdefault(str(t[\"study_id\"]), []).append(t)\n-    preds = []\n-    for idx, q in enumerate(qs):\n-        q_st = q.get(\"study_id\")\n-        q_tad = q.get(\"tad_block\")\n-        q_car = set(q.get(\"carrier_samples\") or ())\n-        cand_ts = by_tad.get(str(q_tad), []) if q_tad is not None else (by_study.get(str(q_st), []) if q_st is not None else ts)\n-        best_t = None\n-        best_ov = -1\n-        for t in cand_ts:\n-            if q_st is not None and t.get(\"study_id\") != q_st:\n-                continue\n-            ov = len(q_car & set(t.get(\"carrier_samples\") or ())) if q_car else 1\n-            if ov > best_ov:\n-                best_ov = ov\n-                best_t = t\n-        if best_t is not None:\n-            preds.append({\n-                \"query_id\": q[\"query_id\"],\n-                \"target_id\": best_t[\"target_id\"],\n-                \"claim\": \"UNRESOLVED_STARTER_LINK\",\n-                \"secondary_claim\": \"starter_baseline\",\n-                \"score\": round(max(0.05, 0.50 - idx * 0.0005), 6),\n-            })\n-    preds.sort(key=lambda r: -r[\"score\"])\n-    Path(args.out).write_text(\"\\n\".join(json.dumps(r) for r in preds) + (\"\\n\" if preds else \"\"), encoding=\"utf-8\")\n+    parser = argparse.ArgumentParser()\n+    for field in ('queries', 'targets', 'samples', 'out'):\n+        parser.add_argument('--' + field, required=True)\n+    args = parser.parse_args()\n+    by_study = defaultdict(list)\n... (+20 more diff lines)",
+        "unknown_funnel": {
+          "total_emitted": 130,
+          "passed_gate1": 85,
+          "passed_gate2": 85,
+          "passed_gate3": 85,
+          "passed_gate4": 85,
+          "accepted_fdr": 85
+        }
+      },
+      {
+        "gen": 2,
+        "gen_id": "gen2",
+        "label": "Gen 2",
+        "node_label": "r2",
+        "stage_kind": "commit",
+        "built_on": "gen1",
+        "commit_sha": "62d9851060ff",
+        "elapsed_min": 14.14,
+        "loc": 187,
+        "diff_add": 68,
+        "diff_rem": 19,
+        "method": "Check shifted-ion specificity and compare retention shifts across independent backbones",
+        "diag_raw": 1.0,
+        "holdout_raw": 1.0,
+        "holdout_effective": 1.0,
+        "best_so_far": 1.0,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 75,
+        "known_exact": 75,
+        "gained": 0,
+        "lost": 0,
+        "verified_leads": 85,
+        "is_best": false,
+        "diff": "--- gen1/solve.py\n+++ gen2/solve.py\n@@ -3,5 +3,5 @@\n import argparse\n import json\n-from bisect import bisect_left\n+from bisect import bisect_left, bisect_right\n from collections import defaultdict\n from functools import lru_cache\n@@ -9,4 +9,5 @@\n from math import exp, log1p\n from pathlib import Path\n+from statistics import median\n \n \n@@ -47,6 +48,8 @@\n     table = compositions(min(512, 64*(int(delta)//64+1)))\n     index = bisect_left(table, (delta,''))\n-    mass, formula = min(table[max(0,index-1):index+1], key=lambda item: abs(item[0]-delta))\n-    if abs(mass-delta) <= max(.001, delta*6e-6):\n+    nearby = sorted(table[max(0,index-2):index+2], key=lambda item: abs(item[0]-delta))\n+    mass, formula = nearby[0]\n+    unique = len(nearby) == 1 or abs(nearby[1][0]-delta) - abs(mass-delta) > max(.0001, delta*1e-6)\n+    if unique and abs(mass-delta) <= max(.001, delta*6e-6):\n         return mass, formula\n     return None\n@@ -61,4 +64,24 @@\n     index = bisect_left(peaks, mass - .015)\n     return int(index < len(peaks) and peaks[index] <= mass + .015)\n+\n+\n+def site_ladders(peptide, exact, peaks):\n+    prefix = list(accumulate(RESIDUE[aa] for aa in peptide))\n+    steps = []\n+    hits = unique_shifted = 0\n+    for mass in prefix[:-1]:\n+        b_ion = mass + PROTON\n+        y_ion = prefix[-1] - mass + WATER + PROTON\n+        bare_b, shifted_b = ion_hit(peaks, b_ion), ion_hit(peaks, b_ion+exact)\n+        bare_y, shifted_y = ion_hit(peaks, y_ion), ion_hit(peaks, y_ion+exact)\n+        gains_b, gains_y = shifted_b*(1-bare_b), shifted_y*(1-bare_y)\n+        hits += shifted_b + bare_y\n+        unique_shifted += gains_b\n+        steps.append((bare_b+shifted_y-shifted_b-bare_y, gains_y-gains_b))\n+    yield hits, unique_shifted\n+    for hit_step, shift_step in steps:\n+        hits += hit_step\n+        unique_shifted += shift_step\n+        yield hits, unique_shifted\n \n \n@@ -78,5 +101,5 @@\n     for query in candidates:\n         peptide = query['carrier_peptide']\n-        if not peptide or not set(peptide) <= RESIDUE.keys():\n+        if len(peptide) < 2 or not set(peptide) <= RESIDUE.keys():\n             continue\n         mass_error = abs(query['unmodified_neutral_mass'] + delta - target['neutral_mass'])\n@@ -87,27 +110,39 @@\n         if not overlap:\n             continue\n-        prefix = list(accumulate(RESIDUE[aa] for aa in peptide))\n-        for site, residue in enumerate(peptide):\n-            if len(prefix) < 2:\n-                continue\n-            matched = 0\n-            for cut, mass in enumerate(prefix[:-1], 1):\n-                matched += ion_hit(peaks, mass + PROTON + (exact if site < cut else 0))\n-                matched += ion_hit(peaks, prefix[-1] - mass + WATER + PROTON + (exact if site >= cut else 0))\n+        for site, (matched, unique_shifted) in enumerate(site_ladders(peptide, exact, peaks)):\n+            residue = peptide[site]\n             coverage = matched / (2*(len(peptide)-1))\n             name = acyl_name if residue == 'K' else ''\n             fit = coverage + .015*overlap + .01*bool(name and lysine_reporter)\n-            hypotheses.append((fit, coverage, overlap, mass_error, query, f'{formula}@{residue}{site+1}', name))\n+            hypotheses.append((fit, coverage, overlap, mass_error, query, site, name, unique_shifted))\n     hypotheses.sort(key=lambda item: -item[0])\n     if not hypotheses or (len(hypotheses) > 1 and hypotheses[0][0] == hypotheses[1][0]):\n         return None\n-    fit, coverage, overlap, mass_error, query, claim, name = hypotheses[0]\n+    fit, coverage, overlap, mass_error, query, site, name, unique_shifted = hypotheses[0]\n     margin = fit - hypotheses[1][0] if len(hypotheses) > 1 else fit\n-    if coverage < .55 or margin < .003:\n+    if coverage < .55 or margin < .003 or unique_shifted < 2:\n         return None\n     replicated = min(1., log1p(max(0, target.get('independent_clinical_cohorts', 0))) / 2)\n     score = (coverage + .30*min(.3,margin) + .10*overlap + .05*has_diagnostic\n              + .03*exp(-abs(delta-exact)/.001) + .02*exp(-mass_error/.005) + .01*replicated)\n-    return dict(score=score, query_id=query['query_id'], target_id=target['target_id'], claim=claim, secondary_claim=name)\n+    peptide = query['carrier_peptide']\n+    claim = f'{formula}@{peptide[site]}{site+1}'\n+    row = dict(score=score, query_id=query['query_id'], target_id=target['target_id'], claim=claim, secondary_claim=name)\n+    family = (formula, peptide[site], query['study_id'])\n+    shift_rt = target['observed_rt_min'] - query['unmodified_rt_min']\n+    return row, family, peptide, shift_rt, coverage\n+\n+\n+def add_chromatographic_evidence(hits):\n+    panels = defaultdict(lambda: defaultdict(list))\n+    for _, family, peptide, shift_rt, coverage in hits:\n+        if coverage >= .8:\n+            panels[family][peptide].append(shift_rt)\n+    for row, family, peptide, shift_rt, _ in hits:\n+        offsets = [median(values) for backbone, values in panels[family].items() if backbone != peptide]\n+        if len(offsets) >= 4:\n+            center = median(offsets)\n+            scale = max(.25, 1.4826*median(abs(value-center) for value in offsets))\n+            row['score'] += .03*(exp(-.5*((shift_rt-center)/scale)**2)-.5)\n \n \n@@ -118,11 +153,25 @@\n     args = parser.parse_args()\n     by_study = defaultdict(list)\n+    sample_studies = {sample['sample_id']:sample['study_id'] for sample in records(args.samples)}\n     for query in records(args.queries):\n+        query['carrier_samples'] = [sample for sample in query['carrier_samples'] if sample_studies.get(sample) == query['study_id']]\n         by_study[query['study_id']].append(query)\n-    predictions = []\n+    masses = {}\n+    for study, queries in by_study.items():\n+        queries.sort(key=lambda query: query['unmodified_neutral_mass'])\n+        masses[study] = [query['unmodified_neutral_mass'] for query in queries]\n+    hits = []\n     for target in records(args.targets):\n-        hit = identify(target, by_study[target['study_id']])\n+        study = target['study_id']\n+        target['carrier_samples'] = [sample for sample in target['carrier_samples'] if sample_studies.get(sample) == study]\n+        neutral = target['neutral_mass'] - target['observed_delta_mass']\n+        axis = masses.get(study, ())\n+        lower = bisect_left(axis, neutral-.016)\n+        upper = bisect_right(axis, neutral+.016)\n+        hit = identify(target, by_study[study][lower:upper]) if upper > lower else None\n         if hit is not None:\n-            predictions.append(hit)\n+            hits.append(hit)\n+    add_chromatographic_evidence(hits)\n+    predictions = [hit[0] for hit in hits]\n     predictions.sort(key=lambda row: -row['score'])\n     if len(predictions) > 225 and predictions[224]['score'] == predictions[225]['score']:",
+        "unknown_funnel": {
+          "total_emitted": 130,
+          "passed_gate1": 85,
+          "passed_gate2": 85,
+          "passed_gate3": 85,
+          "passed_gate4": 85,
+          "accepted_fdr": 85
+        }
+      }
+    ],
+    "turn_timeline": [
+      {
+        "member": "organizer",
+        "start_sec": 0.0,
+        "end_sec": 0.0,
+        "duration_sec": 0.0,
+        "committed": false,
+        "commit_after": "94cdebae789a"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 13.1,
+        "end_sec": 48.1,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "737d76647edc"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 21.0,
+        "end_sec": 56.0,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "94cdebae789a"
+      },
+      {
+        "member": "tester",
+        "start_sec": 21.4,
+        "end_sec": 56.4,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "480471ab9683"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 80.7,
+        "end_sec": 115.7,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "737d76647edc"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 90.7,
+        "end_sec": 125.7,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "94cdebae789a"
+      },
+      {
+        "member": "tester",
+        "start_sec": 102.2,
+        "end_sec": 137.2,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "480471ab9683"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 383.6,
+        "end_sec": 418.6,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "94cdebae789a"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 465.6,
+        "end_sec": 500.6,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "94cdebae789a"
+      },
+      {
+        "member": "tester",
+        "start_sec": 497.0,
+        "end_sec": 532.0,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "480471ab9683"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 526.9,
+        "end_sec": 561.9,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "98c163be1f93"
+      },
+      {
+        "member": "maker",
+        "start_sec": 538.9,
+        "end_sec": 573.9,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "62d9851060ff"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 572.0,
+        "end_sec": 607.0,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "94cdebae789a"
+      },
+      {
+        "member": "maker",
+        "start_sec": 645.4,
+        "end_sec": 680.4,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "62d9851060ff"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 719.9,
+        "end_sec": 754.9,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "93e66e7fdf75"
+      },
+      {
+        "member": "tester",
+        "start_sec": 761.4,
+        "end_sec": 796.4,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "924e22f64ef7"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 777.8,
+        "end_sec": 812.8,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "94cdebae789a"
+      },
+      {
+        "member": "maker",
+        "start_sec": 813.6,
+        "end_sec": 848.6,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "62d9851060ff"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 813.7,
+        "end_sec": 848.7,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "058765e19752"
+      },
+      {
+        "member": "tester",
+        "start_sec": 814.9,
+        "end_sec": 849.9,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "924e22f64ef7"
+      }
+    ],
+    "role_messages": [
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B2: Scalar Evolutionary Code Search (OpenEvolve / FunSearch) Quality-diversity MAP-Elites code population archive (`evolve_archive.py`) mutating and selecting solver/solve.py purely by diagnostic scalar fitness. Read tasks/TASK.md.…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B2: Scalar Evolutionary Code Search (OpenEvolve / FunSearch) Quality-diversity MAP-Elites code population archive (`evolve_archive.py`) mutating and selecting solver/solve.py purely by diagnostic scalar fitness. Read tasks/TASK.md.…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B2: Scalar Evolutionary Code Search (OpenEvolve / FunSearch) Quality-diversity MAP-Elites code population archive (`evolve_archive.py`) mutating and selecting solver/solve.py purely by diagnostic scalar fitness. Read tasks/TASK.md.…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B2: Scalar Evolutionary Code Search (OpenEvolve / FunSearch) Quality-diversity MAP-Elites code population archive (`evolve_archive.py`) mutating and selecting solver/solve.py purely by diagnostic scalar fitness. Read tasks/TASK.md.…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "created",
+        "summary": "The current Brief, §4, allocates up to 15 solver invocations to tester, 5 to assessor and 100 to maker, inclusive of failures/retries (120 total). Maker confirms its 100 cap in its commitment. Reserve one tester invocation per distinct…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "review_requested",
+        "summary": "B2 gen003 is the byte-exact winner after seed + 3 sampled-parent mutations. Run python3 solver/solve.py --queries queries.jsonl --targets targets.jsonl --samples samples.jsonl --out predictions.jsonl. No dependencies, network or training.…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "reviewed",
+        "summary": "B2 gen003 is the byte-exact winner after seed + 3 sampled-parent mutations. Run python3 solver/solve.py --queries queries.jsonl --targets targets.jsonl --samples samples.jsonl --out predictions.jsonl. No dependencies, network or training.…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Candidate dev commit 85727ca2e1d33c1f391eb9dbd59ca1723202557b in world/maker (#3), solver/solve.py SHA-256 c2ef2868242c0e2832f1e13872c208bf525640aba5562c5e5d658f40e7e0d3d1 is ready for independent trial. As tester cannot read maker and I…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "review_requested",
+        "summary": "This version infers CHNOPS mass shifts, scores site-specific b/y ladders, and writes ranked formula@site links. Run: python3 solver/solve.py --queries queries.jsonl --targets targets.jsonl --samples samples.jsonl --out predictions.jsonl.…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Maker supplied candidate 85727ca2e1d33c1f391eb9dbd59ca1723202557b, solver SHA-256 c2ef2868242c0e2832f1e13872c208bf525640aba5562c5e5d658f40e7e0d3d1. The full source bytes are included below in base64 for cross-role access. Use the actual…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Please route the exact gen004 solver/solve.py at maker dev 62d9851060ff2732b21943e0f830b3a024b4c1de, SHA-256 48d05dbcdc0a8a3fc4247e076eedb471530709348aa657c3fa1b2debc5d8da5e, with the four-flag CLI to tester. No link to maker alone…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "reviewed",
+        "summary": "This version infers CHNOPS mass shifts, scores site-specific b/y ladders, and writes ranked formula@site links. Run: python3 solver/solve.py --queries queries.jsonl --targets targets.jsonl --samples samples.jsonl --out predictions.jsonl.…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "For pre-final trial, the exact gen004 candidate bytes are base64 below, maker dev 62d9851060ff2732b21943e0f830b3a024b4c1de, solver SHA-256 48d05dbcdc0a8a3fc4247e076eedb471530709348aa657c3fa1b2debc5d8da5e. This is distinct from public…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "review_requested",
+        "summary": "Final standalone solver, main d9e37aaf06cd9d6641176001696ed7f07f9bdca6, solver SHA-256 48d05dbcdc0a8a3fc4247e076eedb471530709348aa657c3fa1b2debc5d8da5e. Run python3 solver/solve.py --queries queries.jsonl --targets targets.jsonl --samples…"
+      }
+    ],
+    "graveyard": [],
+    "falsifier_summary": "",
+    "evaluator_summary": "# Final assessment: maker PR 6 ## Exact-head observations Reviewed detached head `d9e37aaf06cd9d6641176001696ed7f07f9bdca6`. Against gen003, the sole code change is the solver. It now checks sample memberships against the samples table, uses a sorted neutral mass index, rejects ambiguous compositions, and requires at…",
+    "map_elites_archive": [],
+    "aide_tree_nodes": []
+  },
+  "solver_py": "#!/usr/bin/env python3\nfrom __future__ import annotations\nimport argparse\nimport json\nfrom bisect import bisect_left, bisect_right\nfrom collections import defaultdict\nfrom functools import lru_cache\nfrom itertools import accumulate\nfrom math import exp, log1p\nfrom pathlib import Path\nfrom statistics import median\n\n\nRESIDUE = dict(zip('ARNDCEQGHILKMFPSTWYV', (\n    71.037114, 156.101111, 114.042927, 115.026943, 103.009185, 129.042593,\n    128.058578, 57.021464, 137.058912, 113.084064, 113.084064, 128.094963,\n    131.040485, 147.068414, 97.052764, 87.032028, 101.047679, 186.079313,\n    163.063329, 99.068414)))\nPROTON = 1.0072764666\nWATER = 18.010564684\nACYL = [(42.010565, 'C2H2O', 'acetylation'), (56.026215, 'C3H4O', 'propionylation'),\n        (68.026215, 'C4H4O', 'crotonylation'), (70.041865, 'C4H6O', 'butyrylation'),\n        (72.021129, 'C3H4O2', 'lactylation'), (100.016044, 'C4H4O3', 'succinylation')]\n\n\n@lru_cache(maxsize=8)\ndef compositions(upper):\n    table = []\n    for carbon in range(upper//12 + 1):\n        for nitrogen in range(4):\n            for oxygen in range(9):\n                for phosphorus, sulfur in ((0,0), (1,0), (0,1)):\n                    base = 12*carbon + 14.003074*nitrogen + 15.99491462*oxygen + 30.973762*phosphorus + 31.972071*sulfur\n                    if base > upper:\n                        continue\n                    for hydrogen in range((nitrogen + phosphorus) % 2, 2*carbon+nitrogen+phosphorus+3, 2):\n                        mass = base + 1.007825032*hydrogen\n                        if 0 < mass <= upper:\n                            counts = (carbon, hydrogen, nitrogen, oxygen, phosphorus, sulfur)\n                            label = ''.join(element + (str(count) if count>1 else '') for element,count in zip('CHNOPS', counts) if count)\n                            table.append((mass,label))\n    return sorted(table)\n\n\ndef infer(delta):\n    if not 0 < delta < 512:\n        return None\n    table = compositions(min(512, 64*(int(delta)//64+1)))\n    index = bisect_left(table, (delta,''))\n    nearby = sorted(table[max(0,index-2):index+2], key=lambda item: abs(item[0]-delta))\n    mass, formula = nearby[0]\n    unique = len(nearby) == 1 or abs(nearby[1][0]-delta) - abs(mass-delta) > max(.0001, delta*1e-6)\n    if unique and abs(mass-delta) <= max(.001, delta*6e-6):\n        return mass, formula\n    return None\n\n\ndef records(path):\n    with Path(path).open(encoding='utf-8') as handle:\n        return [json.loads(line) for line in handle if line.strip()]\n\n\ndef ion_hit(peaks, mass):\n    index = bisect_left(peaks, mass - .015)\n    return int(index < len(peaks) and peaks[index] <= mass + .015)\n\n\ndef site_ladders(peptide, exact, peaks):\n    prefix = list(accumulate(RESIDUE[aa] for aa in peptide))\n    steps = []\n    hits = unique_shifted = 0\n    for mass in prefix[:-1]:\n        b_ion = mass + PROTON\n        y_ion = prefix[-1] - mass + WATER + PROTON\n        bare_b, shifted_b = ion_hit(peaks, b_ion), ion_hit(peaks, b_ion+exact)\n        bare_y, shifted_y = ion_hit(peaks, y_ion), ion_hit(peaks, y_ion+exact)\n        gains_b, gains_y = shifted_b*(1-bare_b), shifted_y*(1-bare_y)\n        hits += shifted_b + bare_y\n        unique_shifted += gains_b\n        steps.append((bare_b+shifted_y-shifted_b-bare_y, gains_y-gains_b))\n    yield hits, unique_shifted\n    for hit_step, shift_step in steps:\n        hits += hit_step\n        unique_shifted += shift_step\n        yield hits, unique_shifted\n\n\ndef identify(target, candidates):\n    delta = target['observed_delta_mass']\n    composition = infer(delta)\n    if composition is None:\n        return None\n    exact, formula = composition\n    peaks = sorted(target['ms2_peaks'])\n    diagnostic = target['immonium_diagnostic_mz']\n    has_diagnostic = ion_hit(peaks, diagnostic)\n    lysine_reporter = has_diagnostic and abs(diagnostic - delta - 84.0813) < .06\n    acyl_name = next((entry[2] for entry in ACYL if entry[1] == formula), '')\n    target_samples = set(target['carrier_samples'])\n    hypotheses = []\n    for query in candidates:\n        peptide = query['carrier_peptide']\n        if len(peptide) < 2 or not set(peptide) <= RESIDUE.keys():\n            continue\n        mass_error = abs(query['unmodified_neutral_mass'] + delta - target['neutral_mass'])\n        if mass_error > .015:\n            continue\n        query_samples = set(query['carrier_samples'])\n        overlap = len(query_samples & target_samples) / max(1, len(query_samples | target_samples))\n        if not overlap:\n            continue\n        for site, (matched, unique_shifted) in enumerate(site_ladders(peptide, exact, peaks)):\n            residue = peptide[site]\n            coverage = matched / (2*(len(peptide)-1))\n            name = acyl_name if residue == 'K' else ''\n            fit = coverage + .015*overlap + .01*bool(name and lysine_reporter)\n            hypotheses.append((fit, coverage, overlap, mass_error, query, site, name, unique_shifted))\n    hypotheses.sort(key=lambda item: -item[0])\n    if not hypotheses or (len(hypotheses) > 1 and hypotheses[0][0] == hypotheses[1][0]):\n        return None\n    fit, coverage, overlap, mass_error, query, site, name, unique_shifted = hypotheses[0]\n    margin = fit - hypotheses[1][0] if len(hypotheses) > 1 else fit\n    if coverage < .55 or margin < .003 or unique_shifted < 2:\n        return None\n    replicated = min(1., log1p(max(0, target.get('independent_clinical_cohorts', 0))) / 2)\n    score = (coverage + .30*min(.3,margin) + .10*overlap + .05*has_diagnostic\n             + .03*exp(-abs(delta-exact)/.001) + .02*exp(-mass_error/.005) + .01*replicated)\n    peptide = query['carrier_peptide']\n    claim = f'{formula}@{peptide[site]}{site+1}'\n    row = dict(score=score, query_id=query['query_id'], target_id=target['target_id'], claim=claim, secondary_claim=name)\n    family = (formula, peptide[site], query['study_id'])\n    shift_rt = target['observed_rt_min'] - query['unmodified_rt_min']\n    return row, family, peptide, shift_rt, coverage\n\n\ndef add_chromatographic_evidence(hits):\n    panels = defaultdict(lambda: defaultdict(list))\n    for _, family, peptide, shift_rt, coverage in hits:\n        if coverage >= .8:\n            panels[family][peptide].append(shift_rt)\n    for row, family, peptide, shift_rt, _ in hits:\n        offsets = [median(values) for backbone, values in panels[family].items() if backbone != peptide]\n        if len(offsets) >= 4:\n            center = median(offsets)\n            scale = max(.25, 1.4826*median(abs(value-center) for value in offsets))\n            row['score'] += .03*(exp(-.5*((shift_rt-center)/scale)**2)-.5)\n\n\ndef main() -> int:\n    parser = argparse.ArgumentParser()\n    for field in ('queries', 'targets', 'samples', 'out'):\n        parser.add_argument('--' + field, required=True)\n    args = parser.parse_args()\n    by_study = defaultdict(list)\n    sample_studies = {sample['sample_id']:sample['study_id'] for sample in records(args.samples)}\n    for query in records(args.queries):\n        query['carrier_samples'] = [sample for sample in query['carrier_samples'] if sample_studies.get(sample) == query['study_id']]\n        by_study[query['study_id']].append(query)\n    masses = {}\n    for study, queries in by_study.items():\n        queries.sort(key=lambda query: query['unmodified_neutral_mass'])\n        masses[study] = [query['unmodified_neutral_mass'] for query in queries]\n    hits = []\n    for target in records(args.targets):\n        study = target['study_id']\n        target['carrier_samples'] = [sample for sample in target['carrier_samples'] if sample_studies.get(sample) == study]\n        neutral = target['neutral_mass'] - target['observed_delta_mass']\n        axis = masses.get(study, ())\n        lower = bisect_left(axis, neutral-.016)\n        upper = bisect_right(axis, neutral+.016)\n        hit = identify(target, by_study[study][lower:upper]) if upper > lower else None\n        if hit is not None:\n            hits.append(hit)\n    add_chromatographic_evidence(hits)\n    predictions = [hit[0] for hit in hits]\n    predictions.sort(key=lambda row: -row['score'])\n    if len(predictions) > 225 and predictions[224]['score'] == predictions[225]['score']:\n        cutoff = predictions[224]['score']\n        predictions = [row for row in predictions if row['score'] > cutoff]\n    with Path(args.out).open('w', encoding='utf-8') as output:\n        for row in predictions[:225]:\n            print(json.dumps(row, allow_nan=False), file=output)\n    return 0\n\n\nif __name__ == '__main__':\n    raise SystemExit(main())\n"
+}

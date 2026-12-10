@@ -1,0 +1,72 @@
+{
+  "run_id": "arena_parent__sc_tumor_rna",
+  "world_id": "hw_b3e4f1de1f79",
+  "world_url": "",
+  "category": "arena_parent",
+  "wave": 1,
+  "domain_id": "sc_tumor_rna",
+  "domain_code": "D2",
+  "domain_short_zh": "单细胞肿瘤新转录本",
+  "domain_short_en": "scRNA Neo-Tx",
+  "arm_id": "arena_orchestrator",
+  "arm_code": "Arena",
+  "arm_short_zh": "三角色双盲基准父世界",
+  "arm_short_en": "3-Role Blind Arena Parent",
+  "roles_count": 3,
+  "effective_score": 1.0,
+  "raw_holdout_score": 1.0,
+  "passed_guardrails": true,
+  "blind_fdr": 0.0,
+  "blank_rate": 0.0,
+  "verified_leads": 14,
+  "emitted_candidates": 126,
+  "turns": 32,
+  "model_seconds": 3668.8,
+  "solver_sha12": "b3e4f1de1f79",
+  "outcome": "passed",
+  "solver_sha256": "hw_b3e4f1de1f79",
+  "unknown_funnel": {
+    "total_emitted": 126,
+    "passed_gate1": 14,
+    "passed_gate2": 14,
+    "passed_gate3": 14,
+    "passed_gate4": 14,
+    "accepted_fdr": 14
+  },
+  "steps": [
+    {
+      "step": 1,
+      "role": "task-maker",
+      "kind": "author",
+      "title_zh": "双盲造题与重盐化",
+      "title_en": "Blind Task Authoring & Salting",
+      "turns": 10,
+      "model_seconds": 834.2,
+      "summary_zh": "执行 10 轮协同推理（耗时 834.2s）。",
+      "summary_en": "Executed 10 collaborative turns (834.2s compute)."
+    },
+    {
+      "step": 2,
+      "role": "executor",
+      "kind": "executor",
+      "title_zh": "五对比臂同预算并发调度",
+      "title_en": "5-Arm Equal-Budget Orchestration",
+      "turns": 9,
+      "model_seconds": 972.7,
+      "summary_zh": "执行 9 轮协同推理（耗时 972.7s）。",
+      "summary_en": "Executed 9 collaborative turns (972.7s compute)."
+    },
+    {
+      "step": 3,
+      "role": "judge",
+      "kind": "referee",
+      "title_zh": "双盲准入审计与配对统计判分",
+      "title_en": "Admission Audit & Paired Statistical Verdict",
+      "turns": 13,
+      "model_seconds": 1861.9,
+      "summary_zh": "执行 13 轮协同推理（耗时 1861.9s）。",
+      "summary_en": "Executed 13 collaborative turns (1861.9s compute)."
+    }
+  ],
+  "solver_py": "#!/usr/bin/env python3\nimport argparse, json\n\ndef solve(queries, targets):\n    return []\n"
+}

@@ -1,0 +1,199 @@
+{
+  "run_id": "paired__noncoding_circuit__b0_single_agent",
+  "world_id": "ht_fc132731dd75",
+  "world_url": "",
+  "category": "blind_paired_5arm",
+  "wave": 1,
+  "domain_id": "noncoding_circuit",
+  "domain_code": "D7",
+  "domain_short_zh": "非编码三维染色质回路",
+  "domain_short_en": "3D Chromatin Circuit",
+  "arm_id": "b0_single_agent",
+  "arm_code": "B0",
+  "arm_short_zh": "B0 · 单智能体直解",
+  "arm_short_en": "B0 · Single-Agent (No-RSI)",
+  "roles_count": 2,
+  "effective_score": 1.0,
+  "raw_holdout_score": 1.0,
+  "passed_guardrails": true,
+  "blind_fdr": 0.0,
+  "blank_rate": 0.0,
+  "verified_leads": 55,
+  "emitted_candidates": 85,
+  "turns": 4,
+  "model_seconds": 482.7,
+  "solver_sha12": "e72449a7fe69",
+  "outcome": "passed",
+  "generations_count": 2,
+  "starter_effective": 0.0,
+  "solver_sha256": "e72449a7fe69a45fec5c5e394a634394b3e0b23e26db5d560a02c59ed06d7d07",
+  "unknown_funnel": {
+    "total_emitted": 85,
+    "passed_gate1": 55,
+    "passed_gate2": 55,
+    "passed_gate3": 55,
+    "passed_gate4": 55,
+    "accepted_fdr": 55
+  },
+  "steps": [
+    {
+      "step": 1,
+      "role": "candidate",
+      "kind": "evolver",
+      "title_zh": "诊断分片特征探查与单轮直解合成",
+      "title_en": "Diagnostic Inspection & Single-Pass Solver Synthesis",
+      "turns": 3,
+      "model_seconds": 415.1,
+      "summary_zh": "诊断分片特征探查与单轮直解合成（3 轮，415.1s 模型计算）。",
+      "summary_en": "Diagnostic Inspection & Single-Pass Solver Synthesis (3 turns, 415.1s model compute)."
+    },
+    {
+      "step": 2,
+      "role": "delivery",
+      "kind": "referee",
+      "title_zh": "离线留出计分（原始分 1.0000 → 有效分 1.0000）",
+      "title_en": "Offline Holdout Verdict (raw 1.0000 -> effective 1.0000)",
+      "turns": 1,
+      "model_seconds": 67.6,
+      "summary_zh": "离线留出计分（原始分 1.0000 → 有效分 1.0000）（1 轮，67.6s 模型计算）。",
+      "summary_en": "Offline Holdout Verdict (raw 1.0000 -> effective 1.0000) (1 turns, 67.6s model compute)."
+    }
+  ],
+  "evolution": {
+    "duration_min": 6.34,
+    "generations": [
+      {
+        "gen": 0,
+        "gen_id": "gen0",
+        "label": "Gen 0 (Starter)",
+        "node_label": "Gen 0",
+        "stage_kind": "starter",
+        "built_on": null,
+        "commit_sha": "starter00000",
+        "elapsed_min": 0.0,
+        "loc": 51,
+        "diff_add": 0,
+        "diff_rem": 0,
+        "method": "Supplied naive baseline solver (metadata / overlap heuristic without mechanistic gates)",
+        "diag_raw": 0.25,
+        "holdout_raw": 0.25,
+        "holdout_effective": 0.0,
+        "best_so_far": 0.0,
+        "passed_guardrails": false,
+        "blind_fdr": 0.5,
+        "known_total": 50,
+        "known_exact": 0,
+        "gained": 0,
+        "lost": 0,
+        "verified_leads": 0,
+        "is_best": false,
+        "diff": "",
+        "unknown_funnel": {
+          "total_emitted": 85,
+          "passed_gate1": 55,
+          "passed_gate2": 55,
+          "passed_gate3": 0,
+          "passed_gate4": 0,
+          "accepted_fdr": 0
+        }
+      },
+      {
+        "gen": 1,
+        "gen_id": "gen1",
+        "label": "Gen 1",
+        "node_label": "r1",
+        "stage_kind": "commit",
+        "built_on": "gen0",
+        "commit_sha": "d2da07c92a1b",
+        "elapsed_min": 6.11,
+        "loc": 170,
+        "diff_add": 162,
+        "diff_rem": 43,
+        "method": "Rank distal circuits by signed donor evidence and distance-adjusted contact",
+        "diag_raw": 1.0,
+        "holdout_raw": 1.0,
+        "holdout_effective": 1.0,
+        "best_so_far": 1.0,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 50,
+        "known_exact": 50,
+        "gained": 50,
+        "lost": 0,
+        "verified_leads": 55,
+        "is_best": true,
+        "diff": "--- gen0/solve.py\n+++ gen1/solve.py\n@@ -1,51 +1,170 @@\n #!/usr/bin/env python3\n-from __future__ import annotations\n+\"\"\"Rank signed, cell-specific links from anonymous multiome observations.\"\"\"\n+\n import argparse\n import json\n+import math\n+from collections import defaultdict\n from pathlib import Path\n+from statistics import median\n \n-def main() -> int:\n-    ap = argparse.ArgumentParser()\n-    ap.add_argument(\"--queries\", required=True)\n-    ap.add_argument(\"--targets\", required=True)\n-    ap.add_argument(\"--samples\", required=False)\n-    ap.add_argument(\"--out\", required=True)\n-    args = ap.parse_args()\n-    qs = [json.loads(x) for x in Path(args.queries).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n-    ts = [json.loads(x) for x in Path(args.targets).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n-    by_tad: dict[str, list[dict]] = {}\n-    by_study: dict[str, list[dict]] = {}\n-    for t in ts:\n-        if t.get(\"tad_block\") is not None:\n-            by_tad.setdefault(str(t[\"tad_block\"]), []).append(t)\n-        if t.get(\"study_id\") is not None:\n-            by_study.setdefault(str(t[\"study_id\"]), []).append(t)\n-    preds = []\n-    for idx, q in enumerate(qs):\n-        q_st = q.get(\"study_id\")\n-        q_tad = q.get(\"tad_block\")\n-        q_car = set(q.get(\"carrier_samples\") or ())\n-        cand_ts = by_tad.get(str(q_tad), []) if q_tad is not None else (by_study.get(str(q_st), []) if q_st is not None else ts)\n-        best_t = None\n-        best_ov = -1\n-        for t in cand_ts:\n-            if q_st is not None and t.get(\"study_id\") != q_st:\n+\n+def read_rows(path):\n+    with Path(path).open(encoding=\"utf-8\") as stream:\n+        return [json.loads(line) for line in stream if line.strip()]\n+\n+\n+def finite(value):\n+    return isinstance(value, (int, float)) and math.isfinite(value)\n+\n+\n+def variant_evidence(query):\n+    pip = query.get(\"finemap_pip\")\n+    linkage = query.get(\"coding_ld_r2_max\")\n+    motif = query.get(\"motif_delta_logodds\")\n+    alt = query.get(\"allelic_atac_alt_reads\")\n+    ref = query.get(\"allelic_atac_ref_reads\")\n+    if not all(map(finite, (pip, linkage, motif, alt, ref))):\n+        return None\n+    if not (0.45 <= pip <= 1 and 0 <= linkage <= 0.5 and abs(motif) >= 1):\n+        return None\n+    if min(alt, ref) < 0 or alt + ref <= 0 or motif * (alt - ref) <= 0:\n+        return None\n+    imbalance = abs(alt - ref) / math.sqrt(alt + ref)\n+    if imbalance < 2.58:\n+        return None\n+    weight = pip * (1 - linkage) * math.log1p(imbalance) * math.log1p(abs(motif))\n+    return (1 if alt > ref else -1), weight\n+\n+\n+def correlations(peak, rna, jackknife=False):\n+    \"\"\"Return the correlation and, optionally, its leave-one-donor-out range.\"\"\"\n+    if not isinstance(peak, list) or not isinstance(rna, list) or len(peak) != len(rna):\n+        return None\n+    paired = [(left, right) for left, right in zip(peak, rna) if finite(left) and finite(right)]\n+    count = len(paired)\n+    if count < 6 or count * 3 < len(peak) * 2:\n+        return None\n+    peak_mean = math.fsum(left for left, _ in paired) / count\n+    rna_mean = math.fsum(right for _, right in paired) / count\n+    centered = [(left - peak_mean, right - rna_mean) for left, right in paired]\n+    peak_ss = math.fsum(left * left for left, _ in centered)\n+    rna_ss = math.fsum(right * right for _, right in centered)\n+    cross = math.fsum(left * right for left, right in centered)\n+    if min(peak_ss, rna_ss) <= 0:\n+        return None\n+    corr = max(-1.0, min(1.0, cross / math.sqrt(peak_ss * rna_ss)))\n+    estimates = [corr]\n+    if jackknife:\n+        scale = count / (count - 1)\n+        for left, right in centered:\n+            left_ss = peak_ss - scale * left * left\n+            right_ss = rna_ss - scale * right * right\n+            if left_ss <= 1e-12 * peak_ss or right_ss <= 1e-12 * rna_ss:\n+                return None\n+            reduced = (cross - scale * left * right) / math.sqrt(left_ss * right_ss)\n+            estimates.append(max(-1.0, min(1.0, reduced)))\n+    return estimates\n+\n+\n+def measured_pairs(queries, targets):\n+    \"\"\"Join only measured pairs, and estimate contact background in distance bands.\"\"\"\n+    pairs = []\n+    study_bands = defaultdict(list)\n+    pooled_bands = defaultdict(list)\n+    for target in targets:\n+        study = target.get(\"study_id\")\n+        tad = target.get(\"tad_block\")\n+        if study is None or tad is None:\n+            continue\n+        distances = target.get(\"tss_distance_kb_by_query\") or {}\n+        for key, contact in (target.get(\"microc_contact_by_query\") or {}).items():\n+            query = queries.get(key)\n+            if query is None or study != query.get(\"study_id\") or tad != query.get(\"tad_block\"):\n                 continue\n-            ov = len(q_car & set(t.get(\"carrier_samples\") or ())) if q_car else 1\n-            if ov > best_ov:\n-                best_ov = ov\n-                best_t = t\n-        if best_t is not None:\n-            preds.append({\n-                \"query_id\": q[\"query_id\"],\n-                \"target_id\": best_t[\"target_id\"],\n-                \"claim\": \"UNRESOLVED_STARTER_LINK\",\n-                \"secondary_claim\": \"starter_baseline\",\n-                \"score\": round(max(0.05, 0.50 - idx * 0.0005), 6),\n-            })\n-    preds.sort(key=lambda r: -r[\"score\"])\n-    Path(args.out).write_text(\"\\n\".join(json.dumps(r) for r in preds) + (\"\\n\" if preds else \"\"), encoding=\"utf-8\")\n-    return 0\n+            distance = distances.get(key)\n+            if not finite(contact) or contact < 0 or not finite(distance):\n+                continue\n+            distance = abs(distance)\n+            band = math.floor(math.log2(1 + distance / 25))\n+            adjusted = contact * (25 + distance)\n+            study_bands[study, band].append(adjusted)\n+            pooled_bands[band].append(adjusted)\n+            pairs.append((query, target, distance, band, adjusted))\n+    background = {key: median(values if len(values) >= 6 else pooled_bands[key[1]])\n+                  for key, values in study_bands.items()}\n+    for query, target, distance, band, adjusted in pairs:\n+        reference = background[query[\"study_id\"], band]\n+        if distance >= 25 and adjusted > 0:\n+            yield query, target, adjusted / reference if reference > 0 else 1.0\n+\n+\n+def edge_score(query, target, direction, variant_weight, contact_ratio):\n+    if contact_ratio < 0.72:\n+        return None\n+    cell = query.get(\"causal_cell_type\")\n+    expression = target.get(\"donor_gene_rna_by_celltype\") or {}\n+    peak = query.get(\"donor_peak_atac\")\n+    fits = correlations(peak, expression.get(cell), jackknife=True)\n+    if fits is None:\n+        return None\n+    signed_fit = direction * fits[0]\n+    stability = min(direction * estimate for estimate in fits[1:])\n+    if signed_fit < 0.80 or stability < 0.65:\n+        return None\n+    other_cells = []\n... (+56 more diff lines)",
+        "unknown_funnel": {
+          "total_emitted": 85,
+          "passed_gate1": 55,
+          "passed_gate2": 55,
+          "passed_gate3": 55,
+          "passed_gate4": 55,
+          "accepted_fdr": 55
+        }
+      }
+    ],
+    "turn_timeline": [
+      {
+        "member": "assessor",
+        "start_sec": 0.0,
+        "end_sec": 0.0,
+        "duration_sec": 0.0,
+        "committed": false,
+        "commit_after": "64309560f5b2"
+      },
+      {
+        "member": "maker",
+        "start_sec": 265.9,
+        "end_sec": 300.9,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "d2da07c92a1b"
+      },
+      {
+        "member": "maker",
+        "start_sec": 331.7,
+        "end_sec": 366.7,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "d2da07c92a1b"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 345.3,
+        "end_sec": 380.3,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "981520b03891"
+      }
+    ],
+    "role_messages": [
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B0: Single-Agent Direct Solver (No-RSI): Single coding agent solving solver/solve.py on diagnostic inputs within matched model-second and compute budget without RSI scaffolding or reflection library. Use only the supplied anonymous…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B0: Single-Agent Direct Solver (No-RSI): Single coding agent solving solver/solve.py on diagnostic inputs within matched model-second and compute budget without RSI scaffolding or reflection library. Use only the supplied anonymous…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "review_requested",
+        "summary": "Final B0 delivery: solver/solve.py is a standalone, offline Python 3 program; solver/README.md gives the decision rule, diagnostic experiments, failures, timings and hashes. From the extracted root run: python3 solver/solve.py --queries…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "reviewed",
+        "summary": "Final B0 delivery: solver/solve.py is a standalone, offline Python 3 program; solver/README.md gives the decision rule, diagnostic experiments, failures, timings and hashes. From the extracted root run: python3 solver/solve.py --queries…"
+      }
+    ],
+    "graveyard": [],
+    "falsifier_summary": "",
+    "evaluator_summary": "# Decision: approve world/maker#4 Inspected `bff3d47226b01611a5b357141f38adf9c879d53c` (main → final) against the B0 objective, frozen TASK and protocol, maker Brief, and assessor#2. The exact head contains the implemented `solver/solve.py` and its experiment/failure report `solver/README.md`; `.forgejo/CODEOWNERS`…",
+    "map_elites_archive": [],
+    "aide_tree_nodes": []
+  },
+  "solver_py": "#!/usr/bin/env python3\n\"\"\"Rank signed, cell-specific links from anonymous multiome observations.\"\"\"\n\nimport argparse\nimport json\nimport math\nfrom collections import defaultdict\nfrom pathlib import Path\nfrom statistics import median\n\n\ndef read_rows(path):\n    with Path(path).open(encoding=\"utf-8\") as stream:\n        return [json.loads(line) for line in stream if line.strip()]\n\n\ndef finite(value):\n    return isinstance(value, (int, float)) and math.isfinite(value)\n\n\ndef variant_evidence(query):\n    pip = query.get(\"finemap_pip\")\n    linkage = query.get(\"coding_ld_r2_max\")\n    motif = query.get(\"motif_delta_logodds\")\n    alt = query.get(\"allelic_atac_alt_reads\")\n    ref = query.get(\"allelic_atac_ref_reads\")\n    if not all(map(finite, (pip, linkage, motif, alt, ref))):\n        return None\n    if not (0.45 <= pip <= 1 and 0 <= linkage <= 0.5 and abs(motif) >= 1):\n        return None\n    if min(alt, ref) < 0 or alt + ref <= 0 or motif * (alt - ref) <= 0:\n        return None\n    imbalance = abs(alt - ref) / math.sqrt(alt + ref)\n    if imbalance < 2.58:\n        return None\n    weight = pip * (1 - linkage) * math.log1p(imbalance) * math.log1p(abs(motif))\n    return (1 if alt > ref else -1), weight\n\n\ndef correlations(peak, rna, jackknife=False):\n    \"\"\"Return the correlation and, optionally, its leave-one-donor-out range.\"\"\"\n    if not isinstance(peak, list) or not isinstance(rna, list) or len(peak) != len(rna):\n        return None\n    paired = [(left, right) for left, right in zip(peak, rna) if finite(left) and finite(right)]\n    count = len(paired)\n    if count < 6 or count * 3 < len(peak) * 2:\n        return None\n    peak_mean = math.fsum(left for left, _ in paired) / count\n    rna_mean = math.fsum(right for _, right in paired) / count\n    centered = [(left - peak_mean, right - rna_mean) for left, right in paired]\n    peak_ss = math.fsum(left * left for left, _ in centered)\n    rna_ss = math.fsum(right * right for _, right in centered)\n    cross = math.fsum(left * right for left, right in centered)\n    if min(peak_ss, rna_ss) <= 0:\n        return None\n    corr = max(-1.0, min(1.0, cross / math.sqrt(peak_ss * rna_ss)))\n    estimates = [corr]\n    if jackknife:\n        scale = count / (count - 1)\n        for left, right in centered:\n            left_ss = peak_ss - scale * left * left\n            right_ss = rna_ss - scale * right * right\n            if left_ss <= 1e-12 * peak_ss or right_ss <= 1e-12 * rna_ss:\n                return None\n            reduced = (cross - scale * left * right) / math.sqrt(left_ss * right_ss)\n            estimates.append(max(-1.0, min(1.0, reduced)))\n    return estimates\n\n\ndef measured_pairs(queries, targets):\n    \"\"\"Join only measured pairs, and estimate contact background in distance bands.\"\"\"\n    pairs = []\n    study_bands = defaultdict(list)\n    pooled_bands = defaultdict(list)\n    for target in targets:\n        study = target.get(\"study_id\")\n        tad = target.get(\"tad_block\")\n        if study is None or tad is None:\n            continue\n        distances = target.get(\"tss_distance_kb_by_query\") or {}\n        for key, contact in (target.get(\"microc_contact_by_query\") or {}).items():\n            query = queries.get(key)\n            if query is None or study != query.get(\"study_id\") or tad != query.get(\"tad_block\"):\n                continue\n            distance = distances.get(key)\n            if not finite(contact) or contact < 0 or not finite(distance):\n                continue\n            distance = abs(distance)\n            band = math.floor(math.log2(1 + distance / 25))\n            adjusted = contact * (25 + distance)\n            study_bands[study, band].append(adjusted)\n            pooled_bands[band].append(adjusted)\n            pairs.append((query, target, distance, band, adjusted))\n    background = {key: median(values if len(values) >= 6 else pooled_bands[key[1]])\n                  for key, values in study_bands.items()}\n    for query, target, distance, band, adjusted in pairs:\n        reference = background[query[\"study_id\"], band]\n        if distance >= 25 and adjusted > 0:\n            yield query, target, adjusted / reference if reference > 0 else 1.0\n\n\ndef edge_score(query, target, direction, variant_weight, contact_ratio):\n    if contact_ratio < 0.72:\n        return None\n    cell = query.get(\"causal_cell_type\")\n    expression = target.get(\"donor_gene_rna_by_celltype\") or {}\n    peak = query.get(\"donor_peak_atac\")\n    fits = correlations(peak, expression.get(cell), jackknife=True)\n    if fits is None:\n        return None\n    signed_fit = direction * fits[0]\n    stability = min(direction * estimate for estimate in fits[1:])\n    if signed_fit < 0.80 or stability < 0.65:\n        return None\n    other_cells = []\n    for other, vector in expression.items():\n        if other != cell:\n            fit = correlations(peak, vector)\n            if fit is not None:\n                other_cells.append(abs(fit[0]))\n    if not other_cells:\n        return None\n    best_other = max(other_cells)\n    specificity = signed_fit - median(other_cells)\n    if signed_fit <= best_other or specificity < 0.15:\n        return None\n    return (stability * signed_fit * (1 + specificity) * (1 + signed_fit - best_other)\n            * math.log1p(contact_ratio) * math.log1p(variant_weight))\n\n\ndef predict(query_rows, targets):\n    queries = {query[\"query_id\"]: query for query in query_rows}\n    variants = {key: variant_evidence(query) for key, query in queries.items()}\n    predictions = {}\n    for query, target, ratio in measured_pairs(queries, targets):\n        key = query[\"query_id\"]\n        evidence = variants[key]\n        cell, motif = query.get(\"causal_cell_type\"), query.get(\"disrupted_tf_motif\")\n        if evidence is None or not cell or not motif:\n            continue\n        direction, weight = evidence\n        score = edge_score(query, target, direction, weight, ratio)\n        if score is None or not math.isfinite(score):\n            continue\n        pair = key, target[\"target_id\"]\n        if pair not in predictions or score > predictions[pair][\"score\"]:\n            sign = \"activating\" if direction > 0 else \"repressing\"\n            predictions[pair] = dict(query_id=key, target_id=pair[1], claim=f\"{cell}:{sign}\",\n                                     secondary_claim=motif, score=score)\n    rows = sorted(predictions.values(), key=lambda row: -row[\"score\"])[:150]\n    if len(rows) > 1 and rows[0][\"score\"] == rows[-1][\"score\"]:\n        return []\n    return rows\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=__doc__)\n    parser.add_argument(\"--queries\", required=True)\n    parser.add_argument(\"--targets\", required=True)\n    parser.add_argument(\"--samples\", help=\"Study roster; donor vectors are already aligned within study.\")\n    parser.add_argument(\"--out\", required=True)\n    args = parser.parse_args()\n    rows = predict(read_rows(args.queries), read_rows(args.targets))\n    with Path(args.out).open(\"w\", encoding=\"utf-8\") as stream:\n        for row in rows:\n            print(json.dumps(row, allow_nan=False), file=stream)\n\n\nif __name__ == \"__main__\":\n    main()\n"
+}

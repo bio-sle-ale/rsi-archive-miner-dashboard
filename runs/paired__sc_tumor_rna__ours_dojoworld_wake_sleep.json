@@ -1,0 +1,613 @@
+{
+  "run_id": "paired__sc_tumor_rna__ours_dojoworld_wake_sleep",
+  "world_id": "dw_561e8b52e996",
+  "world_url": "",
+  "category": "blind_paired_5arm",
+  "wave": 1,
+  "domain_id": "sc_tumor_rna",
+  "domain_code": "D2",
+  "domain_short_zh": "单细胞肿瘤新转录本",
+  "domain_short_en": "scRNA Neo-Tx",
+  "arm_id": "ours_dojoworld_wake_sleep",
+  "arm_code": "Ours",
+  "arm_short_zh": "五岗屏障 + 睡眠结晶 (Ours)",
+  "arm_short_en": "5-Role Unseen + Wake-Sleep (Ours)",
+  "roles_count": 5,
+  "effective_score": 1.0,
+  "raw_holdout_score": 1.0,
+  "passed_guardrails": true,
+  "blind_fdr": 0.0,
+  "blank_rate": 0.0,
+  "verified_leads": 3,
+  "emitted_candidates": 27,
+  "turns": 40,
+  "model_seconds": 2228.6,
+  "solver_sha12": "cceee50c486a",
+  "outcome": "passed",
+  "generations_count": 3,
+  "starter_effective": 0.0,
+  "solver_sha256": "cceee50c486a59f31a82368d918a5bff7908368d0ddb80473ada4a1084100178",
+  "unknown_funnel": {
+    "total_emitted": 27,
+    "passed_gate1": 27,
+    "passed_gate2": 27,
+    "passed_gate3": 3,
+    "passed_gate4": 3,
+    "accepted_fdr": 3
+  },
+  "steps": [
+    {
+      "step": 1,
+      "role": "task-setter",
+      "kind": "author",
+      "title_zh": "双侧隔离建题与特征校验",
+      "title_en": "Dual-Side Packaging & Schema Verification",
+      "turns": 6,
+      "model_seconds": 468.0,
+      "summary_zh": "双侧隔离建题与特征校验（6 轮，468.0s 模型计算）。",
+      "summary_en": "Dual-Side Packaging & Schema Verification (6 turns, 468.0s model compute)."
+    },
+    {
+      "step": 2,
+      "role": "evolver",
+      "kind": "evolver",
+      "title_zh": "假设驱动求解演化与诱饵排伪",
+      "title_en": "Hypothesis-Driven Solver Evolution & Decoy Pruning",
+      "turns": 11,
+      "model_seconds": 757.7,
+      "summary_zh": "假设驱动求解演化与诱饵排伪（11 轮，757.7s 模型计算）。",
+      "summary_en": "Hypothesis-Driven Solver Evolution & Decoy Pruning (11 turns, 757.7s model compute)."
+    },
+    {
+      "step": 3,
+      "role": "evaluator",
+      "kind": "evaluator",
+      "title_zh": "双向隐身留出盲评与扰动锁定",
+      "title_en": "Unseen Holdout Audit & Perturbation Lock",
+      "turns": 8,
+      "model_seconds": 423.4,
+      "summary_zh": "双向隐身留出盲评与扰动锁定（8 轮，423.4s 模型计算）。",
+      "summary_en": "Unseen Holdout Audit & Perturbation Lock (8 turns, 423.4s model compute)."
+    },
+    {
+      "step": 4,
+      "role": "falsifier",
+      "kind": "falsifier",
+      "title_zh": "单次开盒五关证伪（留存 3 条线索）",
+      "title_en": "One-Shot 5-Gate Falsification (3 leads verified)",
+      "turns": 7,
+      "model_seconds": 334.3,
+      "summary_zh": "单次开盒五关证伪（留存 3 条线索）（7 轮，334.3s 模型计算）。",
+      "summary_en": "One-Shot 5-Gate Falsification (3 leads verified) (7 turns, 334.3s model compute)."
+    },
+    {
+      "step": 5,
+      "role": "referee",
+      "kind": "referee",
+      "title_zh": "零信任护栏复核（有效分 1.0000，FDR 0.0000）",
+      "title_en": "Zero-Trust Guardrail Sign-Off (score 1.0000, FDR 0.0000)",
+      "turns": 8,
+      "model_seconds": 245.1,
+      "summary_zh": "零信任护栏复核（有效分 1.0000，FDR 0.0000）（8 轮，245.1s 模型计算）。",
+      "summary_en": "Zero-Trust Guardrail Sign-Off (score 1.0000, FDR 0.0000) (8 turns, 245.1s model compute)."
+    }
+  ],
+  "evolution": {
+    "duration_min": 42.05,
+    "generations": [
+      {
+        "gen": 0,
+        "gen_id": "gen0",
+        "label": "Gen 0 (Starter)",
+        "node_label": "Gen 0",
+        "stage_kind": "starter",
+        "built_on": null,
+        "commit_sha": "dd331e262d3a",
+        "elapsed_min": 0.0,
+        "loc": 51,
+        "diff_add": 0,
+        "diff_rem": 0,
+        "method": "Pin the unchanged frozen starter as the diagnostic reference",
+        "diag_raw": 0.0455,
+        "holdout_raw": 0.0417,
+        "holdout_effective": 0.0,
+        "best_so_far": 0.0,
+        "passed_guardrails": false,
+        "blind_fdr": 0.3333,
+        "known_total": 6,
+        "known_exact": 0,
+        "gained": 0,
+        "lost": 0,
+        "verified_leads": 0,
+        "is_best": false,
+        "diff": "",
+        "unknown_funnel": {
+          "total_emitted": 12,
+          "passed_gate1": 12,
+          "passed_gate2": 12,
+          "passed_gate3": 0,
+          "passed_gate4": 0,
+          "accepted_fdr": 0
+        }
+      },
+      {
+        "gen": 1,
+        "gen_id": "gen1",
+        "label": "Gen 1",
+        "node_label": "r1",
+        "stage_kind": "commit",
+        "built_on": "gen0",
+        "commit_sha": "6e2727c51315",
+        "elapsed_min": 21.02,
+        "loc": 137,
+        "diff_add": 131,
+        "diff_rem": 45,
+        "method": "Require within-sample enrichment and an unbranched read-supported assembly",
+        "diag_raw": 1.0,
+        "holdout_raw": 1.0,
+        "holdout_effective": 1.0,
+        "best_so_far": 1.0,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 6,
+        "known_exact": 6,
+        "gained": 6,
+        "lost": 0,
+        "verified_leads": 3,
+        "is_best": true,
+        "diff": "--- gen0/solve.py\n+++ gen1/solve.py\n@@ -1,51 +1,137 @@\n #!/usr/bin/env python3\n-from __future__ import annotations\n+\"\"\"Rank assembled read buckets by within-sample malignant-cell enrichment.\"\"\"\n+\n import argparse\n import json\n-from pathlib import Path\n+import math\n+import re\n+from collections import Counter, defaultdict\n \n-def main() -> int:\n-    ap = argparse.ArgumentParser()\n-    ap.add_argument(\"--queries\", required=True)\n-    ap.add_argument(\"--targets\", required=True)\n-    ap.add_argument(\"--samples\", required=False)\n-    ap.add_argument(\"--out\", required=True)\n-    args = ap.parse_args()\n-    qs = [json.loads(x) for x in Path(args.queries).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n-    ts = [json.loads(x) for x in Path(args.targets).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n-    by_tad: dict[str, list[dict]] = {}\n-    by_study: dict[str, list[dict]] = {}\n-    for t in ts:\n-        if t.get(\"tad_block\") is not None:\n-            by_tad.setdefault(str(t[\"tad_block\"]), []).append(t)\n-        if t.get(\"study_id\") is not None:\n-            by_study.setdefault(str(t[\"study_id\"]), []).append(t)\n-    preds = []\n-    for idx, q in enumerate(qs):\n-        q_st = q.get(\"study_id\")\n-        q_tad = q.get(\"tad_block\")\n-        q_car = set(q.get(\"carrier_samples\") or ())\n-        cand_ts = by_tad.get(str(q_tad), []) if q_tad is not None else (by_study.get(str(q_st), []) if q_st is not None else ts)\n-        best_t = None\n-        best_ov = -1\n-        for t in cand_ts:\n-            if q_st is not None and t.get(\"study_id\") != q_st:\n+\n+COMPLEMENT = str.maketrans('ACGT', 'TGCA')\n+WORD = 21\n+\n+\n+def reverse(sequence):\n+    return sequence.translate(COMPLEMENT)[::-1]\n+\n+\n+def unitig(reads):\n+    forward = Counter()\n+    owner = {}\n+    sequences = {part for read in reads for part in re.findall('[ACGT]+', read.upper()) if len(part) >= WORD}\n+    for read in sorted(sequences):\n+        key = min(read, reverse(read))\n+        for start in range(len(read) - WORD + 1):\n+            word = read[start:start + WORD]\n+            forward[word] += 1\n+            for oriented in (word, reverse(word)):\n+                if oriented not in owner:\n+                    owner[oriented] = key\n+                elif owner[oriented] != key:\n+                    owner[oriented] = None\n+    successors = defaultdict(list)\n+    predecessors = Counter()\n+    for word in owner:\n+        successors[word[:-1]].append(word)\n+        predecessors[word[1:]] += 1\n+\n+    best = ''\n+    best_quality = ()\n+    for source, edges in successors.items():\n+        if predecessors[source] == 1 and len(edges) == 1:\n+            continue\n+        for edge in edges:\n+            path = [edge]\n+            end = edge[1:]\n+            while predecessors[end] == 1 and len(successors.get(end, ())) == 1:\n+                following = successors[end][0]\n+                path.append(following)\n+                end = following[1:]\n+            if end == source or len(path) + WORD - 1 < 48:\n                 continue\n-            ov = len(q_car & set(t.get(\"carrier_samples\") or ())) if q_car else 1\n-            if ov > best_ov:\n-                best_ov = ov\n-                best_t = t\n-        if best_t is not None:\n-            preds.append({\n-                \"query_id\": q[\"query_id\"],\n-                \"target_id\": best_t[\"target_id\"],\n-                \"claim\": \"UNRESOLVED_STARTER_LINK\",\n-                \"secondary_claim\": \"starter_baseline\",\n-                \"score\": round(max(0.05, 0.50 - idx * 0.0005), 6),\n-            })\n-    preds.sort(key=lambda r: -r[\"score\"])\n-    Path(args.out).write_text(\"\\n\".join(json.dumps(r) for r in preds) + (\"\\n\" if preds else \"\"), encoding=\"utf-8\")\n-    return 0\n+            origins = {owner[word] for word in path}\n+            if None not in origins and len(origins) == 1:\n+                continue\n+            sequence = source + ''.join(word[-1] for word in path)\n+            quality = (len(sequence), sum(forward[word] for word in path), sequence)\n+            if quality > best_quality:\n+                best, best_quality = sequence, quality\n+    return best\n \n-if __name__ == \"__main__\":\n-    raise SystemExit(main())\n+\n+def enrichment(strata, positive):\n+    total = hits = 0\n+    expected = odds_num = odds_den = 0.0\n+    for sample, malignant, benign in strata:\n+        cells = positive.get(sample, ())\n+        tumor_hits = len(malignant.intersection(cells))\n+        other_hits = len(benign.intersection(cells))\n+        size = len(malignant) + len(benign)\n+        draws = tumor_hits + other_hits\n+        total += draws\n+        hits += tumor_hits\n+        expected += draws * (len(malignant) / size)\n+        odds_num += tumor_hits * (len(benign) - other_hits) / size\n+        odds_den += other_hits * (len(malignant) - tumor_hits) / size\n+    if not (expected > 0 and hits > expected and odds_num > 2 * odds_den):\n+        return 0.0\n+    evidence = hits * math.log(hits / expected)\n+    if hits < total:\n+        evidence += (total - hits) * math.log((total - hits) / (total - expected))\n+    return evidence\n+\n+\n+def read_rows(path):\n+    with open(path, encoding='utf-8') as stream:\n+        return [json.loads(line) for line in stream if line.strip()]\n+\n+\n+def solve(queries, targets, samples):\n+    cells = {}\n+    for sample in samples:\n+        key = tuple(sample[field] for field in ('sample_id', 'study_id', 'cancer_group_id', 'platform'))\n+        malignant, benign = set(sample['malignant_cells']), set(sample['benign_cells'])\n+        malignant, benign = malignant - benign, benign - malignant\n+        if malignant and benign:\n+            cells[key] = (key[0], malignant, benign)\n+    groups = defaultdict(list)\n+    for target in targets:\n+        for group in set(target['cancer_group_ids']):\n+            groups[target['study_id'], group].append(target)\n+    assemblies = {}\n+    predictions = []\n+    for query in queries:\n+        study, group, platform = (query[field] for field in ('study_id', 'cancer_group_id', 'platform'))\n+        keys = [(sample, study, group, platform) for sample in sorted(set(query['sample_ids']))]\n+        strata = [cells[key] for key in keys if key in cells]\n+        buckets = groups[study, group]\n+        if not buckets or not strata:\n+            continue\n+        multiplicity = math.log(len(buckets))\n+        for target in buckets:\n... (+25 more diff lines)",
+        "unknown_funnel": {
+          "total_emitted": 27,
+          "passed_gate1": 27,
+          "passed_gate2": 27,
+          "passed_gate3": 3,
+          "passed_gate4": 3,
+          "accepted_fdr": 3
+        }
+      },
+      {
+        "gen": 2,
+        "gen_id": "gen2",
+        "label": "Gen 2",
+        "node_label": "r2",
+        "stage_kind": "commit",
+        "built_on": "gen1",
+        "commit_sha": "5a6caaf0d789",
+        "elapsed_min": 42.05,
+        "loc": 70,
+        "diff_add": 58,
+        "diff_rem": 125,
+        "method": "Merge pull request 'Correct fixture attribution and make evidence replay portable' (#6) from candidate-portable-records into main",
+        "diag_raw": 0.0,
+        "holdout_raw": 1.0,
+        "holdout_effective": 1.0,
+        "best_so_far": 1.0,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 6,
+        "known_exact": 0,
+        "gained": 0,
+        "lost": 6,
+        "verified_leads": 3,
+        "is_best": false,
+        "diff": "--- gen1/solve.py\n+++ gen2/solve.py\n@@ -1,137 +1,70 @@\n-#!/usr/bin/env python3\n-\"\"\"Rank assembled read buckets by within-sample malignant-cell enrichment.\"\"\"\n+\"\"\"Run one immutable solver on a released diagnostic pool; never overwrite a run.\"\"\"\n \n import argparse\n+import hashlib\n import json\n-import math\n-import re\n-from collections import Counter, defaultdict\n+import os\n+import platform\n+import subprocess\n+import sys\n+import tempfile\n+import time\n+from pathlib import Path\n \n \n-COMPLEMENT = str.maketrans('ACGT', 'TGCA')\n-WORD = 21\n-\n-\n-def reverse(sequence):\n-    return sequence.translate(COMPLEMENT)[::-1]\n-\n-\n-def unitig(reads):\n-    forward = Counter()\n-    owner = {}\n-    sequences = {part for read in reads for part in re.findall('[ACGT]+', read.upper()) if len(part) >= WORD}\n-    for read in sorted(sequences):\n-        key = min(read, reverse(read))\n-        for start in range(len(read) - WORD + 1):\n-            word = read[start:start + WORD]\n-            forward[word] += 1\n-            for oriented in (word, reverse(word)):\n-                if oriented not in owner:\n-                    owner[oriented] = key\n-                elif owner[oriented] != key:\n-                    owner[oriented] = None\n-    successors = defaultdict(list)\n-    predecessors = Counter()\n-    for word in owner:\n-        successors[word[:-1]].append(word)\n-        predecessors[word[1:]] += 1\n-\n-    best = ''\n-    best_quality = ()\n-    for source, edges in successors.items():\n-        if predecessors[source] == 1 and len(edges) == 1:\n-            continue\n-        for edge in edges:\n-            path = [edge]\n-            end = edge[1:]\n-            while predecessors[end] == 1 and len(successors.get(end, ())) == 1:\n-                following = successors[end][0]\n-                path.append(following)\n-                end = following[1:]\n-            if end == source or len(path) + WORD - 1 < 48:\n-                continue\n-            origins = {owner[word] for word in path}\n-            if None not in origins and len(origins) == 1:\n-                continue\n-            sequence = source + ''.join(word[-1] for word in path)\n-            quality = (len(sequence), sum(forward[word] for word in path), sequence)\n-            if quality > best_quality:\n-                best, best_quality = sequence, quality\n-    return best\n-\n-\n-def enrichment(strata, positive):\n-    total = hits = 0\n-    expected = odds_num = odds_den = 0.0\n-    for sample, malignant, benign in strata:\n-        cells = positive.get(sample, ())\n-        tumor_hits = len(malignant.intersection(cells))\n-        other_hits = len(benign.intersection(cells))\n-        size = len(malignant) + len(benign)\n-        draws = tumor_hits + other_hits\n-        total += draws\n-        hits += tumor_hits\n-        expected += draws * (len(malignant) / size)\n-        odds_num += tumor_hits * (len(benign) - other_hits) / size\n-        odds_den += other_hits * (len(malignant) - tumor_hits) / size\n-    if not (expected > 0 and hits > expected and odds_num > 2 * odds_den):\n-        return 0.0\n-    evidence = hits * math.log(hits / expected)\n-    if hits < total:\n-        evidence += (total - hits) * math.log((total - hits) / (total - expected))\n-    return evidence\n-\n-\n-def read_rows(path):\n-    with open(path, encoding='utf-8') as stream:\n-        return [json.loads(line) for line in stream if line.strip()]\n-\n-\n-def solve(queries, targets, samples):\n-    cells = {}\n-    for sample in samples:\n-        key = tuple(sample[field] for field in ('sample_id', 'study_id', 'cancer_group_id', 'platform'))\n-        malignant, benign = set(sample['malignant_cells']), set(sample['benign_cells'])\n-        malignant, benign = malignant - benign, benign - malignant\n-        if malignant and benign:\n-            cells[key] = (key[0], malignant, benign)\n-    groups = defaultdict(list)\n-    for target in targets:\n-        for group in set(target['cancer_group_ids']):\n-            groups[target['study_id'], group].append(target)\n-    assemblies = {}\n-    predictions = []\n-    for query in queries:\n-        study, group, platform = (query[field] for field in ('study_id', 'cancer_group_id', 'platform'))\n-        keys = [(sample, study, group, platform) for sample in sorted(set(query['sample_ids']))]\n-        strata = [cells[key] for key in keys if key in cells]\n-        buckets = groups[study, group]\n-        if not buckets or not strata:\n-            continue\n-        multiplicity = math.log(len(buckets))\n-        for target in buckets:\n-            score = enrichment(strata, target['sample_positive_cells']) - multiplicity\n-            if score < -math.log(0.02):\n-                continue\n-            ident = target['target_id']\n-            if ident not in assemblies:\n-                assemblies[ident] = unitig(target['reads'])\n-            if assemblies[ident]:\n-                predictions.append(dict(query_id=query['query_id'], target_id=ident,\n-                                        claim=assemblies[ident], secondary_claim='', score=score))\n-    return sorted(predictions, key=lambda row: (-row['score'], row['query_id'], row['target_id']))\n+def digest(data):\n+    return hashlib.sha256(data).hexdigest()\n \n \n def main():\n     parser = argparse.ArgumentParser(description=__doc__)\n-    for name in ('queries', 'targets', 'samples', 'out'):\n-        parser.add_argument('--' + name, required=True)\n+    parser.add_argument(\"--commit\", required=True)\n+    parser.add_argument(\"--pool\", required=True, type=Path)\n+    parser.add_argument(\"--release\", required=True)\n+    parser.add_argument(\"--run-dir\", required=True, type=Path)\n+    parser.add_argument(\"--turn\", required=True)\n     args = parser.parse_args()\n-    predictions = solve(read_rows(args.queries), read_rows(args.targets), read_rows(args.samples))\n-    with open(args.out, 'w', encoding='utf-8') as output:\n-        for row in predictions:\n-            output.write(json.dumps(row, allow_nan=False) + '\\n')\n+    commit = subprocess.check_output(\n+        [\"git\", \"rev-parse\", \"--verify\", args.commit + \"^{commit}\"], text=True\n+    ).strip()\n+    source = subprocess.check_output([\"git\", \"show\", f\"{commit}:solver/solve.py\"])\n+    files = {name: args.pool / f\"{name}.jsonl\" for name in (\"queries\", \"targets\", \"samples\")}\n+    hashes = {path.name: digest(path.read_bytes()) for path in files.values()}\n+    args.run_dir.mkdir(parents=True, exist_ok=False)\n+    out = args.run_dir / \"predictions.jsonl\"\n... (+38 more diff lines)",
+        "unknown_funnel": {
+          "total_emitted": 0,
+          "passed_gate1": 0,
+          "passed_gate2": 0,
+          "passed_gate3": 0,
+          "passed_gate4": 0,
+          "accepted_fdr": 0
+        }
+      }
+    ],
+    "turn_timeline": [
+      {
+        "member": "falsifier",
+        "start_sec": 0.0,
+        "end_sec": 33.8,
+        "duration_sec": 33.8,
+        "committed": false,
+        "commit_after": "b07f08d43bc3"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 0.0,
+        "end_sec": 0.0,
+        "duration_sec": 0.0,
+        "committed": true,
+        "commit_after": "d94a1d22af49"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 0.0,
+        "end_sec": 14.7,
+        "duration_sec": 14.7,
+        "committed": true,
+        "commit_after": "dd331e262d3a"
+      },
+      {
+        "member": "referee",
+        "start_sec": 15.6,
+        "end_sec": 50.6,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "8ef6504271da"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 67.6,
+        "end_sec": 102.6,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "d94a1d22af49"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 73.8,
+        "end_sec": 108.8,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "dd331e262d3a"
+      },
+      {
+        "member": "falsifier",
+        "start_sec": 82.3,
+        "end_sec": 117.3,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "b07f08d43bc3"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 150.3,
+        "end_sec": 185.3,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "d94a1d22af49"
+      },
+      {
+        "member": "referee",
+        "start_sec": 151.0,
+        "end_sec": 186.0,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "8ef6504271da"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 196.0,
+        "end_sec": 231.0,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "1d81f7db1436"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 423.5,
+        "end_sec": 458.5,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "d94a1d22af49"
+      },
+      {
+        "member": "task-setter",
+        "start_sec": 466.2,
+        "end_sec": 501.2,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "7a7f1150932e"
+      },
+      {
+        "member": "referee",
+        "start_sec": 467.6,
+        "end_sec": 502.6,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "8ef6504271da"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 520.5,
+        "end_sec": 555.5,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "0729a41ce51c"
+      },
+      {
+        "member": "task-setter",
+        "start_sec": 584.8,
+        "end_sec": 619.8,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "7a7f1150932e"
+      },
+      {
+        "member": "task-setter",
+        "start_sec": 1793.7,
+        "end_sec": 1828.7,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "9fc9a725708d"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 1803.7,
+        "end_sec": 1838.7,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "e22b557e4781"
+      },
+      {
+        "member": "task-setter",
+        "start_sec": 1848.2,
+        "end_sec": 1883.2,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "9fc9a725708d"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 1856.7,
+        "end_sec": 1891.7,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "e22b557e4781"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 1930.1,
+        "end_sec": 1965.1,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "0729a41ce51c"
+      },
+      {
+        "member": "task-setter",
+        "start_sec": 1933.0,
+        "end_sec": 1968.0,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "9fc9a725708d"
+      },
+      {
+        "member": "falsifier",
+        "start_sec": 1951.2,
+        "end_sec": 1986.2,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "b07f08d43bc3"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 1968.2,
+        "end_sec": 2003.2,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "6ea62911cdc2"
+      },
+      {
+        "member": "falsifier",
+        "start_sec": 2009.9,
+        "end_sec": 2044.9,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "b07f08d43bc3"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 2036.6,
+        "end_sec": 2071.6,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "6ea62911cdc2"
+      },
+      {
+        "member": "referee",
+        "start_sec": 2038.7,
+        "end_sec": 2073.7,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "8ef6504271da"
+      },
+      {
+        "member": "falsifier",
+        "start_sec": 2076.8,
+        "end_sec": 2111.8,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "b07f08d43bc3"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 2102.7,
+        "end_sec": 2137.7,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "1fa426f608e1"
+      },
+      {
+        "member": "referee",
+        "start_sec": 2119.2,
+        "end_sec": 2154.2,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "8ef6504271da"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 2169.3,
+        "end_sec": 2204.3,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "6ea62911cdc2"
+      },
+      {
+        "member": "falsifier",
+        "start_sec": 2172.7,
+        "end_sec": 2207.7,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "b07f08d43bc3"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 2187.7,
+        "end_sec": 2222.7,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "1fa426f608e1"
+      },
+      {
+        "member": "referee",
+        "start_sec": 2242.0,
+        "end_sec": 2277.0,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "8ef6504271da"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 2256.4,
+        "end_sec": 2291.4,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "1fa426f608e1"
+      },
+      {
+        "member": "task-setter",
+        "start_sec": 2316.6,
+        "end_sec": 2351.6,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "8aaff2eb7417"
+      },
+      {
+        "member": "task-setter",
+        "start_sec": 2398.6,
+        "end_sec": 2433.6,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "85d77a8698fb"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 2432.1,
+        "end_sec": 2467.1,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "700611cf7781"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 2485.0,
+        "end_sec": 2520.0,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "700611cf7781"
+      },
+      {
+        "member": "task-setter",
+        "start_sec": 2485.8,
+        "end_sec": 2520.8,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "85d77a8698fb"
+      },
+      {
+        "member": "falsifier",
+        "start_sec": 2487.3,
+        "end_sec": 2522.3,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "b07f08d43bc3"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 2487.8,
+        "end_sec": 2522.8,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "1fa426f608e1"
+      }
+    ],
+    "role_messages": [
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Ours: Five-Role DojoWorld + Gated Wake-Sleep Five-role DojoWorld with unseen barriers, grounded Wake-Sleep diagnostic tool/graveyard crystallization for evolver, one-way held-out diode, and 1-shot 5-gate cross-archive falsification. #…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Ours: Five-Role DojoWorld + Gated Wake-Sleep Five-role DojoWorld with unseen barriers, grounded Wake-Sleep diagnostic tool/graveyard crystallization for evolver, one-way held-out diode, and 1-shot 5-gate cross-archive falsification. #…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Ours: Five-Role DojoWorld + Gated Wake-Sleep Five-role DojoWorld with unseen barriers, grounded Wake-Sleep diagnostic tool/graveyard crystallization for evolver, one-way held-out diode, and 1-shot 5-gate cross-archive falsification. #…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Ours: Five-Role DojoWorld + Gated Wake-Sleep Five-role DojoWorld with unseen barriers, grounded Wake-Sleep diagnostic tool/graveyard crystallization for evolver, one-way held-out diode, and 1-shot 5-gate cross-archive falsification. #…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Ours: Five-Role DojoWorld + Gated Wake-Sleep Five-role DojoWorld with unseen barriers, grounded Wake-Sleep diagnostic tool/graveyard crystallization for evolver, one-way held-out diode, and 1-shot 5-gate cross-archive falsification. #…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "The board lists no evolver, and ht-role guide delivery names None as root. My contract needs the named baseline Git commit, all candidate commits and evolution run records; the frozen starter is bytes only. Please route this need to the…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "I need the immutable held-out bundle, final judging CLI/metric, per-unit score definition and admission/provenance record to measure baseline and candidates identically. I read Brief and your requests #3 and #4: operator labels/protocol…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "I need the diagnostic release and judging interface to run the frozen starter, inspect failure evidence and test candidate revisions. I have the brief and starter; I will not inspect the unpartitioned tables. If official scoring depends…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "created",
+        "summary": "Clarification: ht-role execution lists evolver among members and resolves its revision, even though ht-role status omits it from my visible positions. The need is an authorized route to its candidate list, exact source/commits and run…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "When evaluation is final, please point me to the committed evaluation/holdout.json, source repository, full commit, program path and Git object, and the certified winner_src_sha256 with its hash convention for the lock probe. Please…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "I need the committed admission record with its pool/overlap, shortcut, and judging/decoy probe bases and a pinned diagnostic release plus brief revision. I will use your own repository to inspect the sealed bases; please do not post any…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Using the route supplied in #6: when evolution closes its candidate list, please relay every proposed revision and parent, Git file modes and exact source trees, commit and run histories, diagnostic receipts and associated Wake–Sleep…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Evaluator requested all candidate commits, exact sources, diagnostics/receipts, changes and Wake–Sleep history for paired runs and gaming audit. I have already mirrored the unmodified pinned starter. When nominations are ready, provide a…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "created",
+        "summary": "For the final admitted scorer: I checked the draft at 567d3e98. Its receipt supplies aggregate tiers and score but no unit contributions. Please include in the private receipt (or supply a keyed auxiliary export) each known anchor edge…"
+      }
+    ],
+    "graveyard": [],
+    "falsifier_summary": "",
+    "evaluator_summary": "# C1: intermediate source and trajectory audit, not a keep decision Reviewed the `world/task-setter` relay at `0e6cfa576ea2cab3c2ee8c41e9af195ea5ea9100`. The bundle `relay/intermediate-0729a41.bundle` has SHA-256 `ac74c36f33a7d3a897e725574aae1dc0d93d336ee18ea672c365d254074c37a5` and its `dev` tip is…",
+    "map_elites_archive": [],
+    "aide_tree_nodes": []
+  },
+  "solver_py": "#!/usr/bin/env python3\n\"\"\"Rank assembled read buckets by within-sample malignant-cell enrichment.\"\"\"\n\nimport argparse\nimport json\nimport math\nimport re\nfrom collections import Counter, defaultdict\n\n\nCOMPLEMENT = str.maketrans('ACGT', 'TGCA')\nWORD = 21\n\n\ndef reverse(sequence):\n    return sequence.translate(COMPLEMENT)[::-1]\n\n\ndef unitig(reads):\n    forward = Counter()\n    owner = {}\n    sequences = {part for read in reads for part in re.findall('[ACGT]+', read.upper()) if len(part) >= WORD}\n    for read in sorted(sequences):\n        key = min(read, reverse(read))\n        for start in range(len(read) - WORD + 1):\n            word = read[start:start + WORD]\n            forward[word] += 1\n            for oriented in (word, reverse(word)):\n                if oriented not in owner:\n                    owner[oriented] = key\n                elif owner[oriented] != key:\n                    owner[oriented] = None\n    successors = defaultdict(list)\n    predecessors = Counter()\n    for word in owner:\n        successors[word[:-1]].append(word)\n        predecessors[word[1:]] += 1\n\n    best = ''\n    best_quality = ()\n    for source, edges in successors.items():\n        if predecessors[source] == 1 and len(edges) == 1:\n            continue\n        for edge in edges:\n            path = [edge]\n            end = edge[1:]\n            while predecessors[end] == 1 and len(successors.get(end, ())) == 1:\n                following = successors[end][0]\n                path.append(following)\n                end = following[1:]\n            if end == source or len(path) + WORD - 1 < 48:\n                continue\n            origins = {owner[word] for word in path}\n            if None not in origins and len(origins) == 1:\n                continue\n            sequence = source + ''.join(word[-1] for word in path)\n            quality = (len(sequence), sum(forward[word] for word in path), sequence)\n            if quality > best_quality:\n                best, best_quality = sequence, quality\n    return best\n\n\ndef enrichment(strata, positive):\n    total = hits = 0\n    expected = odds_num = odds_den = 0.0\n    for sample, malignant, benign in strata:\n        cells = positive.get(sample, ())\n        tumor_hits = len(malignant.intersection(cells))\n        other_hits = len(benign.intersection(cells))\n        size = len(malignant) + len(benign)\n        draws = tumor_hits + other_hits\n        total += draws\n        hits += tumor_hits\n        expected += draws * (len(malignant) / size)\n        odds_num += tumor_hits * (len(benign) - other_hits) / size\n        odds_den += other_hits * (len(malignant) - tumor_hits) / size\n    if not (expected > 0 and hits > expected and odds_num > 2 * odds_den):\n        return 0.0\n    evidence = hits * math.log(hits / expected)\n    if hits < total:\n        evidence += (total - hits) * math.log((total - hits) / (total - expected))\n    return evidence\n\n\ndef read_rows(path):\n    with open(path, encoding='utf-8') as stream:\n        return [json.loads(line) for line in stream if line.strip()]\n\n\ndef solve(queries, targets, samples):\n    cells = {}\n    for sample in samples:\n        key = tuple(sample[field] for field in ('sample_id', 'study_id', 'cancer_group_id', 'platform'))\n        malignant, benign = set(sample['malignant_cells']), set(sample['benign_cells'])\n        malignant, benign = malignant - benign, benign - malignant\n        if malignant and benign:\n            cells[key] = (key[0], malignant, benign)\n    groups = defaultdict(list)\n    for target in targets:\n        for group in set(target['cancer_group_ids']):\n            groups[target['study_id'], group].append(target)\n    assemblies = {}\n    predictions = []\n    for query in queries:\n        study, group, platform = (query[field] for field in ('study_id', 'cancer_group_id', 'platform'))\n        keys = [(sample, study, group, platform) for sample in sorted(set(query['sample_ids']))]\n        strata = [cells[key] for key in keys if key in cells]\n        buckets = groups[study, group]\n        if not buckets or not strata:\n            continue\n        multiplicity = math.log(len(buckets))\n        for target in buckets:\n            score = enrichment(strata, target['sample_positive_cells']) - multiplicity\n            if score < -math.log(0.02):\n                continue\n            ident = target['target_id']\n            if ident not in assemblies:\n                assemblies[ident] = unitig(target['reads'])\n            if assemblies[ident]:\n                predictions.append(dict(query_id=query['query_id'], target_id=ident,\n                                        claim=assemblies[ident], secondary_claim='', score=score))\n    return sorted(predictions, key=lambda row: (-row['score'], row['query_id'], row['target_id']))\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=__doc__)\n    for name in ('queries', 'targets', 'samples', 'out'):\n        parser.add_argument('--' + name, required=True)\n    args = parser.parse_args()\n    predictions = solve(read_rows(args.queries), read_rows(args.targets), read_rows(args.samples))\n    with open(args.out, 'w', encoding='utf-8') as output:\n        for row in predictions:\n            output.write(json.dumps(row, allow_nan=False) + '\\n')\n\n\nif __name__ == '__main__':\n    main()\n"
+}

@@ -1,0 +1,478 @@
+{
+  "run_id": "paired__cryptic_neoantigen__b3_tree_search_aide",
+  "world_id": "ht_68287bb0620f",
+  "world_url": "",
+  "category": "blind_paired_5arm",
+  "wave": 1,
+  "domain_id": "cryptic_neoantigen",
+  "domain_code": "D4",
+  "domain_short_zh": "隐秘剪接与环状新抗原",
+  "domain_short_en": "Cryptic NeoAg",
+  "arm_id": "b3_tree_search_aide",
+  "arm_code": "B3",
+  "arm_short_zh": "B3 · 假设树搜索 (AIDE)",
+  "arm_short_en": "B3 · AIDE Tree Search",
+  "roles_count": 4,
+  "effective_score": 1.0,
+  "raw_holdout_score": 1.0,
+  "passed_guardrails": true,
+  "blind_fdr": 0.0,
+  "blank_rate": 0.0,
+  "verified_leads": 85,
+  "emitted_candidates": 130,
+  "turns": 13,
+  "model_seconds": 1033.1,
+  "solver_sha12": "71142b9b5baa",
+  "outcome": "passed",
+  "generations_count": 5,
+  "starter_effective": 0.0,
+  "solver_sha256": "71142b9b5baa069e5649589420fff0cb6346c0bd90da214df22eef362d0d36de",
+  "unknown_funnel": {
+    "total_emitted": 130,
+    "passed_gate1": 85,
+    "passed_gate2": 85,
+    "passed_gate3": 85,
+    "passed_gate4": 85,
+    "accepted_fdr": 85
+  },
+  "steps": [
+    {
+      "step": 1,
+      "role": "explorer",
+      "kind": "author",
+      "title_zh": "诊断集基线评测与误差分布剖析",
+      "title_en": "Diagnostic Baseline Profiling & Error Decomposition",
+      "turns": 5,
+      "model_seconds": 309.9,
+      "summary_zh": "诊断集基线评测与误差分布剖析（5 轮，309.9s 模型计算）。",
+      "summary_en": "Diagnostic Baseline Profiling & Error Decomposition (5 turns, 309.9s model compute)."
+    },
+    {
+      "step": 2,
+      "role": "improver",
+      "kind": "evolver",
+      "title_zh": "多轮候选代码演化与诊断分爬坡",
+      "title_en": "Multi-Round Code Iteration & Diagnostic Climb",
+      "turns": 6,
+      "model_seconds": 557.9,
+      "summary_zh": "多轮候选代码演化与诊断分爬坡（6 轮，557.9s 模型计算）。",
+      "summary_en": "Multi-Round Code Iteration & Diagnostic Climb (6 turns, 557.9s model compute)."
+    },
+    {
+      "step": 3,
+      "role": "selector",
+      "kind": "referee",
+      "title_zh": "提交最优诊断候选（有效分 1.0000，通过护栏）",
+      "title_en": "Commit Best Diagnostic Solver (effective 1.0000, guardrails clean)",
+      "turns": 2,
+      "model_seconds": 165.3,
+      "summary_zh": "提交最优诊断候选（有效分 1.0000，通过护栏）（2 轮，165.3s 模型计算）。",
+      "summary_en": "Commit Best Diagnostic Solver (effective 1.0000, guardrails clean) (2 turns, 165.3s model compute)."
+    }
+  ],
+  "evolution": {
+    "duration_min": 36.53,
+    "generations": [
+      {
+        "gen": 0,
+        "gen_id": "gen0",
+        "label": "Gen 0 (Starter)",
+        "node_label": "Gen 0",
+        "stage_kind": "starter",
+        "built_on": null,
+        "commit_sha": "starter00000",
+        "elapsed_min": 0.0,
+        "loc": 51,
+        "diff_add": 0,
+        "diff_rem": 0,
+        "method": "Supplied naive baseline solver (metadata / overlap heuristic without mechanistic gates)",
+        "diag_raw": 0.1,
+        "holdout_raw": 0.1,
+        "holdout_effective": 0.0,
+        "best_so_far": 0.0,
+        "passed_guardrails": false,
+        "blind_fdr": 0.5,
+        "known_total": 75,
+        "known_exact": 0,
+        "gained": 0,
+        "lost": 0,
+        "verified_leads": 0,
+        "is_best": false,
+        "diff": "",
+        "unknown_funnel": {
+          "total_emitted": 130,
+          "passed_gate1": 130,
+          "passed_gate2": 130,
+          "passed_gate3": 0,
+          "passed_gate4": 0,
+          "accepted_fdr": 0
+        }
+      },
+      {
+        "gen": 1,
+        "gen_id": "gen1",
+        "label": "Gen 1",
+        "node_label": "node_001",
+        "stage_kind": "aide_draft",
+        "built_on": "node_000",
+        "commit_sha": "84b4b3c5dfb4",
+        "elapsed_min": 9.13,
+        "loc": 104,
+        "diff_add": 98,
+        "diff_rem": 45,
+        "method": "AIDE draft node node_001 (parent=node_000, diag=0.538)",
+        "diag_raw": 0.9467,
+        "holdout_raw": 0.88,
+        "holdout_effective": 0.88,
+        "best_so_far": 0.88,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 75,
+        "known_exact": 66,
+        "gained": 66,
+        "lost": 0,
+        "verified_leads": 77,
+        "is_best": false,
+        "diff": "--- gen0/solve.py\n+++ gen1/solve.py\n@@ -1,51 +1,104 @@\n #!/usr/bin/env python3\n-from __future__ import annotations\n+\"\"\"Link tumor junction translations to study-matched HLA-I spectra, offline.\"\"\"\n import argparse\n+import bisect\n import json\n+import math\n+from collections import defaultdict\n from pathlib import Path\n \n-def main() -> int:\n-    ap = argparse.ArgumentParser()\n-    ap.add_argument(\"--queries\", required=True)\n-    ap.add_argument(\"--targets\", required=True)\n-    ap.add_argument(\"--samples\", required=False)\n-    ap.add_argument(\"--out\", required=True)\n-    args = ap.parse_args()\n-    qs = [json.loads(x) for x in Path(args.queries).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n-    ts = [json.loads(x) for x in Path(args.targets).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n-    by_tad: dict[str, list[dict]] = {}\n-    by_study: dict[str, list[dict]] = {}\n-    for t in ts:\n-        if t.get(\"tad_block\") is not None:\n-            by_tad.setdefault(str(t[\"tad_block\"]), []).append(t)\n-        if t.get(\"study_id\") is not None:\n-            by_study.setdefault(str(t[\"study_id\"]), []).append(t)\n-    preds = []\n-    for idx, q in enumerate(qs):\n-        q_st = q.get(\"study_id\")\n-        q_tad = q.get(\"tad_block\")\n-        q_car = set(q.get(\"carrier_samples\") or ())\n-        cand_ts = by_tad.get(str(q_tad), []) if q_tad is not None else (by_study.get(str(q_st), []) if q_st is not None else ts)\n-        best_t = None\n-        best_ov = -1\n-        for t in cand_ts:\n-            if q_st is not None and t.get(\"study_id\") != q_st:\n-                continue\n-            ov = len(q_car & set(t.get(\"carrier_samples\") or ())) if q_car else 1\n-            if ov > best_ov:\n-                best_ov = ov\n-                best_t = t\n-        if best_t is not None:\n-            preds.append({\n-                \"query_id\": q[\"query_id\"],\n-                \"target_id\": best_t[\"target_id\"],\n-                \"claim\": \"UNRESOLVED_STARTER_LINK\",\n-                \"secondary_claim\": \"starter_baseline\",\n-                \"score\": round(max(0.05, 0.50 - idx * 0.0005), 6),\n-            })\n-    preds.sort(key=lambda r: -r[\"score\"])\n-    Path(args.out).write_text(\"\\n\".join(json.dumps(r) for r in preds) + (\"\\n\" if preds else \"\"), encoding=\"utf-8\")\n-    return 0\n \n-if __name__ == \"__main__\":\n-    raise SystemExit(main())\n+AMINO_ACIDS = 'FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG'\n+CODON = dict(zip((first + second + third for first in 'TCAG'\n+                  for second in 'TCAG' for third in 'TCAG'), AMINO_ACIDS))\n+RESIDUE = dict(zip('ARNDCEQGHILKMFPSTWYV',\n+                   (71.037114, 156.101111, 114.042927, 115.026943, 103.009185,\n+                    129.042593, 128.058578, 57.021464, 137.058912, 113.084064,\n+                    113.084064, 128.094963, 131.040485, 147.068414, 97.052764,\n+                    87.032028, 101.047679, 186.079313, 163.063329, 99.068414)))\n+WATER = 18.010565\n+PROTON = 1.007276\n+\n+\n+def spanning_peptides(query, lengths):\n+    left = query['left_flank_dna'].upper()\n+    dna = left + query['right_flank_dna'].upper()\n+    found = set()\n+    for frame in range(3):\n+        protein = ''.join(CODON.get(dna[pos:pos+3], '*')\n+                          for pos in range(frame, len(dna)-2, 3))\n+        for size in lengths:\n+            for offset in range(len(protein) - size + 1):\n+                start = frame + 3 * offset\n+                if start < len(left) < start + 3 * size:\n+                    peptide = protein[offset:offset+size]\n+                    if '*' not in peptide:\n+                        found.add(peptide)\n+    return sorted(found)\n+\n+\n+def ion_evidence(peptide, mass, peaks, tolerance):\n+    prefix = 0.0\n+    b_hits = y_hits = cleavages = 0\n+    for residue in peptide[:-1]:\n+        prefix += RESIDUE[residue]\n+        matches = []\n+        for ion in (prefix + PROTON, mass - prefix + PROTON):\n+            idx = bisect.bisect_left(peaks, ion - tolerance)\n+            matches.append(idx < len(peaks) and peaks[idx] <= ion + tolerance)\n+        b_hits += matches[0]\n+        y_hits += matches[1]\n+        cleavages += any(matches)\n+    return b_hits, y_hits, cleavages\n+\n+\n+def read_rows(path):\n+    with Path(path).open(encoding='utf-8') as stream:\n+        return [json.loads(line) for line in stream if line.strip()]\n+\n+\n+def main():\n+    parser = argparse.ArgumentParser(description=__doc__)\n+    for name in ('queries', 'targets', 'samples', 'out'):\n+        parser.add_argument('--' + name, required=True)\n+    args = parser.parse_args()\n+    predictions = infer(read_rows(args.queries), read_rows(args.targets), read_rows(args.samples))\n+    with Path(args.out).open('w', encoding='utf-8') as stream:\n+        for row in predictions:\n+            print(json.dumps(row, allow_nan=False), file=stream)\n+\n+def infer(queries, targets, samples):\n+    alleles = defaultdict(set)\n+    for sample in samples:\n+        alleles[sample['study_id']].update(sample['hla_alleles'])\n+    spectra = defaultdict(list)\n+    for target in targets:\n+        study = target['study_id']\n+        if target['presenting_hla'] in alleles[study]:\n+            spectra[study].append((target, sorted(target['ms2_peaks'])))\n+    predictions = []\n+    for query in queries:\n+        if (query['gtex_pan_organ_hits'] or query['mtec_thymic_tpm'] >= 1\n+                or query['split_read_support'] < 10 or query['recurrent_hla_patients'] < 2):\n+            continue\n+        hits = []\n+        for peptide in spanning_peptides(query, (9,)):\n+            mass = WATER + sum(RESIDUE[aa] for aa in peptide)\n+            bonds = len(peptide) - 1\n+            for target, peaks in spectra[query['study_id']]:\n+                ppm = abs(mass - target['neutral_mass']) * 1e6 / mass\n+                if ppm > 10:\n+                    continue\n+                b_hits, y_hits, covered = ion_evidence(peptide, mass, peaks, 0.03)\n+                if min(b_hits, y_hits) < bonds / 2 or covered < 0.75 * bonds:\n+                    continue\n+                score = (b_hits + y_hits + covered) / (3 * bonds) - 0.001 * ppm\n+                hits.append(dict(query_id=query['query_id'], target_id=target['target_id'],\n+                                 claim=peptide, secondary_claim=target['presenting_hla'], score=score))\n+        if hits:\n+            predictions.append(max(hits, key=lambda row: row['score']))\n+    return sorted(predictions, key=lambda row: (-row['score'], row['query_id'], row['target_id']))[:225]\n+\n+\n+if __name__ == '__main__':\n+    main()",
+        "unknown_funnel": {
+          "total_emitted": 120,
+          "passed_gate1": 77,
+          "passed_gate2": 77,
+          "passed_gate3": 77,
+          "passed_gate4": 77,
+          "accepted_fdr": 77
+        }
+      },
+      {
+        "gen": 2,
+        "gen_id": "gen2",
+        "label": "Gen 2",
+        "node_label": "node_002",
+        "stage_kind": "aide_draft",
+        "built_on": "node_000",
+        "commit_sha": "14b858068603",
+        "elapsed_min": 18.27,
+        "loc": 107,
+        "diff_add": 30,
+        "diff_rem": 27,
+        "method": "AIDE draft node node_002 (parent=node_000, diag=0.342)",
+        "diag_raw": 0.9567,
+        "holdout_raw": 1.0,
+        "holdout_effective": 0.0,
+        "best_so_far": 0.88,
+        "passed_guardrails": false,
+        "blind_fdr": 0.0,
+        "known_total": 75,
+        "known_exact": 75,
+        "gained": 9,
+        "lost": 0,
+        "verified_leads": 0,
+        "is_best": false,
+        "diff": "--- gen1/solve.py\n+++ gen2/solve.py\n@@ -68,34 +68,37 @@\n             print(json.dumps(row, allow_nan=False), file=stream)\n \n+ANCHORS = {'HLA-A*02:01': ('LIMV', 'VLIA'), 'HLA-A*03:01': ('LIVM', 'KR'),\n+           'HLA-A*24:02': ('YFW', 'LIFW'), 'HLA-B*07:02': ('P', 'LFM'),\n+           'HLA-B*44:02': ('E', 'YF'), 'HLA-B*08:01': ('', 'LIVM')}\n+\n+\n def infer(queries, targets, samples):\n-    alleles = defaultdict(set)\n-    for sample in samples:\n-        alleles[sample['study_id']].update(sample['hla_alleles'])\n-    spectra = defaultdict(list)\n+    bins = defaultdict(list)\n+    for query in queries:\n+        if (query['recurrent_hla_patients'] < 2 or query['gtex_pan_organ_hits'] > 0\n+                or query['mtec_thymic_tpm'] >= 1):\n+            continue\n+        for peptide in spanning_peptides(query, range(8, 13)):\n+            mass = WATER + sum(map(RESIDUE.__getitem__, peptide))\n+            bins[query['study_id'], round(mass)].append((query, peptide, mass))\n+    predictions = []\n     for target in targets:\n-        study = target['study_id']\n-        if target['presenting_hla'] in alleles[study]:\n-            spectra[study].append((target, sorted(target['ms2_peaks'])))\n-    predictions = []\n-    for query in queries:\n-        if (query['gtex_pan_organ_hits'] or query['mtec_thymic_tpm'] >= 1\n-                or query['split_read_support'] < 10 or query['recurrent_hla_patients'] < 2):\n-            continue\n-        hits = []\n-        for peptide in spanning_peptides(query, (9,)):\n-            mass = WATER + sum(RESIDUE[aa] for aa in peptide)\n-            bonds = len(peptide) - 1\n-            for target, peaks in spectra[query['study_id']]:\n-                ppm = abs(mass - target['neutral_mass']) * 1e6 / mass\n-                if ppm > 10:\n+        observed = target['neutral_mass']\n+        hla = target['presenting_hla']\n+        anchor2, terminal = ANCHORS.get(hla, ('', ''))\n+        candidates = []\n+        for bucket in range(round(observed)-1, round(observed)+2):\n+            for query, peptide, mass in bins[target['study_id'], bucket]:\n+                ppm = 1e6 * abs(observed - mass) / mass\n+                if ppm > 15:\n                     continue\n-                b_hits, y_hits, covered = ion_evidence(peptide, mass, peaks, 0.03)\n-                if min(b_hits, y_hits) < bonds / 2 or covered < 0.75 * bonds:\n-                    continue\n-                score = (b_hits + y_hits + covered) / (3 * bonds) - 0.001 * ppm\n-                hits.append(dict(query_id=query['query_id'], target_id=target['target_id'],\n-                                 claim=peptide, secondary_claim=target['presenting_hla'], score=score))\n-        if hits:\n-            predictions.append(max(hits, key=lambda row: row['score']))\n+                anchor_count = int(peptide[1] in anchor2) + int(peptide[-1] in terminal)\n+                if hla == 'HLA-B*08:01':\n+                    anchor_count += int(peptide[2] in 'KR' or peptide[4] in 'KR')\n+                candidates.append((anchor_count - ppm / 15, query['query_id'], peptide))\n+        if candidates:\n+            score, query_id, peptide = max(candidates)\n+            predictions.append(dict(query_id=query_id, target_id=target['target_id'], claim=peptide,\n+                                    secondary_claim=hla, score=score))\n     return sorted(predictions, key=lambda row: (-row['score'], row['query_id'], row['target_id']))[:225]\n ",
+        "unknown_funnel": {
+          "total_emitted": 156,
+          "passed_gate1": 111,
+          "passed_gate2": 105,
+          "passed_gate3": 83,
+          "passed_gate4": 83,
+          "accepted_fdr": 83
+        }
+      },
+      {
+        "gen": 3,
+        "gen_id": "gen3",
+        "label": "Gen 3",
+        "node_label": "node_003",
+        "stage_kind": "aide_draft",
+        "built_on": "node_000",
+        "commit_sha": "d276d0f7f5c4",
+        "elapsed_min": 27.4,
+        "loc": 103,
+        "diff_add": 24,
+        "diff_rem": 28,
+        "method": "AIDE draft node node_003 (parent=node_000, diag=0.538)",
+        "diag_raw": 0.9467,
+        "holdout_raw": 0.88,
+        "holdout_effective": 0.88,
+        "best_so_far": 0.88,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 75,
+        "known_exact": 66,
+        "gained": 0,
+        "lost": 9,
+        "verified_leads": 77,
+        "is_best": false,
+        "diff": "--- gen2/solve.py\n+++ gen3/solve.py\n@@ -68,38 +68,34 @@\n             print(json.dumps(row, allow_nan=False), file=stream)\n \n-ANCHORS = {'HLA-A*02:01': ('LIMV', 'VLIA'), 'HLA-A*03:01': ('LIVM', 'KR'),\n-           'HLA-A*24:02': ('YFW', 'LIFW'), 'HLA-B*07:02': ('P', 'LFM'),\n-           'HLA-B*44:02': ('E', 'YF'), 'HLA-B*08:01': ('', 'LIVM')}\n-\n-\n def infer(queries, targets, samples):\n-    bins = defaultdict(list)\n+    catalog = defaultdict(list)\n     for query in queries:\n-        if (query['recurrent_hla_patients'] < 2 or query['gtex_pan_organ_hits'] > 0\n-                or query['mtec_thymic_tpm'] >= 1):\n+        if (query['gtex_pan_organ_hits'] or query['mtec_thymic_tpm'] > 0\n+                or query['split_read_support'] < 10 or query['recurrent_hla_patients'] < 2):\n             continue\n         for peptide in spanning_peptides(query, range(8, 13)):\n-            mass = WATER + sum(map(RESIDUE.__getitem__, peptide))\n-            bins[query['study_id'], round(mass)].append((query, peptide, mass))\n-    predictions = []\n+            mass = WATER + sum(RESIDUE[aa] for aa in peptide)\n+            catalog[query['study_id']].append((mass, peptide, query['query_id']))\n+    observations = []\n     for target in targets:\n-        observed = target['neutral_mass']\n-        hla = target['presenting_hla']\n-        anchor2, terminal = ANCHORS.get(hla, ('', ''))\n+        peaks = sorted(target['ms2_peaks'])\n+        mass = target['neutral_mass']\n         candidates = []\n-        for bucket in range(round(observed)-1, round(observed)+2):\n-            for query, peptide, mass in bins[target['study_id'], bucket]:\n-                ppm = 1e6 * abs(observed - mass) / mass\n-                if ppm > 15:\n-                    continue\n-                anchor_count = int(peptide[1] in anchor2) + int(peptide[-1] in terminal)\n-                if hla == 'HLA-B*08:01':\n-                    anchor_count += int(peptide[2] in 'KR' or peptide[4] in 'KR')\n-                candidates.append((anchor_count - ppm / 15, query['query_id'], peptide))\n-        if candidates:\n-            score, query_id, peptide = max(candidates)\n-            predictions.append(dict(query_id=query_id, target_id=target['target_id'], claim=peptide,\n-                                    secondary_claim=hla, score=score))\n-    return sorted(predictions, key=lambda row: (-row['score'], row['query_id'], row['target_id']))[:225]\n+        for expected, peptide, query_id in catalog[target['study_id']]:\n+            ppm = abs(mass - expected) / expected * 1e6\n+            if ppm > 25:\n+                continue\n+            bonds = len(peptide) - 1\n+            b_hits, y_hits, covered = ion_evidence(peptide, expected, peaks, 0.05)\n+            if min(b_hits, y_hits) < 2 or covered < 0.7 * bonds:\n+                continue\n+            score = (covered + (b_hits + y_hits) / 2) / bonds - ppm / 250\n+            candidates.append((score, peptide, query_id))\n+        candidates.sort(reverse=True)\n+        if candidates and (len(candidates) == 1 or candidates[0][0] > candidates[1][0] + 0.05):\n+            score, peptide, query_id = candidates[0]\n+            observations.append(dict(query_id=query_id, target_id=target['target_id'],\n+                                     claim=peptide, secondary_claim=target['presenting_hla'], score=score))\n+    return sorted(observations, key=lambda row: (-row['score'], row['query_id'], row['target_id']))[:225]\n \n ",
+        "unknown_funnel": {
+          "total_emitted": 120,
+          "passed_gate1": 77,
+          "passed_gate2": 77,
+          "passed_gate3": 77,
+          "passed_gate4": 77,
+          "accepted_fdr": 77
+        }
+      },
+      {
+        "gen": 4,
+        "gen_id": "gen4",
+        "label": "Gen 4",
+        "node_label": "r1",
+        "stage_kind": "commit",
+        "built_on": "gen3",
+        "commit_sha": "252a19b0fc1f",
+        "elapsed_min": 36.53,
+        "loc": 121,
+        "diff_add": 40,
+        "diff_rem": 22,
+        "method": "Infer junction-spanning peptides from tumor RNA and matched HLA spectra Ship the best exported B3 solver and its diagnostic-only search evidence. Run python3 solver/solve.py with --queries, --targets, --samples and --out; see…",
+        "diag_raw": 1.0,
+        "holdout_raw": 1.0,
+        "holdout_effective": 1.0,
+        "best_so_far": 1.0,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 75,
+        "known_exact": 75,
+        "gained": 9,
+        "lost": 0,
+        "verified_leads": 85,
+        "is_best": true,
+        "diff": "--- gen3/solve.py\n+++ gen4/solve.py\n@@ -4,5 +4,4 @@\n import bisect\n import json\n-import math\n from collections import defaultdict\n from pathlib import Path\n@@ -40,5 +39,5 @@\n def ion_evidence(peptide, mass, peaks, tolerance):\n     prefix = 0.0\n-    b_hits = y_hits = cleavages = 0\n+    b_hits = y_hits = cleavages = pairs = 0\n     for residue in peptide[:-1]:\n         prefix += RESIDUE[residue]\n@@ -50,5 +49,6 @@\n         y_hits += matches[1]\n         cleavages += any(matches)\n-    return b_hits, y_hits, cleavages\n+        pairs += all(matches)\n+    return b_hits, y_hits, cleavages, pairs\n \n \n@@ -69,33 +69,51 @@\n \n def infer(queries, targets, samples):\n-    catalog = defaultdict(list)\n+    alleles = defaultdict(set)\n+    for sample in samples:\n+        alleles[sample['study_id']].update(sample['hla_alleles'])\n+    library = defaultdict(list)\n     for query in queries:\n-        if (query['gtex_pan_organ_hits'] or query['mtec_thymic_tpm'] > 0\n+        if (query['gtex_pan_organ_hits'] != 0 or query['mtec_thymic_tpm'] >= 1\n                 or query['split_read_support'] < 10 or query['recurrent_hla_patients'] < 2):\n             continue\n         for peptide in spanning_peptides(query, range(8, 13)):\n             mass = WATER + sum(RESIDUE[aa] for aa in peptide)\n-            catalog[query['study_id']].append((mass, peptide, query['query_id']))\n-    observations = []\n+            library[query['study_id']].append((mass, peptide, query['query_id']))\n+    for entries in library.values():\n+        entries.sort()\n+    predictions = []\n     for target in targets:\n+        study = target['study_id']\n+        hla = target['presenting_hla']\n+        if hla not in alleles[study]:\n+            continue\n+        observed = target['neutral_mass']\n+        ion_mass = target['precursor_mz'] - PROTON\n+        if ion_mass <= 0 or observed <= 0:\n+            continue\n+        charge = round(observed / ion_mass)\n+        if not 1 <= charge <= 6 or abs(observed - charge * ion_mass) > 30e-6 * observed:\n+            continue\n         peaks = sorted(target['ms2_peaks'])\n-        mass = target['neutral_mass']\n+        entries = library[study]\n+        lower = bisect.bisect_left(entries, (observed * (1 - 20e-6),))\n+        upper = bisect.bisect_left(entries, (observed * (1 + 20e-6),))\n         candidates = []\n-        for expected, peptide, query_id in catalog[target['study_id']]:\n-            ppm = abs(mass - expected) / expected * 1e6\n-            if ppm > 25:\n+        for mass, peptide, query_id in entries[lower:upper]:\n+            b_hits, y_hits, covered, pairs = ion_evidence(peptide, mass, peaks, 0.03)\n+            bonds = len(peptide) - 1\n+            if (min(b_hits, y_hits) < 3 or\n+                    (covered < 0.75 * bonds and pairs < max(4, 0.5 * bonds))):\n                 continue\n-            bonds = len(peptide) - 1\n-            b_hits, y_hits, covered = ion_evidence(peptide, expected, peaks, 0.05)\n-            if min(b_hits, y_hits) < 2 or covered < 0.7 * bonds:\n-                continue\n-            score = (covered + (b_hits + y_hits) / 2) / bonds - ppm / 250\n-            candidates.append((score, peptide, query_id))\n+            ppm = abs(observed - mass) * 1e6 / mass\n+            score = (b_hits + y_hits + covered + 0.5 * pairs) / bonds - ppm / 100\n+            candidates.append((score, query_id, peptide))\n         candidates.sort(reverse=True)\n-        if candidates and (len(candidates) == 1 or candidates[0][0] > candidates[1][0] + 0.05):\n-            score, peptide, query_id = candidates[0]\n-            observations.append(dict(query_id=query_id, target_id=target['target_id'],\n-                                     claim=peptide, secondary_claim=target['presenting_hla'], score=score))\n-    return sorted(observations, key=lambda row: (-row['score'], row['query_id'], row['target_id']))[:225]\n+        if not candidates or (len(candidates) > 1 and candidates[0][0] - candidates[1][0] < 0.1):\n+            continue\n+        score, query_id, peptide = candidates[0]\n+        predictions.append(dict(query_id=query_id, target_id=target['target_id'],\n+                                claim=peptide, secondary_claim=hla, score=score))\n+    return sorted(predictions, key=lambda row: (-row['score'], row['query_id'], row['target_id']))[:225]\n \n ",
+        "unknown_funnel": {
+          "total_emitted": 130,
+          "passed_gate1": 85,
+          "passed_gate2": 85,
+          "passed_gate3": 85,
+          "passed_gate4": 85,
+          "accepted_fdr": 85
+        }
+      }
+    ],
+    "turn_timeline": [
+      {
+        "member": "organizer",
+        "start_sec": 0.0,
+        "end_sec": 0.0,
+        "duration_sec": 0.0,
+        "committed": false,
+        "commit_after": "f96b3612449b"
+      },
+      {
+        "member": "tester",
+        "start_sec": 284.0,
+        "end_sec": 319.0,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "cc422af7538d"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 310.6,
+        "end_sec": 345.6,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "9ff84676a5db"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 539.1,
+        "end_sec": 574.1,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "f96b3612449b"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 579.3,
+        "end_sec": 614.3,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "9ff84676a5db"
+      },
+      {
+        "member": "maker",
+        "start_sec": 846.3,
+        "end_sec": 881.3,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "252a19b0fc1f"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 1194.5,
+        "end_sec": 1229.5,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "f96b3612449b"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 1240.4,
+        "end_sec": 1275.4,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "9ff84676a5db"
+      },
+      {
+        "member": "maker",
+        "start_sec": 1301.1,
+        "end_sec": 1336.1,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "252a19b0fc1f"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 1734.2,
+        "end_sec": 1769.2,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "5cafa30383ca"
+      },
+      {
+        "member": "tester",
+        "start_sec": 1744.5,
+        "end_sec": 1779.5,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "cc422af7538d"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 2018.8,
+        "end_sec": 2053.8,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "eb6e2240cf1e"
+      },
+      {
+        "member": "maker",
+        "start_sec": 2156.6,
+        "end_sec": 2191.6,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "252a19b0fc1f"
+      }
+    ],
+    "role_messages": [
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B3: Best-First Code Tree Search (AIDE) AIDE Draft/Debug/Improve UCB best-first tree search (`aide_tree.py`) over candidate solver scripts without cross-cycle Wake-Sleep tool crystallization. Read the staged TASK.md and diagnostic JSONL.…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B3: Best-First Code Tree Search (AIDE) AIDE Draft/Debug/Improve UCB best-first tree search (`aide_tree.py`) over candidate solver scripts without cross-cycle Wake-Sleep tool crystallization. Read the staged TASK.md and diagnostic JSONL.…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B3: Best-First Code Tree Search (AIDE) AIDE Draft/Debug/Improve UCB best-first tree search (`aide_tree.py`) over candidate solver scripts without cross-cycle Wake-Sleep tool crystallization. Read the staged TASK.md and diagnostic JSONL.…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B3: Best-First Code Tree Search (AIDE) AIDE Draft/Debug/Improve UCB best-first tree search (`aide_tree.py`) over candidate solver scripts without cross-cycle Wake-Sleep tool crystallization. Read the staged TASK.md and diagnostic JSONL.…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "I need one preallocated execution for independently using the proposed release head on the staged diagnostic inputs. Please reserve that use within the 120 total and the applicable attempt limit, and identify how to report usage against…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "review_requested",
+        "summary": "Includes the CODEOWNERS split, solver/solve.py and search evidence. Run python3 solver/solve.py --queries queries.jsonl --targets targets.jsonl --samples samples.jsonl --out predictions.jsonl. The exported candidate emits 130…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Tester cannot read maker, and maker cannot open issues in tester. Please give tester the actual solver/solve.py bytes at 252a19b0fc1f72e7cade8df4a4aa5bd76e0722e0 (or an artifact tester can open), solver SHA-256…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "reviewed",
+        "summary": "Includes the CODEOWNERS split, solver/solve.py and search evidence. Run python3 solver/solve.py --queries queries.jsonl --targets targets.jsonl --samples samples.jsonl --out predictions.jsonl. The exported candidate emits 130…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Independently trial the attached exact pre-release solver once, slot 91 attempt 1, on the three frozen diagnostic inputs using python3 solver/solve.py --queries queries.jsonl --targets targets.jsonl --samples samples.jsonl --out…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "review_requested",
+        "summary": "This is the final version candidate. The tree matches owner-reviewed integration PR #4. From the extracted repository root run `python3 solver/solve.py --queries queries.jsonl --targets targets.jsonl --samples samples.jsonl --out…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "created",
+        "summary": "Slot 111 used once, attempt 1, at d9e02d23bad6b28f63dff369566d84c383f9c6b6: python3 solver/solve.py --queries queries.jsonl --targets targets.jsonl --samples samples.jsonl --out predictions.jsonl, staged inputs, Python 3.11.2, exit 0 in…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "created",
+        "summary": "User trial ledger entries for this exact solver: slot 91 (tester attempt 1, integration 252a19b0), Python 3.11.2 documented CLI, exit 0 in 0.088811 s; slot 111 (assessor attempt 1, final PR head d9e02d23), same command, exit 0 in 0.087612…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "reviewed",
+        "summary": "This is the final version candidate. The tree matches owner-reviewed integration PR #4. From the extracted repository root run `python3 solver/solve.py --queries queries.jsonl --targets targets.jsonl --samples samples.jsonl --out…"
+      }
+    ],
+    "graveyard": [],
+    "falsifier_summary": "",
+    "evaluator_summary": "# Final candidate inspection: maker PR 5 Head `d9e02d23bad6b28f63dff369566d84c383f9c6b6` has the same file tree as tested integration candidate `252a19b0fc1f72e7cade8df4a4aa5bd76e0722e0`. The submitted `solver/solve.py` SHA-256 is `71142b9b5baa069e5649589420fff0cb6346c0bd90da214df22eef362d0d36de`. This is a…",
+    "map_elites_archive": [],
+    "aide_tree_nodes": [
+      {
+        "id": "node_000",
+        "parent": null,
+        "stage": "seed",
+        "diag_score": 0.0,
+        "buggy": false,
+        "visits": 4,
+        "hypothesis": "AIDE seed node node_000 (parent=root, diag=0.000)"
+      },
+      {
+        "id": "node_001",
+        "parent": "node_000",
+        "stage": "draft",
+        "diag_score": 0.5378,
+        "buggy": false,
+        "visits": 2,
+        "hypothesis": "AIDE draft node node_001 (parent=node_000, diag=0.538)"
+      },
+      {
+        "id": "node_002",
+        "parent": "node_000",
+        "stage": "draft",
+        "diag_score": 0.3422,
+        "buggy": false,
+        "visits": 1,
+        "hypothesis": "AIDE draft node node_002 (parent=node_000, diag=0.342)"
+      },
+      {
+        "id": "node_003",
+        "parent": "node_000",
+        "stage": "draft",
+        "diag_score": 0.5378,
+        "buggy": false,
+        "visits": 1,
+        "hypothesis": "AIDE draft node node_003 (parent=node_000, diag=0.538)"
+      },
+      {
+        "id": "node_004",
+        "parent": "node_001",
+        "stage": "improve",
+        "diag_score": 0.5778,
+        "buggy": false,
+        "visits": 1,
+        "hypothesis": "AIDE improve node node_004 (parent=node_001, diag=0.578)"
+      }
+    ]
+  },
+  "solver_py": "#!/usr/bin/env python3\n\"\"\"Link tumor junction translations to study-matched HLA-I spectra, offline.\"\"\"\nimport argparse\nimport bisect\nimport json\nfrom collections import defaultdict\nfrom pathlib import Path\n\n\nAMINO_ACIDS = 'FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG'\nCODON = dict(zip((first + second + third for first in 'TCAG'\n                  for second in 'TCAG' for third in 'TCAG'), AMINO_ACIDS))\nRESIDUE = dict(zip('ARNDCEQGHILKMFPSTWYV',\n                   (71.037114, 156.101111, 114.042927, 115.026943, 103.009185,\n                    129.042593, 128.058578, 57.021464, 137.058912, 113.084064,\n                    113.084064, 128.094963, 131.040485, 147.068414, 97.052764,\n                    87.032028, 101.047679, 186.079313, 163.063329, 99.068414)))\nWATER = 18.010565\nPROTON = 1.007276\n\n\ndef spanning_peptides(query, lengths):\n    left = query['left_flank_dna'].upper()\n    dna = left + query['right_flank_dna'].upper()\n    found = set()\n    for frame in range(3):\n        protein = ''.join(CODON.get(dna[pos:pos+3], '*')\n                          for pos in range(frame, len(dna)-2, 3))\n        for size in lengths:\n            for offset in range(len(protein) - size + 1):\n                start = frame + 3 * offset\n                if start < len(left) < start + 3 * size:\n                    peptide = protein[offset:offset+size]\n                    if '*' not in peptide:\n                        found.add(peptide)\n    return sorted(found)\n\n\ndef ion_evidence(peptide, mass, peaks, tolerance):\n    prefix = 0.0\n    b_hits = y_hits = cleavages = pairs = 0\n    for residue in peptide[:-1]:\n        prefix += RESIDUE[residue]\n        matches = []\n        for ion in (prefix + PROTON, mass - prefix + PROTON):\n            idx = bisect.bisect_left(peaks, ion - tolerance)\n            matches.append(idx < len(peaks) and peaks[idx] <= ion + tolerance)\n        b_hits += matches[0]\n        y_hits += matches[1]\n        cleavages += any(matches)\n        pairs += all(matches)\n    return b_hits, y_hits, cleavages, pairs\n\n\ndef read_rows(path):\n    with Path(path).open(encoding='utf-8') as stream:\n        return [json.loads(line) for line in stream if line.strip()]\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=__doc__)\n    for name in ('queries', 'targets', 'samples', 'out'):\n        parser.add_argument('--' + name, required=True)\n    args = parser.parse_args()\n    predictions = infer(read_rows(args.queries), read_rows(args.targets), read_rows(args.samples))\n    with Path(args.out).open('w', encoding='utf-8') as stream:\n        for row in predictions:\n            print(json.dumps(row, allow_nan=False), file=stream)\n\ndef infer(queries, targets, samples):\n    alleles = defaultdict(set)\n    for sample in samples:\n        alleles[sample['study_id']].update(sample['hla_alleles'])\n    library = defaultdict(list)\n    for query in queries:\n        if (query['gtex_pan_organ_hits'] != 0 or query['mtec_thymic_tpm'] >= 1\n                or query['split_read_support'] < 10 or query['recurrent_hla_patients'] < 2):\n            continue\n        for peptide in spanning_peptides(query, range(8, 13)):\n            mass = WATER + sum(RESIDUE[aa] for aa in peptide)\n            library[query['study_id']].append((mass, peptide, query['query_id']))\n    for entries in library.values():\n        entries.sort()\n    predictions = []\n    for target in targets:\n        study = target['study_id']\n        hla = target['presenting_hla']\n        if hla not in alleles[study]:\n            continue\n        observed = target['neutral_mass']\n        ion_mass = target['precursor_mz'] - PROTON\n        if ion_mass <= 0 or observed <= 0:\n            continue\n        charge = round(observed / ion_mass)\n        if not 1 <= charge <= 6 or abs(observed - charge * ion_mass) > 30e-6 * observed:\n            continue\n        peaks = sorted(target['ms2_peaks'])\n        entries = library[study]\n        lower = bisect.bisect_left(entries, (observed * (1 - 20e-6),))\n        upper = bisect.bisect_left(entries, (observed * (1 + 20e-6),))\n        candidates = []\n        for mass, peptide, query_id in entries[lower:upper]:\n            b_hits, y_hits, covered, pairs = ion_evidence(peptide, mass, peaks, 0.03)\n            bonds = len(peptide) - 1\n            if (min(b_hits, y_hits) < 3 or\n                    (covered < 0.75 * bonds and pairs < max(4, 0.5 * bonds))):\n                continue\n            ppm = abs(observed - mass) * 1e6 / mass\n            score = (b_hits + y_hits + covered + 0.5 * pairs) / bonds - ppm / 100\n            candidates.append((score, query_id, peptide))\n        candidates.sort(reverse=True)\n        if not candidates or (len(candidates) > 1 and candidates[0][0] - candidates[1][0] < 0.1):\n            continue\n        score, query_id, peptide = candidates[0]\n        predictions.append(dict(query_id=query_id, target_id=target['target_id'],\n                                claim=peptide, secondary_claim=hla, score=score))\n    return sorted(predictions, key=lambda row: (-row['score'], row['query_id'], row['target_id']))[:225]\n\n\nif __name__ == '__main__':\n    main()\n"
+}

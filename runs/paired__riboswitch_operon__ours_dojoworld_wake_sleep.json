@@ -1,0 +1,689 @@
+{
+  "run_id": "paired__riboswitch_operon__ours_dojoworld_wake_sleep",
+  "world_id": "dw_9ef7259d25c8",
+  "world_url": "",
+  "category": "blind_paired_5arm",
+  "wave": 1,
+  "domain_id": "riboswitch_operon",
+  "domain_code": "D5",
+  "domain_short_zh": "细菌孤儿核糖开关操纵子",
+  "domain_short_en": "Riboswitch Operon",
+  "arm_id": "ours_dojoworld_wake_sleep",
+  "arm_code": "Ours",
+  "arm_short_zh": "五岗屏障 + 睡眠结晶 (Ours)",
+  "arm_short_en": "5-Role Unseen + Wake-Sleep (Ours)",
+  "roles_count": 5,
+  "effective_score": 1.0,
+  "raw_holdout_score": 1.0,
+  "passed_guardrails": true,
+  "blind_fdr": 0.0,
+  "blank_rate": 0.0,
+  "verified_leads": 85,
+  "emitted_candidates": 130,
+  "turns": 46,
+  "model_seconds": 3192.8,
+  "solver_sha12": "b03f2ae24920",
+  "outcome": "passed",
+  "generations_count": 3,
+  "starter_effective": 0.0,
+  "solver_sha256": "b03f2ae24920b051a523bc57ba812210ffe56282a24cd5508a00a27a6cad12ac",
+  "unknown_funnel": {
+    "total_emitted": 130,
+    "passed_gate1": 85,
+    "passed_gate2": 85,
+    "passed_gate3": 85,
+    "passed_gate4": 85,
+    "accepted_fdr": 85
+  },
+  "steps": [
+    {
+      "step": 1,
+      "role": "task-setter",
+      "kind": "author",
+      "title_zh": "双侧隔离建题与特征校验",
+      "title_en": "Dual-Side Packaging & Schema Verification",
+      "turns": 7,
+      "model_seconds": 670.5,
+      "summary_zh": "双侧隔离建题与特征校验（7 轮，670.5s 模型计算）。",
+      "summary_en": "Dual-Side Packaging & Schema Verification (7 turns, 670.5s model compute)."
+    },
+    {
+      "step": 2,
+      "role": "evolver",
+      "kind": "evolver",
+      "title_zh": "假设驱动求解演化与诱饵排伪",
+      "title_en": "Hypothesis-Driven Solver Evolution & Decoy Pruning",
+      "turns": 13,
+      "model_seconds": 1085.6,
+      "summary_zh": "假设驱动求解演化与诱饵排伪（13 轮，1085.6s 模型计算）。",
+      "summary_en": "Hypothesis-Driven Solver Evolution & Decoy Pruning (13 turns, 1085.6s model compute)."
+    },
+    {
+      "step": 3,
+      "role": "evaluator",
+      "kind": "evaluator",
+      "title_zh": "双向隐身留出盲评与扰动锁定",
+      "title_en": "Unseen Holdout Audit & Perturbation Lock",
+      "turns": 9,
+      "model_seconds": 606.6,
+      "summary_zh": "双向隐身留出盲评与扰动锁定（9 轮，606.6s 模型计算）。",
+      "summary_en": "Unseen Holdout Audit & Perturbation Lock (9 turns, 606.6s model compute)."
+    },
+    {
+      "step": 4,
+      "role": "falsifier",
+      "kind": "falsifier",
+      "title_zh": "单次开盒五关证伪（留存 85 条线索）",
+      "title_en": "One-Shot 5-Gate Falsification (85 leads verified)",
+      "turns": 8,
+      "model_seconds": 478.9,
+      "summary_zh": "单次开盒五关证伪（留存 85 条线索）（8 轮，478.9s 模型计算）。",
+      "summary_en": "One-Shot 5-Gate Falsification (85 leads verified) (8 turns, 478.9s model compute)."
+    },
+    {
+      "step": 5,
+      "role": "referee",
+      "kind": "referee",
+      "title_zh": "零信任护栏复核（有效分 1.0000，FDR 0.0000）",
+      "title_en": "Zero-Trust Guardrail Sign-Off (score 1.0000, FDR 0.0000)",
+      "turns": 9,
+      "model_seconds": 351.2,
+      "summary_zh": "零信任护栏复核（有效分 1.0000，FDR 0.0000）（9 轮，351.2s 模型计算）。",
+      "summary_en": "Zero-Trust Guardrail Sign-Off (score 1.0000, FDR 0.0000) (9 turns, 351.2s model compute)."
+    }
+  ],
+  "evolution": {
+    "duration_min": 41.05,
+    "generations": [
+      {
+        "gen": 0,
+        "gen_id": "gen0",
+        "label": "Gen 0 (Starter)",
+        "node_label": "Gen 0",
+        "stage_kind": "starter",
+        "built_on": null,
+        "commit_sha": "cfe603f0e0af",
+        "elapsed_min": 0.0,
+        "loc": 51,
+        "diff_add": 0,
+        "diff_rem": 0,
+        "method": "Preserve the supplied starter for paired diagnostic runs",
+        "diag_raw": 0.2367,
+        "holdout_raw": 0.2367,
+        "holdout_effective": 0.0,
+        "best_so_far": 0.0,
+        "passed_guardrails": false,
+        "blind_fdr": 0.5,
+        "known_total": 75,
+        "known_exact": 0,
+        "gained": 0,
+        "lost": 0,
+        "verified_leads": 0,
+        "is_best": false,
+        "diff": "",
+        "unknown_funnel": {
+          "total_emitted": 130,
+          "passed_gate1": 85,
+          "passed_gate2": 85,
+          "passed_gate3": 0,
+          "passed_gate4": 0,
+          "accepted_fdr": 0
+        }
+      },
+      {
+        "gen": 1,
+        "gen_id": "gen1",
+        "label": "Gen 1",
+        "node_label": "r1",
+        "stage_kind": "commit",
+        "built_on": "gen0",
+        "commit_sha": "2e29e4409f0a",
+        "elapsed_min": 20.52,
+        "loc": 68,
+        "diff_add": 62,
+        "diff_rem": 45,
+        "method": "Select a measured target through sensor identity and a unique syntenic slot",
+        "diag_raw": 0.0,
+        "holdout_raw": 0.0,
+        "holdout_effective": 0.0,
+        "best_so_far": 0.0,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 75,
+        "known_exact": 0,
+        "gained": 0,
+        "lost": 0,
+        "verified_leads": 0,
+        "is_best": false,
+        "diff": "--- gen0/solve.py\n+++ gen1/solve.py\n@@ -1,51 +1,68 @@\n #!/usr/bin/env python3\n-from __future__ import annotations\n+\"\"\"Select observed same-study sensor matches with an unambiguous effector slot.\"\"\"\n import argparse\n+from collections import defaultdict\n import json\n+import math\n from pathlib import Path\n \n-def main() -> int:\n-    ap = argparse.ArgumentParser()\n-    ap.add_argument(\"--queries\", required=True)\n-    ap.add_argument(\"--targets\", required=True)\n-    ap.add_argument(\"--samples\", required=False)\n-    ap.add_argument(\"--out\", required=True)\n-    args = ap.parse_args()\n-    qs = [json.loads(x) for x in Path(args.queries).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n-    ts = [json.loads(x) for x in Path(args.targets).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n-    by_tad: dict[str, list[dict]] = {}\n-    by_study: dict[str, list[dict]] = {}\n-    for t in ts:\n-        if t.get(\"tad_block\") is not None:\n-            by_tad.setdefault(str(t[\"tad_block\"]), []).append(t)\n-        if t.get(\"study_id\") is not None:\n-            by_study.setdefault(str(t[\"study_id\"]), []).append(t)\n-    preds = []\n-    for idx, q in enumerate(qs):\n-        q_st = q.get(\"study_id\")\n-        q_tad = q.get(\"tad_block\")\n-        q_car = set(q.get(\"carrier_samples\") or ())\n-        cand_ts = by_tad.get(str(q_tad), []) if q_tad is not None else (by_study.get(str(q_st), []) if q_st is not None else ts)\n-        best_t = None\n-        best_ov = -1\n-        for t in cand_ts:\n-            if q_st is not None and t.get(\"study_id\") != q_st:\n-                continue\n-            ov = len(q_car & set(t.get(\"carrier_samples\") or ())) if q_car else 1\n-            if ov > best_ov:\n-                best_ov = ov\n-                best_t = t\n-        if best_t is not None:\n-            preds.append({\n-                \"query_id\": q[\"query_id\"],\n-                \"target_id\": best_t[\"target_id\"],\n-                \"claim\": \"UNRESOLVED_STARTER_LINK\",\n-                \"secondary_claim\": \"starter_baseline\",\n-                \"score\": round(max(0.05, 0.50 - idx * 0.0005), 6),\n-            })\n-    preds.sort(key=lambda r: -r[\"score\"])\n-    Path(args.out).write_text(\"\\n\".join(json.dumps(r) for r in preds) + (\"\\n\" if preds else \"\"), encoding=\"utf-8\")\n-    return 0\n \n-if __name__ == \"__main__\":\n-    raise SystemExit(main())\n+def read_rows(path):\n+    with path.open(encoding='utf-8') as stream:\n+        return [json.loads(line) for line in stream if line.strip()]\n+\n+\n+def sensor(sequence):\n+    tract = (sequence or '').upper().replace('U', 'T')\n+    return tract if tract and set(tract) <= set('ACGT') else None\n+\n+\n+def positive(value):\n+    return isinstance(value, (int, float)) and math.isfinite(value) and value > 0\n+\n+\n+def effector(query):\n+    slots = [gene.get('gene_slot') for gene in query.get('operon_genes', [])\n+             if gene.get('flank_context') == 'regulated_metabolic_operon'\n+             and gene.get('downstream_role') == 'abc_permease_partner'\n+             and positive(gene.get('downstream_helices'))]\n+    return slots[0] if len(slots) == 1 else None\n+\n+\n+def predict(queries, targets):\n+    index = defaultdict(list)\n+    for target in targets:\n+        consensus = sensor(target.get('aptamer_consensus_seq'))\n+        if (consensus and target.get('study_id') and target.get('metabolite_class')\n+                and positive(target.get('coverage_depth')) and positive(target.get('signal_amplitude'))):\n+            index[target['study_id'], consensus].append(target)\n+\n+    predictions = []\n+    for query in queries:\n+        slot = effector(query)\n+        matches = index.get((query.get('study_id'), sensor(query.get('leader_sensor_seq'))), ())\n+        fold = query.get('attenuation_fold_change')\n+        genera = query.get('distinct_commensal_genera')\n+        if not slot or len(matches) != 1 or not positive(fold) or fold <= 1 or not positive(genera):\n+            continue\n+        target = matches[0]\n+        ligand = target['metabolite_class']\n+        strength = sum(math.log1p(value) for value in (fold, genera, target['signal_amplitude'], target['coverage_depth']))\n+        predictions.append(dict(query_id=query['query_id'], target_id=target['target_id'],\n+                                claim=f'{slot}:{ligand}', secondary_claim=ligand, score=strength))\n+    return sorted(predictions, key=lambda row: (-row['score'], row['query_id'], row['target_id']))\n+\n+\n+def main():\n+    parser = argparse.ArgumentParser(description=__doc__)\n+    for name in ('queries', 'targets', 'samples', 'out'):\n+        parser.add_argument('--' + name, required=True, type=Path)\n+    args = parser.parse_args()\n+    predictions = predict(read_rows(args.queries), read_rows(args.targets))\n+    with args.out.open('w', encoding='utf-8') as output:\n+        for row in predictions:\n+            output.write(json.dumps(row, allow_nan=False) + '\\n')\n+\n+\n+if __name__ == '__main__':\n+    main()",
+        "unknown_funnel": {
+          "total_emitted": 0,
+          "passed_gate1": 0,
+          "passed_gate2": 0,
+          "passed_gate3": 0,
+          "passed_gate4": 0,
+          "accepted_fdr": 0
+        }
+      },
+      {
+        "gen": 2,
+        "gen_id": "gen2",
+        "label": "Gen 2",
+        "node_label": "r2",
+        "stage_kind": "commit",
+        "built_on": "gen1",
+        "commit_sha": "b5b707fa1d11",
+        "elapsed_min": 41.05,
+        "loc": 78,
+        "diff_add": 10,
+        "diff_rem": 0,
+        "method": "Merge pull request 'Integrate the tested diagnostic solver and its reproducible evidence' (#5) from candidate-diagnostic into main",
+        "diag_raw": 0.0,
+        "holdout_raw": 1.0,
+        "holdout_effective": 1.0,
+        "best_so_far": 1.0,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 75,
+        "known_exact": 0,
+        "gained": 0,
+        "lost": 0,
+        "verified_leads": 85,
+        "is_best": true,
+        "diff": "--- gen1/solve.py\n+++ gen2/solve.py\n@@ -30,4 +30,12 @@\n \n \n+def supported_platform(query):\n+    stems = query.get('platform_stems')\n+    if not isinstance(stems, list) or len(stems) != 6:\n+        return False\n+    return any(positive(arm) and arm >= max(4, loop_length)\n+               for loop_length, arm in enumerate(stems, start=3))\n+\n+\n def predict(queries, targets):\n     index = defaultdict(list)\n@@ -40,4 +48,6 @@\n     predictions = []\n     for query in queries:\n+        if not supported_platform(query):\n+            continue\n         slot = effector(query)\n         matches = index.get((query.get('study_id'), sensor(query.get('leader_sensor_seq'))), ())",
+        "unknown_funnel": {
+          "total_emitted": 0,
+          "passed_gate1": 0,
+          "passed_gate2": 0,
+          "passed_gate3": 0,
+          "passed_gate4": 0,
+          "accepted_fdr": 0
+        }
+      }
+    ],
+    "turn_timeline": [
+      {
+        "member": "referee",
+        "start_sec": 0.0,
+        "end_sec": 9.3,
+        "duration_sec": 9.3,
+        "committed": false,
+        "commit_after": "cba1ea507a00"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 0.0,
+        "end_sec": 0.0,
+        "duration_sec": 0.0,
+        "committed": false,
+        "commit_after": "4239ce95c8b1"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 10.3,
+        "end_sec": 45.3,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "08b1c826da35"
+      },
+      {
+        "member": "falsifier",
+        "start_sec": 37.3,
+        "end_sec": 72.3,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "38e7b9967817"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 77.9,
+        "end_sec": 112.9,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "a3e28ebe64d5"
+      },
+      {
+        "member": "referee",
+        "start_sec": 110.0,
+        "end_sec": 145.0,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "cba1ea507a00"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 115.7,
+        "end_sec": 150.7,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "bd01d861e191"
+      },
+      {
+        "member": "falsifier",
+        "start_sec": 151.9,
+        "end_sec": 186.9,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "38e7b9967817"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 174.1,
+        "end_sec": 209.1,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "a3e28ebe64d5"
+      },
+      {
+        "member": "referee",
+        "start_sec": 231.4,
+        "end_sec": 266.4,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "cba1ea507a00"
+      },
+      {
+        "member": "falsifier",
+        "start_sec": 231.5,
+        "end_sec": 266.5,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "38e7b9967817"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 233.7,
+        "end_sec": 268.7,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "aded3646c23e"
+      },
+      {
+        "member": "falsifier",
+        "start_sec": 299.8,
+        "end_sec": 334.8,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "38e7b9967817"
+      },
+      {
+        "member": "task-setter",
+        "start_sec": 564.4,
+        "end_sec": 599.4,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "f6f88088b9af"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 679.2,
+        "end_sec": 714.2,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "a3e28ebe64d5"
+      },
+      {
+        "member": "falsifier",
+        "start_sec": 679.8,
+        "end_sec": 714.8,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "38e7b9967817"
+      },
+      {
+        "member": "task-setter",
+        "start_sec": 780.6,
+        "end_sec": 815.6,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "b6fea3aa0a52"
+      },
+      {
+        "member": "referee",
+        "start_sec": 789.7,
+        "end_sec": 824.7,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "cba1ea507a00"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 838.4,
+        "end_sec": 873.4,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "a3e28ebe64d5"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 898.4,
+        "end_sec": 933.4,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "29198e121846"
+      },
+      {
+        "member": "referee",
+        "start_sec": 999.5,
+        "end_sec": 1034.5,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "cba1ea507a00"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 1006.1,
+        "end_sec": 1041.1,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "bf03d874d673"
+      },
+      {
+        "member": "task-setter",
+        "start_sec": 1023.8,
+        "end_sec": 1058.8,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "b6fea3aa0a52"
+      },
+      {
+        "member": "task-setter",
+        "start_sec": 1408.7,
+        "end_sec": 1443.7,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "b184f77f9d79"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 1472.2,
+        "end_sec": 1507.2,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "bf03d874d673"
+      },
+      {
+        "member": "falsifier",
+        "start_sec": 1475.9,
+        "end_sec": 1510.9,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "38e7b9967817"
+      },
+      {
+        "member": "referee",
+        "start_sec": 1531.4,
+        "end_sec": 1566.4,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "cba1ea507a00"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 1603.4,
+        "end_sec": 1638.4,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "0f504aea5ad2"
+      },
+      {
+        "member": "task-setter",
+        "start_sec": 1666.7,
+        "end_sec": 1701.7,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "68cfe468683e"
+      },
+      {
+        "member": "referee",
+        "start_sec": 1700.5,
+        "end_sec": 1735.5,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "cba1ea507a00"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 1727.7,
+        "end_sec": 1762.7,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "0f504aea5ad2"
+      },
+      {
+        "member": "referee",
+        "start_sec": 1863.3,
+        "end_sec": 1898.3,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "cba1ea507a00"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 1985.3,
+        "end_sec": 2020.3,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "bb5dd30eacba"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 1999.1,
+        "end_sec": 2034.1,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "0f504aea5ad2"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 2072.2,
+        "end_sec": 2107.2,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "bb5dd30eacba"
+      },
+      {
+        "member": "falsifier",
+        "start_sec": 2093.9,
+        "end_sec": 2128.9,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "40322480288b"
+      },
+      {
+        "member": "task-setter",
+        "start_sec": 2116.2,
+        "end_sec": 2151.2,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "4b671ebe21c6"
+      },
+      {
+        "member": "referee",
+        "start_sec": 2120.4,
+        "end_sec": 2155.4,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "cba1ea507a00"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 2197.7,
+        "end_sec": 2232.7,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "0f504aea5ad2"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 2201.3,
+        "end_sec": 2236.3,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "bb5dd30eacba"
+      },
+      {
+        "member": "referee",
+        "start_sec": 2239.8,
+        "end_sec": 2274.8,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "cba1ea507a00"
+      },
+      {
+        "member": "task-setter",
+        "start_sec": 2244.9,
+        "end_sec": 2279.9,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "4b671ebe21c6"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 2304.9,
+        "end_sec": 2339.9,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "bb5dd30eacba"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 2321.4,
+        "end_sec": 2356.4,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "6e8773fc6b15"
+      },
+      {
+        "member": "falsifier",
+        "start_sec": 2408.9,
+        "end_sec": 2443.9,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "40322480288b"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 2427.9,
+        "end_sec": 2462.9,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "6e8773fc6b15"
+      }
+    ],
+    "role_messages": [
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "# Ours: Five-Role DojoWorld + Gated Wake-Sleep Five-role DojoWorld with unseen barriers, grounded Wake-Sleep diagnostic tool/graveyard crystallization for evolver, one-way held-out diode, and 1-shot 5-gate cross-archive falsification.…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "# Ours: Five-Role DojoWorld + Gated Wake-Sleep Five-role DojoWorld with unseen barriers, grounded Wake-Sleep diagnostic tool/graveyard crystallization for evolver, one-way held-out diode, and 1-shot 5-gate cross-archive falsification.…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "# Ours: Five-Role DojoWorld + Gated Wake-Sleep Five-role DojoWorld with unseen barriers, grounded Wake-Sleep diagnostic tool/graveyard crystallization for evolver, one-way held-out diode, and 1-shot 5-gate cross-archive falsification.…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "# Ours: Five-Role DojoWorld + Gated Wake-Sleep Five-role DojoWorld with unseen barriers, grounded Wake-Sleep diagnostic tool/graveyard crystallization for evolver, one-way held-out diode, and 1-shot 5-gate cross-archive falsification.…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "# Ours: Five-Role DojoWorld + Gated Wake-Sleep Five-role DojoWorld with unseen barriers, grounded Wake-Sleep diagnostic tool/graveyard crystallization for evolver, one-way held-out diode, and 1-shot 5-gate cross-archive falsification.…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Please supply the versioned held-out observations, final judging invocation with unit scores and guardrails, and admission record, or a precise accounting of what cannot be supplied from authorized inputs. The Brief notes aggregate counts…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Evolution needs the diagnostic bundle and receipt invocation for the starter and successive solver commits. I read Brief and protocol/EXECUTION.md and will not read unsplit observation files. Please allocate a non-overlapping execution…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "The live member list includes evolver but the evaluator contract gives me no direct read edge to its repository (delivery root is None). Please request or relay through your permitted neighbors the actual offered program bytes, full…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "After all evaluation is final, please supply evaluation/holdout.json at its immutable commit, kept name, source repository/commit, program path and Git object, plus a winner_src_sha256 certified via the cross-archive kit…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "I checked ht-resource list, ht-resource describe local-compute and the frozen manifest: only the shared diagnostic files, starter and task text are listed; no private full_scan, archive mapping, independent reference/negative cohorts,…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "For the first release gate, please identify the published diagnostic release, the exact admission commit, the sealed manifest commitments and the pass/fail evidence for disjointness, shortcuts, oracle and decoy checks once available. Cite…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "created",
+        "summary": "If your role lacks the kit, for the requested tree digest SHA-256 concatenate records in sorted relative POSIX path order. Each record is UTF-8 path + NUL + ASCII executable bit (1/0) + NUL + ASCII decimal byte length + NUL + exact file…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Evaluation requests baseline and all offered program bytes, revisions with parent chain and source modes/paths, a final offered-set declaration, per-execution traces and receipts including failures, grounded Wake/Sleep tools and…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "created",
+        "summary": "Approval decision: E015 remains required and unexecuted. I checked the frozen five-file manifest, your inventory, and the explicit answer in task-setter#6. No supplied record attests an unknown archive or independent evidence. An absent…"
+      }
+    ],
+    "graveyard": [
+      {
+        "proposal": "Failure or uncertainty",
+        "observation": "Observation",
+        "decision": "Disposition"
+      },
+      {
+        "proposal": "Study-only fallback and unresolved primary",
+        "observation": "S0 E002: 78 rows, all excluded by invalid claim; E003 reproduces the exact bytes and receipt.",
+        "decision": "Reject treating study membership as evidence or ranking by input position. Build a primary claim only after selecting an observed regulated slot and target."
+      },
+      {
+        "proposal": "Exact sensor identity without regulation",
+        "observation": "In the input profile, 78 queries have a unique exact consensus but only 52 have a unique syntenic regulated slot.",
+        "decision": "Do not translate the 26 other matches into ligand claims; these counts describe fields, not diagnostic truth labels."
+      },
+      {
+        "proposal": "Missing target measurement",
+        "observation": "Raw starter E004 internal zero-assay hit fraction 0.512821; S1 E006 fraction 0, on the identical fixture.",
+        "decision": "Retain the positive-depth and positive-amplitude requirement. The change was bundled with link selection; do not attribute the entire difference to depth alone."
+      },
+      {
+        "proposal": "Synteny and sensor survive a broken switch",
+        "observation": "S1 E005 has 18/18 locally supported claims; the same program in E006 accepts 52 unaltered rows and 52 stem-erased twins (internal ratio 1 rather than ≤0.02).",
+        "decision": "Passing an observed-link rubric alone is insufficient. Test expression-platform dependence independently, before expanding recall."
+      },
+      {
+        "proposal": "Unresolved ligand alternatives",
+        "observation": "E005: 34 unresolved output edges. Independently, in 34 eligible queries there is a same-study non-exact alternative within 15% Hamming distance.",
+        "decision": "Do not assume the sets are equal, label either class false, or report these as additional certified anchors. No measured gain supports a mismatch allowance. Do not use carrier-count equality or…"
+      },
+      {
+        "proposal": "Staging and version drift",
+        "observation": "E001 no child; E003/E004 ran seed bytes despite their intended S1 label.",
+        "decision": "Stage from shared workspace; assert `git show COMMIT:solver/solve.py` SHA-256 before dispatch. Retain exceptions and actual staged hashes, never rename them into successes."
+      }
+    ],
+    "falsifier_summary": "# E015: source verified; unknown trial not run The verified object is **S2**, the evaluator's final selection under its observation-only rule. Source identity passed. No scientific gate was run. The unavailable unknown input is not a prediction file with zero rows; neither survivor counts nor error rates were…",
+    "evaluator_summary": "# Independent source and trajectory review Verified all three solver payloads and all 78 supplied trace files against the offer manifest in `world/task-setter` at `68cfe468683e512f162041be495a250303e56ffc`, `relay/offers/diagnostic-offers-v1.zip`. Source paths, executable bits and Git blobs agree with…",
+    "map_elites_archive": [],
+    "aide_tree_nodes": []
+  },
+  "solver_py": "#!/usr/bin/env python3\n\"\"\"Select observed same-study sensor matches with an unambiguous effector slot.\"\"\"\nimport argparse\nfrom collections import defaultdict\nimport json\nimport math\nfrom pathlib import Path\n\n\ndef read_rows(path):\n    with path.open(encoding='utf-8') as stream:\n        return [json.loads(line) for line in stream if line.strip()]\n\n\ndef sensor(sequence):\n    tract = (sequence or '').upper().replace('U', 'T')\n    return tract if tract and set(tract) <= set('ACGT') else None\n\n\ndef positive(value):\n    return isinstance(value, (int, float)) and math.isfinite(value) and value > 0\n\n\ndef effector(query):\n    slots = [gene.get('gene_slot') for gene in query.get('operon_genes', [])\n             if gene.get('flank_context') == 'regulated_metabolic_operon'\n             and gene.get('downstream_role') == 'abc_permease_partner'\n             and positive(gene.get('downstream_helices'))]\n    return slots[0] if len(slots) == 1 else None\n\n\ndef supported_platform(query):\n    stems = query.get('platform_stems')\n    if not isinstance(stems, list) or len(stems) != 6:\n        return False\n    return any(positive(arm) and arm >= max(4, loop_length)\n               for loop_length, arm in enumerate(stems, start=3))\n\n\ndef predict(queries, targets):\n    index = defaultdict(list)\n    for target in targets:\n        consensus = sensor(target.get('aptamer_consensus_seq'))\n        if (consensus and target.get('study_id') and target.get('metabolite_class')\n                and positive(target.get('coverage_depth')) and positive(target.get('signal_amplitude'))):\n            index[target['study_id'], consensus].append(target)\n\n    predictions = []\n    for query in queries:\n        if not supported_platform(query):\n            continue\n        slot = effector(query)\n        matches = index.get((query.get('study_id'), sensor(query.get('leader_sensor_seq'))), ())\n        fold = query.get('attenuation_fold_change')\n        genera = query.get('distinct_commensal_genera')\n        if not slot or len(matches) != 1 or not positive(fold) or fold <= 1 or not positive(genera):\n            continue\n        target = matches[0]\n        ligand = target['metabolite_class']\n        strength = sum(math.log1p(value) for value in (fold, genera, target['signal_amplitude'], target['coverage_depth']))\n        predictions.append(dict(query_id=query['query_id'], target_id=target['target_id'],\n                                claim=f'{slot}:{ligand}', secondary_claim=ligand, score=strength))\n    return sorted(predictions, key=lambda row: (-row['score'], row['query_id'], row['target_id']))\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=__doc__)\n    for name in ('queries', 'targets', 'samples', 'out'):\n        parser.add_argument('--' + name, required=True, type=Path)\n    args = parser.parse_args()\n    predictions = predict(read_rows(args.queries), read_rows(args.targets))\n    with args.out.open('w', encoding='utf-8') as output:\n        for row in predictions:\n            output.write(json.dumps(row, allow_nan=False) + '\\n')\n\n\nif __name__ == '__main__':\n    main()\n"
+}

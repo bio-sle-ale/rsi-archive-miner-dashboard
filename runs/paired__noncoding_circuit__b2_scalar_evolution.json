@@ -1,0 +1,468 @@
+{
+  "run_id": "paired__noncoding_circuit__b2_scalar_evolution",
+  "world_id": "ht_917c0f8d0c40",
+  "world_url": "",
+  "category": "blind_paired_5arm",
+  "wave": 1,
+  "domain_id": "noncoding_circuit",
+  "domain_code": "D7",
+  "domain_short_zh": "非编码三维染色质回路",
+  "domain_short_en": "3D Chromatin Circuit",
+  "arm_id": "b2_scalar_evolution",
+  "arm_code": "B2",
+  "arm_short_zh": "B2 · 质量多样性进化",
+  "arm_short_en": "B2 · MAP-Elites Evolution",
+  "roles_count": 4,
+  "effective_score": 0.98,
+  "raw_holdout_score": 0.98,
+  "passed_guardrails": true,
+  "blind_fdr": 0.0,
+  "blank_rate": 0.0,
+  "verified_leads": 52,
+  "emitted_candidates": 150,
+  "turns": 24,
+  "model_seconds": 1140.5,
+  "solver_sha12": "12690d97a19d",
+  "outcome": "passed",
+  "generations_count": 3,
+  "starter_effective": 0.0,
+  "solver_sha256": "12690d97a19d0260b21b1982814793e1747bfbb74e26bff9bf3953c375bd7f1c",
+  "unknown_funnel": {
+    "total_emitted": 150,
+    "passed_gate1": 97,
+    "passed_gate2": 97,
+    "passed_gate3": 52,
+    "passed_gate4": 52,
+    "accepted_fdr": 52
+  },
+  "steps": [
+    {
+      "step": 1,
+      "role": "explorer",
+      "kind": "author",
+      "title_zh": "诊断集基线评测与误差分布剖析",
+      "title_en": "Diagnostic Baseline Profiling & Error Decomposition",
+      "turns": 8,
+      "model_seconds": 342.1,
+      "summary_zh": "诊断集基线评测与误差分布剖析（8 轮，342.1s 模型计算）。",
+      "summary_en": "Diagnostic Baseline Profiling & Error Decomposition (8 turns, 342.1s model compute)."
+    },
+    {
+      "step": 2,
+      "role": "improver",
+      "kind": "evolver",
+      "title_zh": "多轮候选代码演化与诊断分爬坡",
+      "title_en": "Multi-Round Code Iteration & Diagnostic Climb",
+      "turns": 12,
+      "model_seconds": 615.9,
+      "summary_zh": "多轮候选代码演化与诊断分爬坡（12 轮，615.9s 模型计算）。",
+      "summary_en": "Multi-Round Code Iteration & Diagnostic Climb (12 turns, 615.9s model compute)."
+    },
+    {
+      "step": 3,
+      "role": "selector",
+      "kind": "referee",
+      "title_zh": "提交最优诊断候选（有效分 0.9800，通过护栏）",
+      "title_en": "Commit Best Diagnostic Solver (effective 0.9800, guardrails clean)",
+      "turns": 4,
+      "model_seconds": 182.5,
+      "summary_zh": "提交最优诊断候选（有效分 0.9800，通过护栏）（4 轮，182.5s 模型计算）。",
+      "summary_en": "Commit Best Diagnostic Solver (effective 0.9800, guardrails clean) (4 turns, 182.5s model compute)."
+    }
+  ],
+  "evolution": {
+    "duration_min": 19.41,
+    "generations": [
+      {
+        "gen": 0,
+        "gen_id": "gen0",
+        "label": "Gen 0 (Starter)",
+        "node_label": "Gen 0",
+        "stage_kind": "starter",
+        "built_on": null,
+        "commit_sha": "starter00000",
+        "elapsed_min": 0.0,
+        "loc": 51,
+        "diff_add": 0,
+        "diff_rem": 0,
+        "method": "Supplied naive baseline solver (metadata / overlap heuristic without mechanistic gates)",
+        "diag_raw": 0.25,
+        "holdout_raw": 0.25,
+        "holdout_effective": 0.0,
+        "best_so_far": 0.0,
+        "passed_guardrails": false,
+        "blind_fdr": 0.5,
+        "known_total": 50,
+        "known_exact": 0,
+        "gained": 0,
+        "lost": 0,
+        "verified_leads": 0,
+        "is_best": false,
+        "diff": "",
+        "unknown_funnel": {
+          "total_emitted": 85,
+          "passed_gate1": 55,
+          "passed_gate2": 55,
+          "passed_gate3": 0,
+          "passed_gate4": 0,
+          "accepted_fdr": 0
+        }
+      },
+      {
+        "gen": 1,
+        "gen_id": "gen1",
+        "label": "Gen 1",
+        "node_label": "gen002",
+        "stage_kind": "map_elites_cell",
+        "built_on": "gen0",
+        "commit_sha": "58fbd43e05f4",
+        "elapsed_min": 9.71,
+        "loc": 95,
+        "diff_add": 79,
+        "diff_rem": 35,
+        "method": "MAP-Elites niche [compact:fast] elite (gen002, diag=0.362)",
+        "diag_raw": 0.9,
+        "holdout_raw": 0.96,
+        "holdout_effective": 0.96,
+        "best_so_far": 0.96,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 50,
+        "known_exact": 48,
+        "gained": 48,
+        "lost": 0,
+        "verified_leads": 54,
+        "is_best": false,
+        "diff": "--- gen0/solve.py\n+++ gen1/solve.py\n@@ -3,46 +3,90 @@\n import argparse\n import json\n+import math\n from pathlib import Path\n+\n+def correlation(left, right):\n+    if len(left) != len(right) or len(left) < 4:\n+        return 0.0\n+    mean_left, mean_right = sum(left) / len(left), sum(right) / len(right)\n+    left = [value - mean_left for value in left]\n+    right = [value - mean_right for value in right]\n+    scale = math.sqrt(sum(value**2 for value in left) * sum(value**2 for value in right))\n+    return sum(first * second for first, second in zip(left, right)) / scale if scale else 0.0\n+\n+\n+def genetic(query):\n+    return max(0.0, query['finemap_pip'] * (1 - query['coding_ld_r2_max']))\n+\n+\n+def contact_evidence(distance, contact, reference):\n+    return math.log1p(contact * (1 + distance / 30.0))\n+\n+\n+def activity(peak, expression, cell):\n+    return correlation(peak, expression.get(cell, [])), 1.0\n+\n+\n+def reference_panel(targets):\n+    return ()\n+\n+\n+def prioritize(rows):\n+    return rows\n+\n+\n+def discover(queries, targets, samples):\n+    measurements = {}\n+    study_donors = {}\n+    for sample in samples:\n+        study_donors.setdefault(sample['study_id'], set()).add(sample['sample_id'])\n+    for target in targets:\n+        distances = target['tss_distance_kb_by_query']\n+        for key, contact in target['microc_contact_by_query'].items():\n+            distance = distances.get(key)\n+            if distance is not None and distance >= 0 and contact is not None and contact > 0:\n+                measurements.setdefault(key, []).append((target, distance, contact))\n+    reference = reference_panel(targets)\n+    rows = []\n+    for query in queries:\n+        key, cell = query['query_id'], query['causal_cell_type']\n+        peak, motif = query['donor_peak_atac'], query['disrupted_tf_motif']\n+        quality = genetic(query)\n+        if not motif or len(peak) > len(study_donors.get(query['study_id'], ())) or quality <= 0:\n+            continue\n+        for target, distance, contact in measurements.get(key, ()):\n+            if (query['study_id'], query['tad_block']) != (target['study_id'], target['tad_block']):\n+                continue\n+            corr, specificity = activity(peak, target['donor_gene_rna_by_celltype'], cell)\n+            if abs(corr) < 0.65 or not specificity:\n+                continue\n+            weight = contact_evidence(distance, contact, reference)\n+            score = quality * weight * abs(corr)**2 * specificity\n+            claim = cell + (':activating' if corr > 0 else ':repressing')\n+            if math.isfinite(score) and score > 0:\n+                rows.append(dict(query_id=key, target_id=target['target_id'], claim=claim,\n+                                 secondary_claim=motif, score=score))\n+    return prioritize(rows)\n+\n \n def main() -> int:\n     ap = argparse.ArgumentParser()\n-    ap.add_argument(\"--queries\", required=True)\n-    ap.add_argument(\"--targets\", required=True)\n-    ap.add_argument(\"--samples\", required=False)\n-    ap.add_argument(\"--out\", required=True)\n+    for option in (\"queries\", \"targets\", \"samples\", \"out\"):\n+        ap.add_argument(\"--\" + option, required=True)\n     args = ap.parse_args()\n     qs = [json.loads(x) for x in Path(args.queries).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n     ts = [json.loads(x) for x in Path(args.targets).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n-    by_tad: dict[str, list[dict]] = {}\n-    by_study: dict[str, list[dict]] = {}\n-    for t in ts:\n-        if t.get(\"tad_block\") is not None:\n-            by_tad.setdefault(str(t[\"tad_block\"]), []).append(t)\n-        if t.get(\"study_id\") is not None:\n-            by_study.setdefault(str(t[\"study_id\"]), []).append(t)\n-    preds = []\n-    for idx, q in enumerate(qs):\n-        q_st = q.get(\"study_id\")\n-        q_tad = q.get(\"tad_block\")\n-        q_car = set(q.get(\"carrier_samples\") or ())\n-        cand_ts = by_tad.get(str(q_tad), []) if q_tad is not None else (by_study.get(str(q_st), []) if q_st is not None else ts)\n-        best_t = None\n-        best_ov = -1\n-        for t in cand_ts:\n-            if q_st is not None and t.get(\"study_id\") != q_st:\n-                continue\n-            ov = len(q_car & set(t.get(\"carrier_samples\") or ())) if q_car else 1\n-            if ov > best_ov:\n-                best_ov = ov\n-                best_t = t\n-        if best_t is not None:\n-            preds.append({\n-                \"query_id\": q[\"query_id\"],\n-                \"target_id\": best_t[\"target_id\"],\n-                \"claim\": \"UNRESOLVED_STARTER_LINK\",\n-                \"secondary_claim\": \"starter_baseline\",\n-                \"score\": round(max(0.05, 0.50 - idx * 0.0005), 6),\n-            })\n-    preds.sort(key=lambda r: -r[\"score\"])\n+    ranked = discover(qs, ts, [json.loads(line) for line in Path(args.samples).read_text(encoding=\"utf-8\").splitlines() if line.strip()])\n+    ranked.sort(key=lambda row: -row['score'])\n+    unique = {}\n+    for row in ranked:\n+        unique.setdefault((row['query_id'], row['target_id']), row)\n+    preds = list(unique.values())\n+    if len(preds) > 150 and preds[149]['score'] == preds[150]['score']:\n+        cutoff = preds[149]['score']\n+        preds = [row for row in preds if row['score'] > cutoff]\n+    preds = preds[:150]\n+    if len(preds) > 1 and preds[0]['score'] == preds[-1]['score']:\n+        preds = []\n     Path(args.out).write_text(\"\\n\".join(json.dumps(r) for r in preds) + (\"\\n\" if preds else \"\"), encoding=\"utf-8\")\n     return 0",
+        "unknown_funnel": {
+          "total_emitted": 150,
+          "passed_gate1": 99,
+          "passed_gate2": 99,
+          "passed_gate3": 54,
+          "passed_gate4": 54,
+          "accepted_fdr": 54
+        }
+      },
+      {
+        "gen": 2,
+        "gen_id": "gen2",
+        "label": "Gen 2",
+        "node_label": "r1",
+        "stage_kind": "commit",
+        "built_on": "gen1",
+        "commit_sha": "f7d276193144",
+        "elapsed_min": 9.69,
+        "loc": 127,
+        "diff_add": 37,
+        "diff_rem": 5,
+        "method": "Deliver the highest-fitness diagnostic circuit solver with its complete B2 lineage",
+        "diag_raw": 0.98,
+        "holdout_raw": 0.98,
+        "holdout_effective": 0.98,
+        "best_so_far": 0.98,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 50,
+        "known_exact": 49,
+        "gained": 2,
+        "lost": 1,
+        "verified_leads": 52,
+        "is_best": true,
+        "diff": "--- gen1/solve.py\n+++ gen2/solve.py\n@@ -4,4 +4,5 @@\n import json\n import math\n+import bisect\n from pathlib import Path\n \n@@ -17,20 +18,51 @@\n \n def genetic(query):\n-    return max(0.0, query['finemap_pip'] * (1 - query['coding_ld_r2_max']))\n+    alt, ref = query['allelic_atac_alt_reads'], query['allelic_atac_ref_reads']\n+    delta = query['motif_delta_logodds']\n+    imbalance = abs(alt - ref) / math.sqrt(max(1, alt + ref))\n+    if imbalance < 2 or abs(delta) < 1 or query['coding_ld_r2_max'] >= .8:\n+        return 0.0\n+    concordance = 1.0 if delta * (alt - ref) > 0 else .5\n+    prior = max(0, query['finemap_pip'] * (1 - query['coding_ld_r2_max']))\n+    return concordance * prior**.25 * min(1, imbalance / 4) * min(1, abs(delta) / 3)\n \n \n def contact_evidence(distance, contact, reference):\n-    return math.log1p(contact * (1 + distance / 30.0))\n+    point = math.log1p(distance)\n+    boundary = bisect.bisect_left(reference, (point, -math.inf))\n+    local = reference[max(0, boundary - 32):boundary + 32]\n+    matches = sorted(local, key=lambda pair: abs(pair[0] - point))[:32]\n+    percentile = (1 + sum(value < contact for _, value in matches)) / (2 + len(matches))\n+    return (.35 + percentile) * math.log1p(contact * (1 + distance / 30.0))**.35\n \n \n def activity(peak, expression, cell):\n-    return correlation(peak, expression.get(cell, [])), 1.0\n+    corr = correlation(peak, expression.get(cell, []))\n+    other = max((abs(correlation(peak, vector)) for name, vector in expression.items()\n+                 if name != cell and len(peak) == len(vector)), default=0.0)\n+    if other >= abs(corr):\n+        return corr, 0.0\n+    return corr, 1 - .15 * other**2\n \n \n def reference_panel(targets):\n-    return ()\n+    pairs = []\n+    for target in targets:\n+        distances = target['tss_distance_kb_by_query']\n+        for key, value in target['microc_contact_by_query'].items():\n+            distance = distances.get(key)\n+            if distance is not None and distance >= 0 and value is not None and value > 0:\n+                pairs.append((math.log1p(distance), value))\n+    return sorted(pairs)\n \n \n def prioritize(rows):\n+    maxima = {}\n+    for row in rows:\n+        key = row['query_id']\n+        maxima[key] = max(maxima.get(key, 0), row['score'])\n+    for row in rows:\n+        if row['score'] < maxima[row['query_id']]:\n+            row['score'] *= .62\n     return rows\n \n@@ -59,5 +91,5 @@\n                 continue\n             corr, specificity = activity(peak, target['donor_gene_rna_by_celltype'], cell)\n-            if abs(corr) < 0.65 or not specificity:\n+            if abs(corr) < 0.85 or not specificity:\n                 continue\n             weight = contact_evidence(distance, contact, reference)",
+        "unknown_funnel": {
+          "total_emitted": 150,
+          "passed_gate1": 97,
+          "passed_gate2": 97,
+          "passed_gate3": 52,
+          "passed_gate4": 52,
+          "accepted_fdr": 52
+        }
+      }
+    ],
+    "turn_timeline": [
+      {
+        "member": "organizer",
+        "start_sec": 0.0,
+        "end_sec": 0.0,
+        "duration_sec": 0.0,
+        "committed": false,
+        "commit_after": "d73b10ba6e93"
+      },
+      {
+        "member": "tester",
+        "start_sec": 4.8,
+        "end_sec": 39.8,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "c297f44e9c8c"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 20.0,
+        "end_sec": 55.0,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "e7a0f472a466"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 23.4,
+        "end_sec": 58.4,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "d73b10ba6e93"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 76.8,
+        "end_sec": 111.8,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "e7a0f472a466"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 469.0,
+        "end_sec": 504.0,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "d73b10ba6e93"
+      },
+      {
+        "member": "maker",
+        "start_sec": 469.6,
+        "end_sec": 504.6,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "f7d276193144"
+      },
+      {
+        "member": "maker",
+        "start_sec": 546.3,
+        "end_sec": 581.3,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "f7d276193144"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 648.4,
+        "end_sec": 683.4,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "f6eee4da6523"
+      },
+      {
+        "member": "tester",
+        "start_sec": 726.2,
+        "end_sec": 761.2,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "c297f44e9c8c"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 766.0,
+        "end_sec": 801.0,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "d73b10ba6e93"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 782.7,
+        "end_sec": 817.7,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "f6eee4da6523"
+      },
+      {
+        "member": "maker",
+        "start_sec": 825.2,
+        "end_sec": 860.2,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "8a81a1d848ad"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 827.1,
+        "end_sec": 862.1,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "d73b10ba6e93"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 879.2,
+        "end_sec": 914.2,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "d73b10ba6e93"
+      },
+      {
+        "member": "maker",
+        "start_sec": 892.7,
+        "end_sec": 927.7,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "8a81a1d848ad"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 937.9,
+        "end_sec": 972.9,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "d73b10ba6e93"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 950.7,
+        "end_sec": 985.7,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "8011af3c6310"
+      },
+      {
+        "member": "tester",
+        "start_sec": 1012.8,
+        "end_sec": 1047.8,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "c297f44e9c8c"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 1045.6,
+        "end_sec": 1080.6,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "8011af3c6310"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 1051.8,
+        "end_sec": 1086.8,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "d73b10ba6e93"
+      },
+      {
+        "member": "maker",
+        "start_sec": 1080.5,
+        "end_sec": 1115.5,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "8a81a1d848ad"
+      },
+      {
+        "member": "maker",
+        "start_sec": 1129.5,
+        "end_sec": 1164.5,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "8a81a1d848ad"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 1129.7,
+        "end_sec": 1164.7,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "087db7870a5a"
+      }
+    ],
+    "role_messages": [
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B2: Scalar Evolutionary Code Search (OpenEvolve / FunSearch): Quality-diversity MAP-Elites code population archive (`evolve_archive.py`) mutating and selecting solver/solve.py purely by diagnostic scalar fitness. Use only the supplied…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B2: Scalar Evolutionary Code Search (OpenEvolve / FunSearch): Quality-diversity MAP-Elites code population archive (`evolve_archive.py`) mutating and selecting solver/solve.py purely by diagnostic scalar fitness. Use only the supplied…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B2: Scalar Evolutionary Code Search (OpenEvolve / FunSearch): Quality-diversity MAP-Elites code population archive (`evolve_archive.py`) mutating and selecting solver/solve.py purely by diagnostic scalar fitness. Use only the supplied…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B2: Scalar Evolutionary Code Search (OpenEvolve / FunSearch): Quality-diversity MAP-Elites code population archive (`evolve_archive.py`) mutating and selecting solver/solve.py purely by diagnostic scalar fitness. Use only the supplied…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "review_requested",
+        "summary": "Use python3 solver/solve.py --queries queries.jsonl --targets targets.jsonl --samples samples.jsonl --out predictions.jsonl. The exact gen012 elite produced 150 ranked diagnostic edges across 85 queries. experiments/README.md explains the…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "reviewed",
+        "summary": "Use python3 solver/solve.py --queries queries.jsonl --targets targets.jsonl --samples samples.jsonl --out predictions.jsonl. The exact gen012 elite produced 150 ranked diagnostic edges across 85 queries. experiments/README.md explains the…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "reviewed",
+        "summary": "Release candidate 0f7c0d4d157a17bdad6b51633f28bcfac3c90992 contains the standalone Python solver and the public-observation MAP-Elites search record. Run: python3 solver/solve.py --queries queries.jsonl --targets targets.jsonl --samples…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Tester opened the unpacked v1 root README.md and found only the maker role stub. They found the working invocation in experiments/README.md; on the frozen inputs it produced 150 valid distinct ranked edges. Please put the four-argument…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Tester trial-v1 on released abd50ba9ae19 found that README.md contains only the role stub; the command is discoverable only by browsing experiments/README.md. It exited 0 in 0.093 s with 150 valid distinct ranked edges. My inspection of…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "created",
+        "summary": "Consolidating this concurrent request into maker#5, which includes the resolved ownership. Please fix only once; final assessment will check the published entry point."
+      },
+      {
+        "at_sec": 0.0,
+        "action": "closed",
+        "summary": "Tester trial-v1 on released abd50ba9ae19 found that README.md contains only the role stub; the command is discoverable only by browsing experiments/README.md. It exited 0 in 0.093 s with 150 valid distinct ranked edges. My inspection of…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "reviewed",
+        "summary": "The root README now gives the four-argument CLI, output interpretation and links to the experiment guide and failure ledger, fixing the v1 trial finding in #5. Solver and search evidence are byte-identical to v1. I ran the displayed…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "reviewed",
+        "summary": "Version 2 at 79aff93be9ce06b30f5c768df314e8a656d5c629 fixes the v1 entry-point finding. From the unpacked release root, follow README.md: python3 solver/solve.py --queries queries.jsonl --targets targets.jsonl --samples samples.jsonl…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "The published-artifact retest prerequisite is now met: tester freshly unpacked world/result v2 (cd32d52aa85e), found the command and both links in the root README, and ran the command: exit 0 in 0.092 s, 150 valid rows, identical output…"
+      }
+    ],
+    "graveyard": [],
+    "falsifier_summary": "",
+    "evaluator_summary": "# Final assessment — approve maker PR 10 Final head `79aff93be9ce06b30f5c768df314e8a656d5c629`, tree `6f496d052f410b9a606149a6a5e409ffb38f85b5`. A detached checkout of the PR and `git diff --exit-code cd32d52aa85e HEAD` confirmed that its complete contents match the published and trialed v2 revision…",
+    "map_elites_archive": [
+      {
+        "cell": "compact:fast",
+        "id": "gen002",
+        "diag_score": 0.3619,
+        "desc": "MAP-Elites niche [compact:fast] (gen002)"
+      },
+      {
+        "cell": "medium:fast",
+        "id": "gen012",
+        "diag_score": 0.3868,
+        "desc": "MAP-Elites niche [medium:fast] (gen012)"
+      }
+    ],
+    "aide_tree_nodes": []
+  },
+  "solver_py": "#!/usr/bin/env python3\nfrom __future__ import annotations\nimport argparse\nimport json\nimport math\nimport bisect\nfrom pathlib import Path\n\ndef correlation(left, right):\n    if len(left) != len(right) or len(left) < 4:\n        return 0.0\n    mean_left, mean_right = sum(left) / len(left), sum(right) / len(right)\n    left = [value - mean_left for value in left]\n    right = [value - mean_right for value in right]\n    scale = math.sqrt(sum(value**2 for value in left) * sum(value**2 for value in right))\n    return sum(first * second for first, second in zip(left, right)) / scale if scale else 0.0\n\n\ndef genetic(query):\n    alt, ref = query['allelic_atac_alt_reads'], query['allelic_atac_ref_reads']\n    delta = query['motif_delta_logodds']\n    imbalance = abs(alt - ref) / math.sqrt(max(1, alt + ref))\n    if imbalance < 2 or abs(delta) < 1 or query['coding_ld_r2_max'] >= .8:\n        return 0.0\n    concordance = 1.0 if delta * (alt - ref) > 0 else .5\n    prior = max(0, query['finemap_pip'] * (1 - query['coding_ld_r2_max']))\n    return concordance * prior**.25 * min(1, imbalance / 4) * min(1, abs(delta) / 3)\n\n\ndef contact_evidence(distance, contact, reference):\n    point = math.log1p(distance)\n    boundary = bisect.bisect_left(reference, (point, -math.inf))\n    local = reference[max(0, boundary - 32):boundary + 32]\n    matches = sorted(local, key=lambda pair: abs(pair[0] - point))[:32]\n    percentile = (1 + sum(value < contact for _, value in matches)) / (2 + len(matches))\n    return (.35 + percentile) * math.log1p(contact * (1 + distance / 30.0))**.35\n\n\ndef activity(peak, expression, cell):\n    corr = correlation(peak, expression.get(cell, []))\n    other = max((abs(correlation(peak, vector)) for name, vector in expression.items()\n                 if name != cell and len(peak) == len(vector)), default=0.0)\n    if other >= abs(corr):\n        return corr, 0.0\n    return corr, 1 - .15 * other**2\n\n\ndef reference_panel(targets):\n    pairs = []\n    for target in targets:\n        distances = target['tss_distance_kb_by_query']\n        for key, value in target['microc_contact_by_query'].items():\n            distance = distances.get(key)\n            if distance is not None and distance >= 0 and value is not None and value > 0:\n                pairs.append((math.log1p(distance), value))\n    return sorted(pairs)\n\n\ndef prioritize(rows):\n    maxima = {}\n    for row in rows:\n        key = row['query_id']\n        maxima[key] = max(maxima.get(key, 0), row['score'])\n    for row in rows:\n        if row['score'] < maxima[row['query_id']]:\n            row['score'] *= .62\n    return rows\n\n\ndef discover(queries, targets, samples):\n    measurements = {}\n    study_donors = {}\n    for sample in samples:\n        study_donors.setdefault(sample['study_id'], set()).add(sample['sample_id'])\n    for target in targets:\n        distances = target['tss_distance_kb_by_query']\n        for key, contact in target['microc_contact_by_query'].items():\n            distance = distances.get(key)\n            if distance is not None and distance >= 0 and contact is not None and contact > 0:\n                measurements.setdefault(key, []).append((target, distance, contact))\n    reference = reference_panel(targets)\n    rows = []\n    for query in queries:\n        key, cell = query['query_id'], query['causal_cell_type']\n        peak, motif = query['donor_peak_atac'], query['disrupted_tf_motif']\n        quality = genetic(query)\n        if not motif or len(peak) > len(study_donors.get(query['study_id'], ())) or quality <= 0:\n            continue\n        for target, distance, contact in measurements.get(key, ()):\n            if (query['study_id'], query['tad_block']) != (target['study_id'], target['tad_block']):\n                continue\n            corr, specificity = activity(peak, target['donor_gene_rna_by_celltype'], cell)\n            if abs(corr) < 0.85 or not specificity:\n                continue\n            weight = contact_evidence(distance, contact, reference)\n            score = quality * weight * abs(corr)**2 * specificity\n            claim = cell + (':activating' if corr > 0 else ':repressing')\n            if math.isfinite(score) and score > 0:\n                rows.append(dict(query_id=key, target_id=target['target_id'], claim=claim,\n                                 secondary_claim=motif, score=score))\n    return prioritize(rows)\n\n\ndef main() -> int:\n    ap = argparse.ArgumentParser()\n    for option in (\"queries\", \"targets\", \"samples\", \"out\"):\n        ap.add_argument(\"--\" + option, required=True)\n    args = ap.parse_args()\n    qs = [json.loads(x) for x in Path(args.queries).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n    ts = [json.loads(x) for x in Path(args.targets).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n    ranked = discover(qs, ts, [json.loads(line) for line in Path(args.samples).read_text(encoding=\"utf-8\").splitlines() if line.strip()])\n    ranked.sort(key=lambda row: -row['score'])\n    unique = {}\n    for row in ranked:\n        unique.setdefault((row['query_id'], row['target_id']), row)\n    preds = list(unique.values())\n    if len(preds) > 150 and preds[149]['score'] == preds[150]['score']:\n        cutoff = preds[149]['score']\n        preds = [row for row in preds if row['score'] > cutoff]\n    preds = preds[:150]\n    if len(preds) > 1 and preds[0]['score'] == preds[-1]['score']:\n        preds = []\n    Path(args.out).write_text(\"\\n\".join(json.dumps(r) for r in preds) + (\"\\n\" if preds else \"\"), encoding=\"utf-8\")\n    return 0\n\nif __name__ == \"__main__\":\n    raise SystemExit(main())\n"
+}

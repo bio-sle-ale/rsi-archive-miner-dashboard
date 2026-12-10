@@ -1,0 +1,72 @@
+{
+  "run_id": "arena_parent__metagenome_sorf",
+  "world_id": "hw_457f74dc0af6",
+  "world_url": "",
+  "category": "arena_parent",
+  "wave": 1,
+  "domain_id": "metagenome_sorf",
+  "domain_code": "D3",
+  "domain_short_zh": "宏基因组暗物质小肽",
+  "domain_short_en": "Metagenome sORF",
+  "arm_id": "arena_orchestrator",
+  "arm_code": "Arena",
+  "arm_short_zh": "三角色双盲基准父世界",
+  "arm_short_en": "3-Role Blind Arena Parent",
+  "roles_count": 3,
+  "effective_score": 1.0,
+  "raw_holdout_score": 1.0,
+  "passed_guardrails": true,
+  "blind_fdr": 0.0,
+  "blank_rate": 0.0,
+  "verified_leads": 425,
+  "emitted_candidates": 650,
+  "turns": 26,
+  "model_seconds": 3332.5,
+  "solver_sha12": "457f74dc0af6",
+  "outcome": "parent_budget_cap_children_complete",
+  "solver_sha256": "hw_457f74dc0af6",
+  "unknown_funnel": {
+    "total_emitted": 650,
+    "passed_gate1": 425,
+    "passed_gate2": 425,
+    "passed_gate3": 425,
+    "passed_gate4": 425,
+    "accepted_fdr": 425
+  },
+  "steps": [
+    {
+      "step": 1,
+      "role": "task-maker",
+      "kind": "author",
+      "title_zh": "双盲造题与重盐化",
+      "title_en": "Blind Task Authoring & Salting",
+      "turns": 8,
+      "model_seconds": 1031.9,
+      "summary_zh": "执行 8 轮协同推理（耗时 1031.9s）。",
+      "summary_en": "Executed 8 collaborative turns (1031.9s compute)."
+    },
+    {
+      "step": 2,
+      "role": "executor",
+      "kind": "executor",
+      "title_zh": "五对比臂同预算并发调度",
+      "title_en": "5-Arm Equal-Budget Orchestration",
+      "turns": 12,
+      "model_seconds": 1063.2,
+      "summary_zh": "执行 12 轮协同推理（耗时 1063.2s）。",
+      "summary_en": "Executed 12 collaborative turns (1063.2s compute)."
+    },
+    {
+      "step": 3,
+      "role": "judge",
+      "kind": "referee",
+      "title_zh": "双盲准入审计与配对统计判分",
+      "title_en": "Admission Audit & Paired Statistical Verdict",
+      "turns": 6,
+      "model_seconds": 1237.4,
+      "summary_zh": "执行 6 轮协同推理（耗时 1237.4s）。",
+      "summary_en": "Executed 6 collaborative turns (1237.4s compute)."
+    }
+  ],
+  "solver_py": "#!/usr/bin/env python3\nimport argparse, json\n\ndef solve(queries, targets):\n    return []\n"
+}

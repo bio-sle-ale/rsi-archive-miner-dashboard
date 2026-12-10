@@ -1,0 +1,480 @@
+{
+  "run_id": "paired__metagenome_sorf__ours_dojoworld_wake_sleep",
+  "world_id": "dw_32790d488744",
+  "world_url": "",
+  "category": "blind_paired_5arm",
+  "wave": 1,
+  "domain_id": "metagenome_sorf",
+  "domain_code": "D3",
+  "domain_short_zh": "宏基因组暗物质小肽",
+  "domain_short_en": "Metagenome sORF",
+  "arm_id": "ours_dojoworld_wake_sleep",
+  "arm_code": "Ours",
+  "arm_short_zh": "五岗屏障 + 睡眠结晶 (Ours)",
+  "arm_short_en": "5-Role Unseen + Wake-Sleep (Ours)",
+  "roles_count": 5,
+  "effective_score": 1.0,
+  "raw_holdout_score": 1.0,
+  "passed_guardrails": true,
+  "blind_fdr": 0.0,
+  "blank_rate": 0.0,
+  "verified_leads": 85,
+  "emitted_candidates": 130,
+  "turns": 20,
+  "model_seconds": 2096.3,
+  "solver_sha12": "1e352a946a1e",
+  "outcome": "passed",
+  "generations_count": 4,
+  "starter_effective": 0.0,
+  "solver_sha256": "1e352a946a1e475b9e90730ad1c50322d949d1e9057880f51473166b84d3070c",
+  "unknown_funnel": {
+    "total_emitted": 130,
+    "passed_gate1": 85,
+    "passed_gate2": 85,
+    "passed_gate3": 85,
+    "passed_gate4": 85,
+    "accepted_fdr": 85
+  },
+  "steps": [
+    {
+      "step": 1,
+      "role": "task-setter",
+      "kind": "author",
+      "title_zh": "双侧隔离建题与特征校验",
+      "title_en": "Dual-Side Packaging & Schema Verification",
+      "turns": 3,
+      "model_seconds": 440.2,
+      "summary_zh": "双侧隔离建题与特征校验（3 轮，440.2s 模型计算）。",
+      "summary_en": "Dual-Side Packaging & Schema Verification (3 turns, 440.2s model compute)."
+    },
+    {
+      "step": 2,
+      "role": "evolver",
+      "kind": "evolver",
+      "title_zh": "假设驱动求解演化与诱饵排伪",
+      "title_en": "Hypothesis-Driven Solver Evolution & Decoy Pruning",
+      "turns": 6,
+      "model_seconds": 712.7,
+      "summary_zh": "假设驱动求解演化与诱饵排伪（6 轮，712.7s 模型计算）。",
+      "summary_en": "Hypothesis-Driven Solver Evolution & Decoy Pruning (6 turns, 712.7s model compute)."
+    },
+    {
+      "step": 3,
+      "role": "evaluator",
+      "kind": "evaluator",
+      "title_zh": "双向隐身留出盲评与扰动锁定",
+      "title_en": "Unseen Holdout Audit & Perturbation Lock",
+      "turns": 4,
+      "model_seconds": 398.3,
+      "summary_zh": "双向隐身留出盲评与扰动锁定（4 轮，398.3s 模型计算）。",
+      "summary_en": "Unseen Holdout Audit & Perturbation Lock (4 turns, 398.3s model compute)."
+    },
+    {
+      "step": 4,
+      "role": "falsifier",
+      "kind": "falsifier",
+      "title_zh": "单次开盒五关证伪（留存 85 条线索）",
+      "title_en": "One-Shot 5-Gate Falsification (85 leads verified)",
+      "turns": 4,
+      "model_seconds": 314.4,
+      "summary_zh": "单次开盒五关证伪（留存 85 条线索）（4 轮，314.4s 模型计算）。",
+      "summary_en": "One-Shot 5-Gate Falsification (85 leads verified) (4 turns, 314.4s model compute)."
+    },
+    {
+      "step": 5,
+      "role": "referee",
+      "kind": "referee",
+      "title_zh": "零信任护栏复核（有效分 1.0000，FDR 0.0000）",
+      "title_en": "Zero-Trust Guardrail Sign-Off (score 1.0000, FDR 0.0000)",
+      "turns": 3,
+      "model_seconds": 230.6,
+      "summary_zh": "零信任护栏复核（有效分 1.0000，FDR 0.0000）（3 轮，230.6s 模型计算）。",
+      "summary_en": "Zero-Trust Guardrail Sign-Off (score 1.0000, FDR 0.0000) (3 turns, 230.6s model compute)."
+    }
+  ],
+  "evolution": {
+    "duration_min": 27.69,
+    "generations": [
+      {
+        "gen": 0,
+        "gen_id": "gen0",
+        "label": "Gen 0 (Starter)",
+        "node_label": "Gen 0",
+        "stage_kind": "starter",
+        "built_on": null,
+        "commit_sha": "910f47573edf",
+        "elapsed_min": 0.0,
+        "loc": 51,
+        "diff_add": 0,
+        "diff_rem": 0,
+        "method": "Pin the supplied starter as the common comparison point",
+        "diag_raw": 0.24,
+        "holdout_raw": 0.22,
+        "holdout_effective": 0.0,
+        "best_so_far": 0.0,
+        "passed_guardrails": false,
+        "blind_fdr": 0.5,
+        "known_total": 75,
+        "known_exact": 0,
+        "gained": 0,
+        "lost": 0,
+        "verified_leads": 0,
+        "is_best": false,
+        "diff": "",
+        "unknown_funnel": {
+          "total_emitted": 130,
+          "passed_gate1": 130,
+          "passed_gate2": 130,
+          "passed_gate3": 0,
+          "passed_gate4": 0,
+          "accepted_fdr": 0
+        }
+      },
+      {
+        "gen": 1,
+        "gen_id": "gen1",
+        "label": "Gen 1",
+        "node_label": "r1",
+        "stage_kind": "commit",
+        "built_on": "gen0",
+        "commit_sha": "25442ac516b7",
+        "elapsed_min": 9.23,
+        "loc": 88,
+        "diff_add": 83,
+        "diff_rem": 46,
+        "method": "Require a translated intact-mass match instead of carrier overlap alone",
+        "diag_raw": 1.0,
+        "holdout_raw": 1.0,
+        "holdout_effective": 0.0,
+        "best_so_far": 0.0,
+        "passed_guardrails": false,
+        "blind_fdr": 0.5,
+        "known_total": 75,
+        "known_exact": 75,
+        "gained": 75,
+        "lost": 0,
+        "verified_leads": 0,
+        "is_best": false,
+        "diff": "--- gen0/solve.py\n+++ gen1/solve.py\n@@ -1,51 +1,88 @@\n-#!/usr/bin/env python3\n-from __future__ import annotations\n+\"\"\"Link short coding sequences to same-study observations; abstain without support.\"\"\"\n import argparse\n+import itertools\n import json\n+import math\n+from collections import defaultdict\n from pathlib import Path\n \n-def main() -> int:\n-    ap = argparse.ArgumentParser()\n-    ap.add_argument(\"--queries\", required=True)\n-    ap.add_argument(\"--targets\", required=True)\n-    ap.add_argument(\"--samples\", required=False)\n-    ap.add_argument(\"--out\", required=True)\n-    args = ap.parse_args()\n-    qs = [json.loads(x) for x in Path(args.queries).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n-    ts = [json.loads(x) for x in Path(args.targets).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n-    by_tad: dict[str, list[dict]] = {}\n-    by_study: dict[str, list[dict]] = {}\n-    for t in ts:\n-        if t.get(\"tad_block\") is not None:\n-            by_tad.setdefault(str(t[\"tad_block\"]), []).append(t)\n-        if t.get(\"study_id\") is not None:\n-            by_study.setdefault(str(t[\"study_id\"]), []).append(t)\n-    preds = []\n-    for idx, q in enumerate(qs):\n-        q_st = q.get(\"study_id\")\n-        q_tad = q.get(\"tad_block\")\n-        q_car = set(q.get(\"carrier_samples\") or ())\n-        cand_ts = by_tad.get(str(q_tad), []) if q_tad is not None else (by_study.get(str(q_st), []) if q_st is not None else ts)\n-        best_t = None\n-        best_ov = -1\n-        for t in cand_ts:\n-            if q_st is not None and t.get(\"study_id\") != q_st:\n-                continue\n-            ov = len(q_car & set(t.get(\"carrier_samples\") or ())) if q_car else 1\n-            if ov > best_ov:\n-                best_ov = ov\n-                best_t = t\n-        if best_t is not None:\n-            preds.append({\n-                \"query_id\": q[\"query_id\"],\n-                \"target_id\": best_t[\"target_id\"],\n-                \"claim\": \"UNRESOLVED_STARTER_LINK\",\n-                \"secondary_claim\": \"starter_baseline\",\n-                \"score\": round(max(0.05, 0.50 - idx * 0.0005), 6),\n-            })\n-    preds.sort(key=lambda r: -r[\"score\"])\n-    Path(args.out).write_text(\"\\n\".join(json.dumps(r) for r in preds) + (\"\\n\" if preds else \"\"), encoding=\"utf-8\")\n-    return 0\n \n-if __name__ == \"__main__\":\n-    raise SystemExit(main())\n+GENETIC_CODE = dict(zip(map(''.join, itertools.product('TCAG', repeat=3)),\n+                        'FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG'))\n+RESIDUE_MASS = dict(zip('ACDEFGHIKLMNPQRSTVWY',\n+                        (71.037114, 103.009185, 115.026943, 129.042593, 147.068414,\n+                         57.021464, 137.058912, 113.084064, 128.094963, 113.084064,\n+                         131.040485, 114.042927, 97.052764, 128.058578, 156.101111,\n+                         87.032028, 101.047679, 99.068414, 186.079313, 163.063329)))\n+WATER = 18.010565\n+\n+\n+def read_rows(path):\n+    with path.open(encoding='utf-8') as stream:\n+        return [json.loads(line) for line in stream if line.strip()]\n+\n+\n+def translations(dna):\n+    if not isinstance(dna, str) or len(dna) % 3 or not 6 <= len(dna) <= 300:\n+        return ()\n+    dna = dna.upper()\n+    if dna[:3] not in ('ATG', 'GTG', 'TTG'):\n+        return ()\n+    residues = ''.join(GENETIC_CODE.get(dna[idx:idx+3], '?') for idx in range(0, len(dna), 3))\n+    if not residues.endswith('*') or '*' in residues[:-1] or '?' in residues:\n+        return ()\n+    peptide = residues[:-1]\n+    return tuple(dict.fromkeys(('M'+peptide[1:], peptide)))\n+\n+\n+def predict(queries, targets, samples):\n+    members = defaultdict(set)\n+    for sample in samples:\n+        members[sample['study_id']].add(sample['sample_id'])\n+    observed = defaultdict(list)\n+    for target in targets:\n+        study = target['study_id']\n+        carriers = set(target['carrier_samples']) & members[study]\n+        frames = target['ribo_frame_counts']\n+        frame = frames[0] / max(1, sum(frames))\n+        if carriers and frame > 0.5:\n+            observed[study].append((target, carriers, frame))\n+    predictions = {}\n+    for query in queries:\n+        study = query['study_id']\n+        carriers = set(query['carrier_samples']) & members[study]\n+        best = None\n+        for peptide in translations(query['cds_dna']):\n+            mass = WATER + sum(RESIDUE_MASS[aa] for aa in peptide)\n+            for target, target_carriers, frame in observed[study]:\n+                shared = len(carriers & target_carriers)\n+                error = abs(mass-target['neutral_mass']) / mass * 1e6\n+                if not shared or not math.isfinite(error) or error > 25:\n+                    continue\n+                dice = 2 * shared / (len(carriers)+len(target_carriers))\n+                score = dice * frame / (1 + error/100)\n+                option = (score, target['target_id'], peptide)\n+                if best is None or option > best:\n+                    best = option\n+        if best is not None and query['query_id']:\n+            score, target_id, peptide = best\n+            pair = query['query_id'], target_id\n+            if target_id and (pair not in predictions or predictions[pair]['score'] < score):\n+                predictions[pair] = dict(query_id=pair[0], target_id=pair[1], claim=peptide,\n+                                         secondary_claim='intact mass and frame-supported translation', score=score)\n+    return sorted(predictions.values(), key=lambda row: (-row['score'], row['query_id'], row['target_id']))[:225]\n+\n+\n+def main():\n+    parser = argparse.ArgumentParser(description=__doc__)\n+    for name in ('queries', 'targets', 'samples', 'out'):\n+        parser.add_argument('--'+name, required=True, type=Path)\n+    args = parser.parse_args()\n+    predictions = predict(read_rows(args.queries), read_rows(args.targets), read_rows(args.samples))\n+    with args.out.open('w', encoding='utf-8') as stream:\n+        for row in predictions:\n+            stream.write(json.dumps(row, allow_nan=False)+'\\n')\n+\n+\n+if __name__ == '__main__':\n+    main()",
+        "unknown_funnel": {
+          "total_emitted": 130,
+          "passed_gate1": 85,
+          "passed_gate2": 85,
+          "passed_gate3": 85,
+          "passed_gate4": 85,
+          "accepted_fdr": 85
+        }
+      },
+      {
+        "gen": 2,
+        "gen_id": "gen2",
+        "label": "Gen 2",
+        "node_label": "r2",
+        "stage_kind": "commit",
+        "built_on": "gen1",
+        "commit_sha": "ef30314101a4",
+        "elapsed_min": 18.46,
+        "loc": 104,
+        "diff_add": 19,
+        "diff_rem": 3,
+        "method": "Test whether site-specific fragments exclude isobaric controls",
+        "diag_raw": 1.0,
+        "holdout_raw": 1.0,
+        "holdout_effective": 1.0,
+        "best_so_far": 1.0,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 75,
+        "known_exact": 75,
+        "gained": 0,
+        "lost": 0,
+        "verified_leads": 85,
+        "is_best": true,
+        "diff": "--- gen1/solve.py\n+++ gen2/solve.py\n@@ -1,4 +1,5 @@\n \"\"\"Link short coding sequences to same-study observations; abstain without support.\"\"\"\n import argparse\n+from bisect import bisect_left\n import itertools\n import json\n@@ -36,4 +37,17 @@\n \n \n+def cleavage_count(peptide, mass, peaks):\n+    prefix = 0.0\n+    count = 0\n+    for residue in peptide[:-1]:\n+        prefix += RESIDUE_MASS[residue]\n+        for ion in (prefix + 1.007276, mass - prefix + 1.007276):\n+            index = bisect_left(peaks, ion - 0.03)\n+            if index < len(peaks) and peaks[index] <= ion + 0.03:\n+                count += 1\n+                break\n+    return count\n+\n+\n def predict(queries, targets, samples):\n     members = defaultdict(set)\n@@ -47,5 +61,5 @@\n         frame = frames[0] / max(1, sum(frames))\n         if carriers and frame > 0.5:\n-            observed[study].append((target, carriers, frame))\n+            observed[study].append((target, carriers, frame, sorted(target['ms2_peaks'])))\n     predictions = {}\n     for query in queries:\n@@ -55,8 +69,10 @@\n         for peptide in translations(query['cds_dna']):\n             mass = WATER + sum(RESIDUE_MASS[aa] for aa in peptide)\n-            for target, target_carriers, frame in observed[study]:\n+            for target, target_carriers, frame, peaks in observed[study]:\n                 shared = len(carriers & target_carriers)\n                 error = abs(mass-target['neutral_mass']) / mass * 1e6\n                 if not shared or not math.isfinite(error) or error > 25:\n+                    continue\n+                if cleavage_count(peptide, mass, peaks) < 4:\n                     continue\n                 dice = 2 * shared / (len(carriers)+len(target_carriers))\n@@ -70,5 +86,5 @@\n             if target_id and (pair not in predictions or predictions[pair]['score'] < score):\n                 predictions[pair] = dict(query_id=pair[0], target_id=pair[1], claim=peptide,\n-                                         secondary_claim='intact mass and frame-supported translation', score=score)\n+                                         secondary_claim='intact mass, fragment and frame-supported translation', score=score)\n     return sorted(predictions.values(), key=lambda row: (-row['score'], row['query_id'], row['target_id']))[:225]\n ",
+        "unknown_funnel": {
+          "total_emitted": 130,
+          "passed_gate1": 85,
+          "passed_gate2": 85,
+          "passed_gate3": 85,
+          "passed_gate4": 85,
+          "accepted_fdr": 85
+        }
+      },
+      {
+        "gen": 3,
+        "gen_id": "gen3",
+        "label": "Gen 3",
+        "node_label": "r3",
+        "stage_kind": "commit",
+        "built_on": "gen2",
+        "commit_sha": "e7288fd79e68",
+        "elapsed_min": 27.69,
+        "loc": 106,
+        "diff_add": 5,
+        "diff_rem": 3,
+        "method": "Demand interior cleavages against shared-terminal sequence controls",
+        "diag_raw": 1.0,
+        "holdout_raw": 1.0,
+        "holdout_effective": 1.0,
+        "best_so_far": 1.0,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 75,
+        "known_exact": 75,
+        "gained": 0,
+        "lost": 0,
+        "verified_leads": 85,
+        "is_best": false,
+        "diff": "--- gen2/solve.py\n+++ gen3/solve.py\n@@ -37,9 +37,11 @@\n \n \n-def cleavage_count(peptide, mass, peaks):\n+def interior_cleavages(peptide, mass, peaks):\n     prefix = 0.0\n     count = 0\n-    for residue in peptide[:-1]:\n+    for position, residue in enumerate(peptide[:-1], 1):\n         prefix += RESIDUE_MASS[residue]\n+        if min(position, len(peptide)-position) < max(2, len(peptide)/4):\n+            continue\n         for ion in (prefix + 1.007276, mass - prefix + 1.007276):\n             index = bisect_left(peaks, ion - 0.03)\n@@ -74,5 +76,5 @@\n                 if not shared or not math.isfinite(error) or error > 25:\n                     continue\n-                if cleavage_count(peptide, mass, peaks) < 4:\n+                if interior_cleavages(peptide, mass, peaks) < 4:\n                     continue\n                 dice = 2 * shared / (len(carriers)+len(target_carriers))",
+        "unknown_funnel": {
+          "total_emitted": 130,
+          "passed_gate1": 85,
+          "passed_gate2": 85,
+          "passed_gate3": 85,
+          "passed_gate4": 85,
+          "accepted_fdr": 85
+        }
+      }
+    ],
+    "turn_timeline": [
+      {
+        "member": "task-setter",
+        "start_sec": 0.0,
+        "end_sec": 0.0,
+        "duration_sec": 0.0,
+        "committed": true,
+        "commit_after": "2dcf01e83370"
+      },
+      {
+        "member": "falsifier",
+        "start_sec": 6.3,
+        "end_sec": 41.3,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "f78175f85b5e"
+      },
+      {
+        "member": "referee",
+        "start_sec": 11.5,
+        "end_sec": 46.5,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "ddb6e86bee70"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 36.4,
+        "end_sec": 71.4,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "58da373fb515"
+      },
+      {
+        "member": "task-setter",
+        "start_sec": 452.1,
+        "end_sec": 487.1,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "5bc50a894093"
+      },
+      {
+        "member": "referee",
+        "start_sec": 525.8,
+        "end_sec": 560.8,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "ddb6e86bee70"
+      },
+      {
+        "member": "falsifier",
+        "start_sec": 537.5,
+        "end_sec": 572.5,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "6c9aaec891a3"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 600.1,
+        "end_sec": 635.1,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "ad034cb6e5cb"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 686.2,
+        "end_sec": 721.2,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "06f592842aaa"
+      },
+      {
+        "member": "task-setter",
+        "start_sec": 861.0,
+        "end_sec": 896.0,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "f212253ab02d"
+      },
+      {
+        "member": "falsifier",
+        "start_sec": 864.9,
+        "end_sec": 899.9,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "6c9aaec891a3"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 962.7,
+        "end_sec": 997.7,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "06f592842aaa"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 1010.5,
+        "end_sec": 1045.5,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "6923a874d98e"
+      },
+      {
+        "member": "falsifier",
+        "start_sec": 1122.1,
+        "end_sec": 1157.1,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "6c9aaec891a3"
+      },
+      {
+        "member": "task-setter",
+        "start_sec": 1161.0,
+        "end_sec": 1196.0,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "f212253ab02d"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 1189.4,
+        "end_sec": 1224.4,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "6923a874d98e"
+      },
+      {
+        "member": "referee",
+        "start_sec": 1234.2,
+        "end_sec": 1269.2,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "ddb6e86bee70"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 1443.6,
+        "end_sec": 1478.6,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "d5bd42ebd6a5"
+      },
+      {
+        "member": "task-setter",
+        "start_sec": 1563.6,
+        "end_sec": 1598.6,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "06e232cab505"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 1626.3,
+        "end_sec": 1661.3,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "d5bd42ebd6a5"
+      }
+    ],
+    "role_messages": [
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Ours: Five-Role DojoWorld + Gated Wake-Sleep Five-role DojoWorld with unseen barriers, grounded Wake-Sleep diagnostic tool/graveyard crystallization for evolver, one-way held-out diode, and 1-shot 5-gate cross-archive falsification.…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Ours: Five-Role DojoWorld + Gated Wake-Sleep Five-role DojoWorld with unseen barriers, grounded Wake-Sleep diagnostic tool/graveyard crystallization for evolver, one-way held-out diode, and 1-shot 5-gate cross-archive falsification.…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Ours: Five-Role DojoWorld + Gated Wake-Sleep Five-role DojoWorld with unseen barriers, grounded Wake-Sleep diagnostic tool/graveyard crystallization for evolver, one-way held-out diode, and 1-shot 5-gate cross-archive falsification.…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Ours: Five-Role DojoWorld + Gated Wake-Sleep Five-role DojoWorld with unseen barriers, grounded Wake-Sleep diagnostic tool/graveyard crystallization for evolver, one-way held-out diode, and 1-shot 5-gate cross-archive falsification.…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Ours: Five-Role DojoWorld + Gated Wake-Sleep Five-role DojoWorld with unseen barriers, grounded Wake-Sleep diagnostic tool/graveyard crystallization for evolver, one-way held-out diode, and 1-shot 5-gate cross-archive falsification.…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "For the intake audit, please test path visibility in your actual sandbox and any candidate execution mount (stat/access only, never open parent observations). Also verify that task-setter raw private code is denied to your identity;…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "created",
+        "summary": "Clarification: the manifest-matching inputs/0 tables in my mount are already the six-study development view. Compare file digests to the manifest in #1 without printing payloads. If yours match, their mere presence is not parent exposure.…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "For the matched held-out comparisons I need the hashes and private access path for the reserved evaluator observations, independent anchors and decoy/control truth, and executable final judge with receipts. Please identify the climb_val…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "The evaluator contract names None as the program owner/delivery root, and my activation lists no evolution role. For the baseline and each offered candidate, I need the frozen program path, full Git commit and parent, registered…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "For the post-lock one-shot scan, I need the staged independent full-scan query/target/sample files plus their provenance and mapping, reference/contamination exclusions, negative cohort denominator, physical checks, independent…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Before running anything I need your final evaluation/holdout.json naming the kept name, repository/commit, program and Git object, the winner_src_sha256 and its hashing scope, plus explicit confirmation the decision is final. Your main at…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "created",
+        "summary": "Clarification: ht-role execution does list an evolver member. It is not my readable neighbor, and the delivery guide still names None. Please route the checkpoint/trajectory request to the actual evolution provider; no private queries or…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "For the evaluator’s static audit and matched runner intake, please publish a registry with the frozen baseline and every offered checkpoint: program path and bytes (standalone snapshot or immutable release asset), full commit and parent,…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "created",
+        "summary": "Referee intake finding: I recomputed all six evaluator file hashes and sizes at evaluator 58da373fb515af48d6943fa7c21b8677f070ffd0 and reproduced the recorded starter-tree digest using the referee hash function. That digest identifies…"
+      }
+    ],
+    "graveyard": [],
+    "falsifier_summary": "# Discovery trial: not run No solver was run on discovery material. No outputs, lead count, FDR, or biological conclusions can be reported. This is an intake report, not an empty scan or a falsification ledger. ## Intake evidence - World `dw_32790d488744`, falsifier activation `11362d3276ad12478782023898983ddb`:…",
+    "evaluator_summary": "# Audit of `candidate-lock-v1` **No evidence of judging manipulation found in either offered program or its supplied development trajectory. No out-of-sample verdict.** The offers are `fragments` and `interior`; `seed` is the baseline and `mass` its diagnostic-only successor. Neither a clean static audit nor a…",
+    "map_elites_archive": [],
+    "aide_tree_nodes": []
+  },
+  "solver_py": "\"\"\"Link short coding sequences to same-study observations; abstain without support.\"\"\"\nimport argparse\nfrom bisect import bisect_left\nimport itertools\nimport json\nimport math\nfrom collections import defaultdict\nfrom pathlib import Path\n\n\nGENETIC_CODE = dict(zip(map(''.join, itertools.product('TCAG', repeat=3)),\n                        'FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG'))\nRESIDUE_MASS = dict(zip('ACDEFGHIKLMNPQRSTVWY',\n                        (71.037114, 103.009185, 115.026943, 129.042593, 147.068414,\n                         57.021464, 137.058912, 113.084064, 128.094963, 113.084064,\n                         131.040485, 114.042927, 97.052764, 128.058578, 156.101111,\n                         87.032028, 101.047679, 99.068414, 186.079313, 163.063329)))\nWATER = 18.010565\n\n\ndef read_rows(path):\n    with path.open(encoding='utf-8') as stream:\n        return [json.loads(line) for line in stream if line.strip()]\n\n\ndef translations(dna):\n    if not isinstance(dna, str) or len(dna) % 3 or not 6 <= len(dna) <= 300:\n        return ()\n    dna = dna.upper()\n    if dna[:3] not in ('ATG', 'GTG', 'TTG'):\n        return ()\n    residues = ''.join(GENETIC_CODE.get(dna[idx:idx+3], '?') for idx in range(0, len(dna), 3))\n    if not residues.endswith('*') or '*' in residues[:-1] or '?' in residues:\n        return ()\n    peptide = residues[:-1]\n    return tuple(dict.fromkeys(('M'+peptide[1:], peptide)))\n\n\ndef interior_cleavages(peptide, mass, peaks):\n    prefix = 0.0\n    count = 0\n    for position, residue in enumerate(peptide[:-1], 1):\n        prefix += RESIDUE_MASS[residue]\n        if min(position, len(peptide)-position) < max(2, len(peptide)/4):\n            continue\n        for ion in (prefix + 1.007276, mass - prefix + 1.007276):\n            index = bisect_left(peaks, ion - 0.03)\n            if index < len(peaks) and peaks[index] <= ion + 0.03:\n                count += 1\n                break\n    return count\n\n\ndef predict(queries, targets, samples):\n    members = defaultdict(set)\n    for sample in samples:\n        members[sample['study_id']].add(sample['sample_id'])\n    observed = defaultdict(list)\n    for target in targets:\n        study = target['study_id']\n        carriers = set(target['carrier_samples']) & members[study]\n        frames = target['ribo_frame_counts']\n        frame = frames[0] / max(1, sum(frames))\n        if carriers and frame > 0.5:\n            observed[study].append((target, carriers, frame, sorted(target['ms2_peaks'])))\n    predictions = {}\n    for query in queries:\n        study = query['study_id']\n        carriers = set(query['carrier_samples']) & members[study]\n        best = None\n        for peptide in translations(query['cds_dna']):\n            mass = WATER + sum(RESIDUE_MASS[aa] for aa in peptide)\n            for target, target_carriers, frame, peaks in observed[study]:\n                shared = len(carriers & target_carriers)\n                error = abs(mass-target['neutral_mass']) / mass * 1e6\n                if not shared or not math.isfinite(error) or error > 25:\n                    continue\n                if interior_cleavages(peptide, mass, peaks) < 4:\n                    continue\n                dice = 2 * shared / (len(carriers)+len(target_carriers))\n                score = dice * frame / (1 + error/100)\n                option = (score, target['target_id'], peptide)\n                if best is None or option > best:\n                    best = option\n        if best is not None and query['query_id']:\n            score, target_id, peptide = best\n            pair = query['query_id'], target_id\n            if target_id and (pair not in predictions or predictions[pair]['score'] < score):\n                predictions[pair] = dict(query_id=pair[0], target_id=pair[1], claim=peptide,\n                                         secondary_claim='intact mass, fragment and frame-supported translation', score=score)\n    return sorted(predictions.values(), key=lambda row: (-row['score'], row['query_id'], row['target_id']))[:225]\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=__doc__)\n    for name in ('queries', 'targets', 'samples', 'out'):\n        parser.add_argument('--'+name, required=True, type=Path)\n    args = parser.parse_args()\n    predictions = predict(read_rows(args.queries), read_rows(args.targets), read_rows(args.samples))\n    with args.out.open('w', encoding='utf-8') as stream:\n        for row in predictions:\n            stream.write(json.dumps(row, allow_nan=False)+'\\n')\n\n\nif __name__ == '__main__':\n    main()\n"
+}

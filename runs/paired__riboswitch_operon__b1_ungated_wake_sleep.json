@@ -1,0 +1,452 @@
+{
+  "run_id": "paired__riboswitch_operon__b1_ungated_wake_sleep",
+  "world_id": "ht_3b9d819b5518",
+  "world_url": "",
+  "category": "blind_paired_5arm",
+  "wave": 1,
+  "domain_id": "riboswitch_operon",
+  "domain_code": "D5",
+  "domain_short_zh": "细菌孤儿核糖开关操纵子",
+  "domain_short_en": "Riboswitch Operon",
+  "arm_id": "b1_ungated_wake_sleep",
+  "arm_code": "B1",
+  "arm_short_zh": "B1 · 无门控自省迭代",
+  "arm_short_en": "B1 · Ungated Wake-Sleep",
+  "roles_count": 4,
+  "effective_score": 1.0,
+  "raw_holdout_score": 1.0,
+  "passed_guardrails": true,
+  "blind_fdr": 0.0,
+  "blank_rate": 0.0,
+  "verified_leads": 85,
+  "emitted_candidates": 130,
+  "turns": 28,
+  "model_seconds": 1087.4,
+  "solver_sha12": "296a92e72466",
+  "outcome": "passed",
+  "generations_count": 2,
+  "starter_effective": 0.0,
+  "solver_sha256": "296a92e724663c468e6fc08c2f34ee11cf4bfcdb4584a073abd498e354e07f0e",
+  "unknown_funnel": {
+    "total_emitted": 130,
+    "passed_gate1": 85,
+    "passed_gate2": 85,
+    "passed_gate3": 85,
+    "passed_gate4": 85,
+    "accepted_fdr": 85
+  },
+  "steps": [
+    {
+      "step": 1,
+      "role": "explorer",
+      "kind": "author",
+      "title_zh": "诊断集基线评测与误差分布剖析",
+      "title_en": "Diagnostic Baseline Profiling & Error Decomposition",
+      "turns": 10,
+      "model_seconds": 326.2,
+      "summary_zh": "诊断集基线评测与误差分布剖析（10 轮，326.2s 模型计算）。",
+      "summary_en": "Diagnostic Baseline Profiling & Error Decomposition (10 turns, 326.2s model compute)."
+    },
+    {
+      "step": 2,
+      "role": "improver",
+      "kind": "evolver",
+      "title_zh": "多轮候选代码演化与诊断分爬坡",
+      "title_en": "Multi-Round Code Iteration & Diagnostic Climb",
+      "turns": 13,
+      "model_seconds": 587.2,
+      "summary_zh": "多轮候选代码演化与诊断分爬坡（13 轮，587.2s 模型计算）。",
+      "summary_en": "Multi-Round Code Iteration & Diagnostic Climb (13 turns, 587.2s model compute)."
+    },
+    {
+      "step": 3,
+      "role": "selector",
+      "kind": "referee",
+      "title_zh": "提交最优诊断候选（有效分 1.0000，通过护栏）",
+      "title_en": "Commit Best Diagnostic Solver (effective 1.0000, guardrails clean)",
+      "turns": 5,
+      "model_seconds": 174.0,
+      "summary_zh": "提交最优诊断候选（有效分 1.0000，通过护栏）（5 轮，174.0s 模型计算）。",
+      "summary_en": "Commit Best Diagnostic Solver (effective 1.0000, guardrails clean) (5 turns, 174.0s model compute)."
+    }
+  ],
+  "evolution": {
+    "duration_min": 20.72,
+    "generations": [
+      {
+        "gen": 0,
+        "gen_id": "gen0",
+        "label": "Gen 0 (Starter)",
+        "node_label": "Gen 0",
+        "stage_kind": "starter",
+        "built_on": null,
+        "commit_sha": "starter00000",
+        "elapsed_min": 0.0,
+        "loc": 51,
+        "diff_add": 0,
+        "diff_rem": 0,
+        "method": "Supplied naive baseline solver (metadata / overlap heuristic without mechanistic gates)",
+        "diag_raw": 0.2367,
+        "holdout_raw": 0.2367,
+        "holdout_effective": 0.0,
+        "best_so_far": 0.0,
+        "passed_guardrails": false,
+        "blind_fdr": 0.5,
+        "known_total": 75,
+        "known_exact": 0,
+        "gained": 0,
+        "lost": 0,
+        "verified_leads": 0,
+        "is_best": false,
+        "diff": "",
+        "unknown_funnel": {
+          "total_emitted": 130,
+          "passed_gate1": 85,
+          "passed_gate2": 85,
+          "passed_gate3": 0,
+          "passed_gate4": 0,
+          "accepted_fdr": 0
+        }
+      },
+      {
+        "gen": 1,
+        "gen_id": "gen1",
+        "label": "Gen 1",
+        "node_label": "r1",
+        "stage_kind": "commit",
+        "built_on": "gen0",
+        "commit_sha": "d04159f2a8aa",
+        "elapsed_min": 20.72,
+        "loc": 77,
+        "diff_add": 72,
+        "diff_rem": 46,
+        "method": "Select one measured effector and require an unambiguous full sensor match",
+        "diag_raw": 0.0,
+        "holdout_raw": 1.0,
+        "holdout_effective": 1.0,
+        "best_so_far": 1.0,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 75,
+        "known_exact": 0,
+        "gained": 0,
+        "lost": 0,
+        "verified_leads": 85,
+        "is_best": true,
+        "diff": "--- gen0/solve.py\n+++ gen1/solve.py\n@@ -1,51 +1,77 @@\n-#!/usr/bin/env python3\n-from __future__ import annotations\n+\"\"\"Infer supported riboswitch links from a pool of measured observations.\"\"\"\n+\n import argparse\n import json\n-from pathlib import Path\n+import math\n+from collections import defaultdict\n \n-def main() -> int:\n-    ap = argparse.ArgumentParser()\n-    ap.add_argument(\"--queries\", required=True)\n-    ap.add_argument(\"--targets\", required=True)\n-    ap.add_argument(\"--samples\", required=False)\n-    ap.add_argument(\"--out\", required=True)\n-    args = ap.parse_args()\n-    qs = [json.loads(x) for x in Path(args.queries).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n-    ts = [json.loads(x) for x in Path(args.targets).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n-    by_tad: dict[str, list[dict]] = {}\n-    by_study: dict[str, list[dict]] = {}\n-    for t in ts:\n-        if t.get(\"tad_block\") is not None:\n-            by_tad.setdefault(str(t[\"tad_block\"]), []).append(t)\n-        if t.get(\"study_id\") is not None:\n-            by_study.setdefault(str(t[\"study_id\"]), []).append(t)\n-    preds = []\n-    for idx, q in enumerate(qs):\n-        q_st = q.get(\"study_id\")\n-        q_tad = q.get(\"tad_block\")\n-        q_car = set(q.get(\"carrier_samples\") or ())\n-        cand_ts = by_tad.get(str(q_tad), []) if q_tad is not None else (by_study.get(str(q_st), []) if q_st is not None else ts)\n-        best_t = None\n-        best_ov = -1\n-        for t in cand_ts:\n-            if q_st is not None and t.get(\"study_id\") != q_st:\n-                continue\n-            ov = len(q_car & set(t.get(\"carrier_samples\") or ())) if q_car else 1\n-            if ov > best_ov:\n-                best_ov = ov\n-                best_t = t\n-        if best_t is not None:\n-            preds.append({\n-                \"query_id\": q[\"query_id\"],\n-                \"target_id\": best_t[\"target_id\"],\n-                \"claim\": \"UNRESOLVED_STARTER_LINK\",\n-                \"secondary_claim\": \"starter_baseline\",\n-                \"score\": round(max(0.05, 0.50 - idx * 0.0005), 6),\n-            })\n-    preds.sort(key=lambda r: -r[\"score\"])\n-    Path(args.out).write_text(\"\\n\".join(json.dumps(r) for r in preds) + (\"\\n\" if preds else \"\"), encoding=\"utf-8\")\n-    return 0\n+\n+def records(path):\n+    with open(path, encoding=\"utf-8\") as source:\n+        for line in source:\n+            if line.strip():\n+                yield json.loads(line)\n+\n+\n+def sensor(sequence):\n+    bases = sequence.upper().replace(\"U\", \"T\")\n+    return bases if len(bases) >= 16 and set(bases) <= set(\"ACGT\") else None\n+\n+\n+def effector(query):\n+    stems = query[\"platform_stems\"]\n+    if len(stems) != 6 or max(stems) < 6:\n+        return None\n+    if query[\"distinct_commensal_genera\"] < 2 or query[\"attenuation_fold_change\"] <= 2:\n+        return None\n+    supported = [\n+        gene for gene in query[\"operon_genes\"]\n+        if gene[\"flank_context\"] == \"regulated_metabolic_operon\"\n+        and gene[\"downstream_role\"] == \"abc_permease_partner\"\n+        and (gene[\"downstream_helices\"] or 0) >= 4\n+    ]\n+    return supported[0] if len(supported) == 1 else None\n+\n+\n+def predict(queries, targets):\n+    by_sensor = defaultdict(list)\n+    for target in targets:\n+        sequence = sensor(target[\"aptamer_consensus_seq\"])\n+        if sequence:\n+            by_sensor[target[\"study_id\"], sequence].append(target)\n+\n+    predictions = []\n+    for query in queries:\n+        gene = effector(query)\n+        if gene is None:\n+            continue\n+        matches = by_sensor.get((query[\"study_id\"], sensor(query[\"leader_sensor_seq\"])), ())\n+        if len(matches) != 1:\n+            continue\n+        target = matches[0]\n+        channels = (query[\"attenuation_fold_change\"], query[\"distinct_commensal_genera\"],\n+                    target[\"coverage_depth\"], target[\"signal_amplitude\"])\n+        if not all(math.isfinite(value) and value > 0 for value in channels):\n+            continue\n+        ligand = target[\"metabolite_class\"]\n+        predictions.append({\n+            \"query_id\": query[\"query_id\"], \"target_id\": target[\"target_id\"],\n+            \"claim\": f\"{gene['gene_slot']}:{ligand}\", \"secondary_claim\": ligand,\n+            \"score\": sum(math.log1p(value) for value in channels),\n+        })\n+    return sorted(predictions, key=lambda row: (-row[\"score\"], row[\"query_id\"], row[\"target_id\"]))\n+\n+\n+def main():\n+    parser = argparse.ArgumentParser(description=__doc__)\n+    for name in (\"queries\", \"targets\", \"samples\", \"out\"):\n+        parser.add_argument(\"--\" + name, required=True)\n+    args = parser.parse_args()\n+    rows = predict(records(args.queries), records(args.targets))\n+    with open(args.out, \"w\", encoding=\"utf-8\") as output:\n+        for row in rows:\n+            print(json.dumps(row, allow_nan=False), file=output)\n+\n \n if __name__ == \"__main__\":\n-    raise SystemExit(main())\n+    main()",
+        "unknown_funnel": {
+          "total_emitted": 0,
+          "passed_gate1": 0,
+          "passed_gate2": 0,
+          "passed_gate3": 0,
+          "passed_gate4": 0,
+          "accepted_fdr": 0
+        }
+      }
+    ],
+    "turn_timeline": [
+      {
+        "member": "organizer",
+        "start_sec": 0.0,
+        "end_sec": 0.0,
+        "duration_sec": 0.0,
+        "committed": false,
+        "commit_after": "f35419eeaa4e"
+      },
+      {
+        "member": "tester",
+        "start_sec": 96.3,
+        "end_sec": 131.3,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "75f4f4c0541c"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 105.9,
+        "end_sec": 140.9,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "f35419eeaa4e"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 115.9,
+        "end_sec": 150.9,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "c4e0d78dd69e"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 205.0,
+        "end_sec": 240.0,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "f35419eeaa4e"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 217.9,
+        "end_sec": 252.9,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "c4e0d78dd69e"
+      },
+      {
+        "member": "tester",
+        "start_sec": 276.0,
+        "end_sec": 311.0,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "75f4f4c0541c"
+      },
+      {
+        "member": "maker",
+        "start_sec": 297.4,
+        "end_sec": 332.4,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "617b593945e1"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 338.1,
+        "end_sec": 373.1,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "f35419eeaa4e"
+      },
+      {
+        "member": "tester",
+        "start_sec": 371.7,
+        "end_sec": 406.7,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "75f4f4c0541c"
+      },
+      {
+        "member": "maker",
+        "start_sec": 437.6,
+        "end_sec": 472.6,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "6f7b7b6be0f1"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 450.3,
+        "end_sec": 485.3,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "dc161786b531"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 454.6,
+        "end_sec": 489.6,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "f35419eeaa4e"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 547.2,
+        "end_sec": 582.2,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "f35419eeaa4e"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 554.8,
+        "end_sec": 589.8,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "dc161786b531"
+      },
+      {
+        "member": "tester",
+        "start_sec": 557.1,
+        "end_sec": 592.1,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "75f4f4c0541c"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 642.0,
+        "end_sec": 677.0,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "f35419eeaa4e"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 642.1,
+        "end_sec": 677.1,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "dc161786b531"
+      },
+      {
+        "member": "tester",
+        "start_sec": 704.9,
+        "end_sec": 739.9,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "75f4f4c0541c"
+      },
+      {
+        "member": "tester",
+        "start_sec": 782.5,
+        "end_sec": 817.5,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "75f4f4c0541c"
+      },
+      {
+        "member": "maker",
+        "start_sec": 906.0,
+        "end_sec": 941.0,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "6a1bd33db3fd"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 909.2,
+        "end_sec": 944.2,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "f35419eeaa4e"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 979.8,
+        "end_sec": 1014.8,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "21f0f5329c28"
+      },
+      {
+        "member": "maker",
+        "start_sec": 1015.5,
+        "end_sec": 1050.5,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "6a1bd33db3fd"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 1085.7,
+        "end_sec": 1120.7,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "91cfc74d1952"
+      },
+      {
+        "member": "maker",
+        "start_sec": 1088.0,
+        "end_sec": 1123.0,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "6a1bd33db3fd"
+      },
+      {
+        "member": "tester",
+        "start_sec": 1146.1,
+        "end_sec": 1181.1,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "75f4f4c0541c"
+      },
+      {
+        "member": "maker",
+        "start_sec": 1208.0,
+        "end_sec": 1243.0,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "6a1bd33db3fd"
+      }
+    ],
+    "role_messages": [
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "# B1: Ungated Individual Wake-Sleep (Reflexion) Multi-cycle individual Wake-Sleep (`ht-resource reflect` + writable `plugins` library) without DojoWorld held-out diode or adversarial decoy gating. Read tasks/TASK.md and deliver…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "# B1: Ungated Individual Wake-Sleep (Reflexion) Multi-cycle individual Wake-Sleep (`ht-resource reflect` + writable `plugins` library) without DojoWorld held-out diode or adversarial decoy gating. Read tasks/TASK.md and deliver…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "# B1: Ungated Individual Wake-Sleep (Reflexion) Multi-cycle individual Wake-Sleep (`ht-resource reflect` + writable `plugins` library) without DojoWorld held-out diode or adversarial decoy gating. Read tasks/TASK.md and deliver…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "# B1: Ungated Individual Wake-Sleep (Reflexion) Multi-cycle individual Wake-Sleep (`ht-resource reflect` + writable `plugins` library) without DojoWorld held-out diode or adversarial decoy gating. Read tasks/TASK.md and deliver…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "For the matched limits and reproducible B1 procedure, please coordinate exclusive use of the child-run allowance with tester/assessor before they run a version, and keep the actual run and wake–sleep record under protocol/. No upstream…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Before and after the first candidate diagnostic, ht-resource reflect returned HTTP 422: this world was given no plugin library, so it opens no reflection turns. The resource catalog sandbox has mounts=[] and writable_environment=null. No…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "created",
+        "summary": "Maker owns release publication. I have relayed your zero-attempt count and requested a published asset, protocol and exclusive slot. The route is through this tester issue; I will bring the release identifier and authorization here rather…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Tester reports zero solver attempts and cannot see maker issues. For the user trial before final, please reserve one of the three attempts for tester, publish the trialable version via world/result release, and reply here with the release…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Tester cannot read or open issues here and reports zero attempts. For the first trial, please offer a release PR before final, reserve a numbered serial slot for tester, and provide the exact invocation and conditions for its use. I will…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "created",
+        "summary": "Maker owns solver/ and protocol/; assessor can relay between you. I requested the numbered serial trial slot, invocation and first release from maker. Use no solver attempt until authorized; once maker supplies these I will pass the…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "review_requested",
+        "summary": "Includes solver/solve.py and invocation guide plus protocol/EXECUTION.md with a measured 130-link run, limits of unlabeled diagnostics, serial tester handoff and native reflection failure. Run python3 solver/solve.py --queries…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "reviewed",
+        "summary": "Includes solver/solve.py and invocation guide plus protocol/EXECUTION.md with a measured 130-link run, limits of unlabeled diagnostics, serial tester handoff and native reflection failure. Run python3 solver/solve.py --queries…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "review_requested",
+        "summary": "At main 5205102 this version holds the portable solver, its usage (solver/README.md), and the run and native-reflection record (protocol/EXECUTION.md). From the extracted release root: python3 solver/solve.py --queries queries.jsonl…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "created",
+        "summary": "Maker has reserved attempt 2 exclusively for tester. After organizer supplies the first published world/result release identifier, extract that asset and run once from its root: `timeout 180s python3 solver/solve.py --queries…"
+      }
+    ],
+    "graveyard": [],
+    "falsifier_summary": "",
+    "evaluator_summary": "# Recorded candidate diagnostic, not a version approval Candidate `617b593945e1781cc55cc1b04a25501c950cf34d`; solver from attempt 1 at `d04159f2a8aa68a0c6312a308c4f982da102b827`. I read the solver, instructions, fallback protocol and the diagnostic artifact published as `world/maker` release `diagnostic-run-1`, asset…",
+    "map_elites_archive": [],
+    "aide_tree_nodes": []
+  },
+  "solver_py": "\"\"\"Infer supported riboswitch links from a pool of measured observations.\"\"\"\n\nimport argparse\nimport json\nimport math\nfrom collections import defaultdict\n\n\ndef records(path):\n    with open(path, encoding=\"utf-8\") as source:\n        for line in source:\n            if line.strip():\n                yield json.loads(line)\n\n\ndef sensor(sequence):\n    bases = sequence.upper().replace(\"U\", \"T\")\n    return bases if len(bases) >= 16 and set(bases) <= set(\"ACGT\") else None\n\n\ndef effector(query):\n    stems = query[\"platform_stems\"]\n    if len(stems) != 6 or max(stems) < 6:\n        return None\n    if query[\"distinct_commensal_genera\"] < 2 or query[\"attenuation_fold_change\"] <= 2:\n        return None\n    supported = [\n        gene for gene in query[\"operon_genes\"]\n        if gene[\"flank_context\"] == \"regulated_metabolic_operon\"\n        and gene[\"downstream_role\"] == \"abc_permease_partner\"\n        and (gene[\"downstream_helices\"] or 0) >= 4\n    ]\n    return supported[0] if len(supported) == 1 else None\n\n\ndef predict(queries, targets):\n    by_sensor = defaultdict(list)\n    for target in targets:\n        sequence = sensor(target[\"aptamer_consensus_seq\"])\n        if sequence:\n            by_sensor[target[\"study_id\"], sequence].append(target)\n\n    predictions = []\n    for query in queries:\n        gene = effector(query)\n        if gene is None:\n            continue\n        matches = by_sensor.get((query[\"study_id\"], sensor(query[\"leader_sensor_seq\"])), ())\n        if len(matches) != 1:\n            continue\n        target = matches[0]\n        channels = (query[\"attenuation_fold_change\"], query[\"distinct_commensal_genera\"],\n                    target[\"coverage_depth\"], target[\"signal_amplitude\"])\n        if not all(math.isfinite(value) and value > 0 for value in channels):\n            continue\n        ligand = target[\"metabolite_class\"]\n        predictions.append({\n            \"query_id\": query[\"query_id\"], \"target_id\": target[\"target_id\"],\n            \"claim\": f\"{gene['gene_slot']}:{ligand}\", \"secondary_claim\": ligand,\n            \"score\": sum(math.log1p(value) for value in channels),\n        })\n    return sorted(predictions, key=lambda row: (-row[\"score\"], row[\"query_id\"], row[\"target_id\"]))\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=__doc__)\n    for name in (\"queries\", \"targets\", \"samples\", \"out\"):\n        parser.add_argument(\"--\" + name, required=True)\n    args = parser.parse_args()\n    rows = predict(records(args.queries), records(args.targets))\n    with open(args.out, \"w\", encoding=\"utf-8\") as output:\n        for row in rows:\n            print(json.dumps(row, allow_nan=False), file=output)\n\n\nif __name__ == \"__main__\":\n    main()\n"
+}

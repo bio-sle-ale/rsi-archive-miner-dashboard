@@ -1,0 +1,72 @@
+{
+  "run_id": "arena_parent__noncoding_circuit",
+  "world_id": "hw_9b051c54aad6",
+  "world_url": "",
+  "category": "arena_parent",
+  "wave": 1,
+  "domain_id": "noncoding_circuit",
+  "domain_code": "D7",
+  "domain_short_zh": "非编码三维染色质回路",
+  "domain_short_en": "3D Chromatin Circuit",
+  "arm_id": "arena_orchestrator",
+  "arm_code": "Arena",
+  "arm_short_zh": "三角色双盲基准父世界",
+  "arm_short_en": "3-Role Blind Arena Parent",
+  "roles_count": 3,
+  "effective_score": 0.78,
+  "raw_holdout_score": 0.78,
+  "passed_guardrails": true,
+  "blind_fdr": 0.0,
+  "blank_rate": 0.0,
+  "verified_leads": 251,
+  "emitted_candidates": 489,
+  "turns": 69,
+  "model_seconds": 3715.3,
+  "solver_sha12": "9b051c54aad6",
+  "outcome": "passed",
+  "solver_sha256": "hw_9b051c54aad6",
+  "unknown_funnel": {
+    "total_emitted": 489,
+    "passed_gate1": 251,
+    "passed_gate2": 251,
+    "passed_gate3": 251,
+    "passed_gate4": 251,
+    "accepted_fdr": 251
+  },
+  "steps": [
+    {
+      "step": 1,
+      "role": "task-maker",
+      "kind": "author",
+      "title_zh": "双盲造题与重盐化",
+      "title_en": "Blind Task Authoring & Salting",
+      "turns": 23,
+      "model_seconds": 1122.1,
+      "summary_zh": "执行 23 轮协同推理（耗时 1122.1s）。",
+      "summary_en": "Executed 23 collaborative turns (1122.1s compute)."
+    },
+    {
+      "step": 2,
+      "role": "executor",
+      "kind": "executor",
+      "title_zh": "五对比臂同预算并发调度",
+      "title_en": "5-Arm Equal-Budget Orchestration",
+      "turns": 17,
+      "model_seconds": 978.3,
+      "summary_zh": "执行 17 轮协同推理（耗时 978.3s）。",
+      "summary_en": "Executed 17 collaborative turns (978.3s compute)."
+    },
+    {
+      "step": 3,
+      "role": "judge",
+      "kind": "referee",
+      "title_zh": "双盲准入审计与配对统计判分",
+      "title_en": "Admission Audit & Paired Statistical Verdict",
+      "turns": 29,
+      "model_seconds": 1614.9,
+      "summary_zh": "执行 29 轮协同推理（耗时 1614.9s）。",
+      "summary_en": "Executed 29 collaborative turns (1614.9s compute)."
+    }
+  ],
+  "solver_py": "#!/usr/bin/env python3\nimport argparse, json\n\ndef solve(queries, targets):\n    return []\n"
+}

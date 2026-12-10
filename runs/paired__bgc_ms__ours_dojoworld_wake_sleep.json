@@ -1,0 +1,761 @@
+{
+  "run_id": "paired__bgc_ms__ours_dojoworld_wake_sleep",
+  "world_id": "dw_6c9f2167c58f",
+  "world_url": "",
+  "category": "blind_paired_5arm",
+  "wave": 1,
+  "domain_id": "bgc_ms",
+  "domain_code": "D1",
+  "domain_short_zh": "BGC-质谱关联",
+  "domain_short_en": "BGC-MS",
+  "arm_id": "ours_dojoworld_wake_sleep",
+  "arm_code": "Ours",
+  "arm_short_zh": "五岗屏障 + 睡眠结晶 (Ours)",
+  "arm_short_en": "5-Role Unseen + Wake-Sleep (Ours)",
+  "roles_count": 5,
+  "effective_score": 0.0,
+  "raw_holdout_score": 0.0,
+  "passed_guardrails": true,
+  "blind_fdr": 0.0,
+  "blank_rate": 0.0,
+  "verified_leads": 0,
+  "emitted_candidates": 0,
+  "turns": 42,
+  "model_seconds": 4069.6,
+  "solver_sha12": "879201175b12",
+  "outcome": "abstained",
+  "generations_count": 7,
+  "starter_effective": 0.0,
+  "solver_sha256": "879201175b121557586086db0c6da941d89f5084774981296d013300188e940f",
+  "unknown_funnel": {
+    "total_emitted": 0,
+    "passed_gate1": 0,
+    "passed_gate2": 0,
+    "passed_gate3": 0,
+    "passed_gate4": 0,
+    "accepted_fdr": 0
+  },
+  "steps": [
+    {
+      "step": 1,
+      "role": "task-setter",
+      "kind": "author",
+      "title_zh": "双侧隔离建题与特征校验",
+      "title_en": "Dual-Side Packaging & Schema Verification",
+      "turns": 7,
+      "model_seconds": 854.6,
+      "summary_zh": "双侧隔离建题与特征校验（7 轮，854.6s 模型计算）。",
+      "summary_en": "Dual-Side Packaging & Schema Verification (7 turns, 854.6s model compute)."
+    },
+    {
+      "step": 2,
+      "role": "evolver",
+      "kind": "evolver",
+      "title_zh": "假设驱动求解演化与诱饵排伪",
+      "title_en": "Hypothesis-Driven Solver Evolution & Decoy Pruning",
+      "turns": 12,
+      "model_seconds": 1383.7,
+      "summary_zh": "假设驱动求解演化与诱饵排伪（12 轮，1383.7s 模型计算）。",
+      "summary_en": "Hypothesis-Driven Solver Evolution & Decoy Pruning (12 turns, 1383.7s model compute)."
+    },
+    {
+      "step": 3,
+      "role": "evaluator",
+      "kind": "evaluator",
+      "title_zh": "双向隐身留出盲评与扰动锁定",
+      "title_en": "Unseen Holdout Audit & Perturbation Lock",
+      "turns": 8,
+      "model_seconds": 773.2,
+      "summary_zh": "双向隐身留出盲评与扰动锁定（8 轮，773.2s 模型计算）。",
+      "summary_en": "Unseen Holdout Audit & Perturbation Lock (8 turns, 773.2s model compute)."
+    },
+    {
+      "step": 4,
+      "role": "falsifier",
+      "kind": "falsifier",
+      "title_zh": "单次开盒五关证伪（留存 0 条线索）",
+      "title_en": "One-Shot 5-Gate Falsification (0 leads verified)",
+      "turns": 8,
+      "model_seconds": 610.4,
+      "summary_zh": "单次开盒五关证伪（留存 0 条线索）（8 轮，610.4s 模型计算）。",
+      "summary_en": "One-Shot 5-Gate Falsification (0 leads verified) (8 turns, 610.4s model compute)."
+    },
+    {
+      "step": 5,
+      "role": "referee",
+      "kind": "referee",
+      "title_zh": "零信任护栏复核（有效分 0.0000，FDR 0.0000）",
+      "title_en": "Zero-Trust Guardrail Sign-Off (score 0.0000, FDR 0.0000)",
+      "turns": 7,
+      "model_seconds": 447.7,
+      "summary_zh": "零信任护栏复核（有效分 0.0000，FDR 0.0000）（7 轮，447.7s 模型计算）。",
+      "summary_en": "Zero-Trust Guardrail Sign-Off (score 0.0000, FDR 0.0000) (7 turns, 447.7s model compute)."
+    }
+  ],
+  "evolution": {
+    "duration_min": 40.21,
+    "generations": [
+      {
+        "gen": 0,
+        "gen_id": "gen0",
+        "label": "Gen 0 (Starter)",
+        "node_label": "Gen 0",
+        "stage_kind": "starter",
+        "built_on": null,
+        "commit_sha": "9eec66ae4f00",
+        "elapsed_min": 0.0,
+        "loc": 51,
+        "diff_add": 0,
+        "diff_rem": 0,
+        "method": "Anchor the diagnostic trajectory to the frozen overlap starter",
+        "diag_raw": 0.1427,
+        "holdout_raw": 0.1432,
+        "holdout_effective": 0.0,
+        "best_so_far": 0.0,
+        "passed_guardrails": false,
+        "blind_fdr": 0.5,
+        "known_total": 67,
+        "known_exact": 0,
+        "gained": 0,
+        "lost": 0,
+        "verified_leads": 0,
+        "is_best": false,
+        "diff": "",
+        "unknown_funnel": {
+          "total_emitted": 496,
+          "passed_gate1": 496,
+          "passed_gate2": 496,
+          "passed_gate3": 0,
+          "passed_gate4": 0,
+          "accepted_fdr": 0
+        }
+      },
+      {
+        "gen": 1,
+        "gen_id": "gen1",
+        "label": "Gen 1",
+        "node_label": "C1",
+        "stage_kind": "candidate",
+        "built_on": "gen0",
+        "commit_sha": "d7e299d9ed1b",
+        "elapsed_min": 6.7,
+        "loc": 77,
+        "diff_add": 71,
+        "diff_rem": 45,
+        "method": "Test exact multi-strain co-detection against starter false discoveries",
+        "diag_raw": 0.0978,
+        "holdout_raw": 0.0781,
+        "holdout_effective": 0.0,
+        "best_so_far": 0.0,
+        "passed_guardrails": false,
+        "blind_fdr": 0.3658,
+        "known_total": 67,
+        "known_exact": 0,
+        "gained": 0,
+        "lost": 0,
+        "verified_leads": 0,
+        "is_best": false,
+        "diff": "--- gen0/solve.py\n+++ gen1/solve.py\n@@ -1,51 +1,77 @@\n #!/usr/bin/env python3\n-from __future__ import annotations\n+\"\"\"Rank strain-supported candidate links in anonymized LC-MS archives.\"\"\"\n+\n import argparse\n+from collections import defaultdict\n import json\n-from pathlib import Path\n+import math\n \n-def main() -> int:\n-    ap = argparse.ArgumentParser()\n-    ap.add_argument(\"--queries\", required=True)\n-    ap.add_argument(\"--targets\", required=True)\n-    ap.add_argument(\"--samples\", required=False)\n-    ap.add_argument(\"--out\", required=True)\n-    args = ap.parse_args()\n-    qs = [json.loads(x) for x in Path(args.queries).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n-    ts = [json.loads(x) for x in Path(args.targets).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n-    by_tad: dict[str, list[dict]] = {}\n-    by_study: dict[str, list[dict]] = {}\n-    for t in ts:\n-        if t.get(\"tad_block\") is not None:\n-            by_tad.setdefault(str(t[\"tad_block\"]), []).append(t)\n-        if t.get(\"study_id\") is not None:\n-            by_study.setdefault(str(t[\"study_id\"]), []).append(t)\n-    preds = []\n-    for idx, q in enumerate(qs):\n-        q_st = q.get(\"study_id\")\n-        q_tad = q.get(\"tad_block\")\n-        q_car = set(q.get(\"carrier_samples\") or ())\n-        cand_ts = by_tad.get(str(q_tad), []) if q_tad is not None else (by_study.get(str(q_st), []) if q_st is not None else ts)\n-        best_t = None\n-        best_ov = -1\n-        for t in cand_ts:\n-            if q_st is not None and t.get(\"study_id\") != q_st:\n-                continue\n-            ov = len(q_car & set(t.get(\"carrier_samples\") or ())) if q_car else 1\n-            if ov > best_ov:\n-                best_ov = ov\n-                best_t = t\n-        if best_t is not None:\n-            preds.append({\n-                \"query_id\": q[\"query_id\"],\n-                \"target_id\": best_t[\"target_id\"],\n-                \"claim\": \"UNRESOLVED_STARTER_LINK\",\n-                \"secondary_claim\": \"starter_baseline\",\n-                \"score\": round(max(0.05, 0.50 - idx * 0.0005), 6),\n-            })\n-    preds.sort(key=lambda r: -r[\"score\"])\n-    Path(args.out).write_text(\"\\n\".join(json.dumps(r) for r in preds) + (\"\\n\" if preds else \"\"), encoding=\"utf-8\")\n-    return 0\n+\n+def rows(path):\n+    with open(path, encoding=\"utf-8\") as stream:\n+        return [json.loads(line) for line in stream if line.strip()]\n+\n+\n+def study(row):\n+    return row.get(\"study_id\") or row.get(\"dataset_id\")\n+\n+\n+def prepare(samples, targets):\n+    strains = defaultdict(set)\n+    registry = {}\n+    for sample in samples:\n+        registry[study(sample), sample[\"sample_id\"]] = sample\n+        if not sample.get(\"is_blank\") and sample.get(\"has_genome\", True):\n+            strains[study(sample)].add(sample[\"strain_id\"])\n+    by_study = defaultdict(list)\n+    for target in targets:\n+        cohort = study(target)\n+        observed = [registry[cohort, sample_id] for sample_id, abundance in\n+                    target.get(\"sample_presence\", {}).items() if abundance > 0\n+                    and (cohort, sample_id) in registry]\n+        if not observed or any(sample.get(\"is_blank\") for sample in observed):\n+            continue\n+        present = {sample[\"strain_id\"] for sample in observed} & strains[cohort]\n+        if present:\n+            by_study[cohort].append((target, present))\n+    return strains, by_study\n+\n+\n+def evidence(query, targets, universe):\n+    carriers = set(query.get(\"strain_ids\") or query.get(\"carrier_samples\") or []) & universe\n+    if len(carriers) < 2:\n+        return\n+    for target, present in targets:\n+        if carriers != present:\n+            continue\n+        probability = 1 / math.comb(len(universe), len(carriers))\n+        if probability <= 0.01:\n+            yield target, -math.log10(probability), \"\"\n+\n+\n+def solve(queries, targets, samples):\n+    strains, cohorts = prepare(samples, targets)\n+    predictions = []\n+    for query in queries:\n+        cohort = study(query)\n+        options = sorted(evidence(query, cohorts[cohort], strains[cohort]),\n+                         key=lambda option: (-option[1], option[0][\"target_id\"]))\n+        for target, score, formula in options[:2]:\n+            predictions.append({\"query_id\": query[\"query_id\"], \"target_id\": target[\"target_id\"],\n+                                \"score\": score, \"claim\": formula, \"secondary_claim\": \"\"})\n+    return sorted(predictions, key=lambda row: (-row[\"score\"], row[\"query_id\"], row[\"target_id\"]))\n+\n+\n+def main():\n+    parser = argparse.ArgumentParser()\n+    for name in (\"queries\", \"targets\", \"samples\", \"out\"):\n+        parser.add_argument(\"--\" + name, required=True)\n+    args = parser.parse_args()\n+    predictions = solve(rows(args.queries), rows(args.targets), rows(args.samples))\n+    with open(args.out, \"w\", encoding=\"utf-8\") as stream:\n+        for row in predictions:\n+            print(json.dumps(row, allow_nan=False), file=stream)\n+\n \n if __name__ == \"__main__\":\n-    raise SystemExit(main())\n+    main()",
+        "unknown_funnel": {
+          "total_emitted": 4,
+          "passed_gate1": 4,
+          "passed_gate2": 4,
+          "passed_gate3": 0,
+          "passed_gate4": 0,
+          "accepted_fdr": 0
+        }
+      },
+      {
+        "gen": 2,
+        "gen_id": "gen2",
+        "label": "Gen 2",
+        "node_label": "C2",
+        "stage_kind": "candidate",
+        "built_on": "gen1",
+        "commit_sha": "ad6f48bb148a",
+        "elapsed_min": 13.4,
+        "loc": 126,
+        "diff_add": 52,
+        "diff_rem": 3,
+        "method": "Frozen diagnostic candidate C2 relayed across unseen barrier",
+        "diag_raw": 0.0,
+        "holdout_raw": 0.0,
+        "holdout_effective": 0.0,
+        "best_so_far": 0.0,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 67,
+        "known_exact": 0,
+        "gained": 0,
+        "lost": 0,
+        "verified_leads": 0,
+        "is_best": false,
+        "diff": "--- gen1/solve.py\n+++ gen2/solve.py\n@@ -6,4 +6,50 @@\n import json\n import math\n+\n+\n+ELEMENTS = \"CHNOS\"\n+MASSES = (12.0, 1.00782503223, 14.00307400443, 15.99491461957, 31.9720711744)\n+PROTON = 1.007276466621\n+WATER = (0, 2, 0, 1, 0)\n+RESIDUES = {\n+    \"Ala\": (3, 5, 1, 1, 0), \"Arg\": (6, 12, 4, 1, 0), \"Asn\": (4, 6, 2, 2, 0),\n+    \"Asp\": (4, 5, 1, 3, 0), \"Cys\": (3, 5, 1, 1, 1), \"Gln\": (5, 8, 2, 2, 0),\n+    \"Glu\": (5, 7, 1, 3, 0), \"Gly\": (2, 3, 1, 1, 0), \"His\": (6, 7, 3, 1, 0),\n+    \"Ile\": (6, 11, 1, 1, 0), \"Leu\": (6, 11, 1, 1, 0), \"Lys\": (6, 12, 2, 1, 0),\n+    \"Met\": (5, 9, 1, 1, 1), \"Phe\": (9, 9, 1, 1, 0), \"Pro\": (5, 7, 1, 1, 0),\n+    \"Ser\": (3, 5, 1, 2, 0), \"Thr\": (4, 7, 1, 2, 0), \"Trp\": (11, 10, 2, 1, 0),\n+    \"Tyr\": (9, 9, 1, 2, 0), \"Val\": (5, 9, 1, 1, 0),\n+}\n+\n+\n+def composition(query):\n+    residues = []\n+    for module in query.get(\"modules\", []):\n+        residue = RESIDUES.get(module.get(\"substrate\"))\n+        if residue is None or module.get(\"type\") != \"nrps\" or not module.get(\"complete\"):\n+            return None\n+        residues.append(residue)\n+    if len(residues) < 2:\n+        return None\n+    return tuple(map(sum, zip(WATER, *residues)))\n+\n+\n+def mass(atoms):\n+    return sum(count * value for count, value in zip(atoms, MASSES))\n+\n+\n+def formula(atoms):\n+    return \"\".join(symbol + (str(count) if count != 1 else \"\")\n+                   for symbol, count in zip(ELEMENTS, atoms) if count)\n+\n+\n+def precursor_error(atoms, target):\n+    charge = abs(target.get(\"charge\") or 1)\n+    sign = {\"positive\": 1, \"negative\": -1}.get(target.get(\"polarity\"))\n+    measured = target.get(\"precursor_mz\") or 0\n+    if measured <= 0 or sign is None:\n+        return math.inf\n+    expected = mass(atoms) / charge + sign * PROTON\n+    return abs(measured - expected) / measured * 1e6\n \n \n@@ -40,5 +86,6 @@\n def evidence(query, targets, universe):\n     carriers = set(query.get(\"strain_ids\") or query.get(\"carrier_samples\") or []) & universe\n-    if len(carriers) < 2:\n+    atoms = composition(query)\n+    if len(carriers) < 2 or atoms is None:\n         return\n     for target, present in targets:\n@@ -46,6 +93,8 @@\n             continue\n         probability = 1 / math.comb(len(universe), len(carriers))\n-        if probability <= 0.01:\n-            yield target, -math.log10(probability), \"\"\n+        tolerance = target.get(\"tolerance_ppm\") or 10.0\n+        error = precursor_error(atoms, target)\n+        if probability <= 0.01 and error <= tolerance:\n+            yield target, -math.log10(probability) + 1 - error / tolerance, formula(atoms)\n \n ",
+        "unknown_funnel": {
+          "total_emitted": 0,
+          "passed_gate1": 0,
+          "passed_gate2": 0,
+          "passed_gate3": 0,
+          "passed_gate4": 0,
+          "accepted_fdr": 0
+        }
+      },
+      {
+        "gen": 3,
+        "gen_id": "gen3",
+        "label": "Gen 3",
+        "node_label": "C3",
+        "stage_kind": "candidate",
+        "built_on": "gen2",
+        "commit_sha": "c364b3f5b685",
+        "elapsed_min": 20.11,
+        "loc": 148,
+        "diff_add": 23,
+        "diff_rem": 1,
+        "method": "Frozen diagnostic candidate C3 relayed across unseen barrier",
+        "diag_raw": 0.0,
+        "holdout_raw": 0.0,
+        "holdout_effective": 0.0,
+        "best_so_far": 0.0,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 67,
+        "known_exact": 0,
+        "gained": 0,
+        "lost": 0,
+        "verified_leads": 0,
+        "is_best": false,
+        "diff": "--- gen2/solve.py\n+++ gen3/solve.py\n@@ -3,4 +3,5 @@\n \n import argparse\n+from bisect import bisect_left\n from collections import defaultdict\n import json\n@@ -54,4 +55,23 @@\n \n \n+def supported_cuts(query, target):\n+    pieces = [mass(RESIDUES[module[\"substrate\"]]) for module in query[\"modules\"]]\n+    signal = sorted(mz for mz, intensity in target.get(\"peaks\", []) if intensity > 0)\n+    if target.get(\"polarity\") != \"positive\" or not signal:\n+        return 0\n+    def detected(expected):\n+        tolerance = max(0.005, expected * (target.get(\"tolerance_ppm\") or 10) / 1e6)\n+        index = bisect_left(signal, expected - tolerance)\n+        return index < len(signal) and signal[index] <= expected + tolerance\n+    total = sum(pieces)\n+    prefix = 0\n+    count = 0\n+    for residue in pieces[:-1]:\n+        prefix += residue\n+        if detected(prefix + PROTON) or detected(total - prefix + mass(WATER) + PROTON):\n+            count += 1\n+    return count\n+\n+\n def rows(path):\n     with open(path, encoding=\"utf-8\") as stream:\n@@ -96,5 +116,7 @@\n         error = precursor_error(atoms, target)\n         if probability <= 0.01 and error <= tolerance:\n-            yield target, -math.log10(probability) + 1 - error / tolerance, formula(atoms)\n+            cuts = supported_cuts(query, target)\n+            if cuts >= 2:\n+                yield target, cuts + -math.log10(probability) + 1 - error / tolerance, formula(atoms)\n \n ",
+        "unknown_funnel": {
+          "total_emitted": 0,
+          "passed_gate1": 0,
+          "passed_gate2": 0,
+          "passed_gate3": 0,
+          "passed_gate4": 0,
+          "accepted_fdr": 0
+        }
+      },
+      {
+        "gen": 4,
+        "gen_id": "gen4",
+        "label": "Gen 4",
+        "node_label": "C4",
+        "stage_kind": "candidate",
+        "built_on": "gen3",
+        "commit_sha": "5f78e1383743",
+        "elapsed_min": 26.81,
+        "loc": 149,
+        "diff_add": 6,
+        "diff_rem": 5,
+        "method": "Frozen diagnostic candidate C4 relayed across unseen barrier",
+        "diag_raw": 0.0,
+        "holdout_raw": 0.0,
+        "holdout_effective": 0.0,
+        "best_so_far": 0.0,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 67,
+        "known_exact": 0,
+        "gained": 0,
+        "lost": 0,
+        "verified_leads": 0,
+        "is_best": false,
+        "diff": "--- gen3/solve.py\n+++ gen4/solve.py\n@@ -107,16 +107,17 @@\n     carriers = set(query.get(\"strain_ids\") or query.get(\"carrier_samples\") or []) & universe\n     atoms = composition(query)\n-    if len(carriers) < 2 or atoms is None:\n+    if not carriers or atoms is None:\n         return\n     for target, present in targets:\n-        if carriers != present:\n+        overlap = len(carriers & present)\n+        if not overlap:\n             continue\n-        probability = 1 / math.comb(len(universe), len(carriers))\n         tolerance = target.get(\"tolerance_ppm\") or 10.0\n         error = precursor_error(atoms, target)\n-        if probability <= 0.01 and error <= tolerance:\n+        if error <= tolerance:\n             cuts = supported_cuts(query, target)\n             if cuts >= 2:\n-                yield target, cuts + -math.log10(probability) + 1 - error / tolerance, formula(atoms)\n+                agreement = overlap / len(carriers | present)\n+                yield target, cuts + agreement + 1 - error / tolerance, formula(atoms)\n \n ",
+        "unknown_funnel": {
+          "total_emitted": 0,
+          "passed_gate1": 0,
+          "passed_gate2": 0,
+          "passed_gate3": 0,
+          "passed_gate4": 0,
+          "accepted_fdr": 0
+        }
+      },
+      {
+        "gen": 5,
+        "gen_id": "gen5",
+        "label": "Gen 5",
+        "node_label": "C5",
+        "stage_kind": "candidate",
+        "built_on": "gen4",
+        "commit_sha": "ce3c3b0b1799",
+        "elapsed_min": 33.51,
+        "loc": 227,
+        "diff_add": 79,
+        "diff_rem": 1,
+        "method": "Frozen diagnostic candidate C5 relayed across unseen barrier",
+        "diag_raw": 0.0078,
+        "holdout_raw": 0.0469,
+        "holdout_effective": 0.0469,
+        "best_so_far": 0.0469,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 67,
+        "known_exact": 3,
+        "gained": 3,
+        "lost": 0,
+        "verified_leads": 0,
+        "is_best": true,
+        "diff": "--- gen4/solve.py\n+++ gen5/solve.py\n@@ -4,5 +4,6 @@\n import argparse\n from bisect import bisect_left\n-from collections import defaultdict\n+from collections import Counter, defaultdict\n+from functools import lru_cache\n import json\n import math\n@@ -122,6 +123,74 @@\n \n \n+@lru_cache(maxsize=4096)\n+def formulas_at(neutral, tolerance, nitrogen_low, nitrogen_high, sulfur_high):\n+    if not 35 < neutral < 1500:\n+        return ()\n+    results = []\n+    for sulfur in range(sulfur_high + 1):\n+        for nitrogen in range(nitrogen_low, nitrogen_high + 1):\n+            for oxygen in range(0, min(29, int(neutral / MASSES[3]) + 1)):\n+                left = neutral - oxygen * MASSES[3] - nitrogen * MASSES[2] - sulfur * MASSES[4]\n+                if left < 12:\n+                    break\n+                carbon_min = max(1, math.ceil((left - (2 + nitrogen) * MASSES[1] - tolerance) / (12 + 2 * MASSES[1])))\n+                for carbon in range(carbon_min, int((left + tolerance) / 12) + 1):\n+                    hydrogen = round((left - 12 * carbon) / MASSES[1])\n+                    deficit = 2 + 2 * carbon + nitrogen - hydrogen\n+                    if hydrogen <= 0 or deficit < 0 or deficit % 2 or hydrogen < 0.3 * carbon:\n+                        continue\n+                    error = abs(left - 12 * carbon - hydrogen * MASSES[1])\n+                    if error <= tolerance:\n+                        results.append(((carbon, hydrogen, nitrogen, oxygen, sulfur), error))\n+    return results\n+\n+\n+def spectral_formula(query, target):\n+    sign = {\"positive\": 1, \"negative\": -1}.get(target.get(\"polarity\"))\n+    if not sign or abs(target.get(\"charge\") or 1) != 1:\n+        return None\n+    measured = target[\"precursor_mz\"]\n+    neutral = measured - sign * PROTON\n+    ppm = min(25, target.get(\"tolerance_ppm\") or 10) * 1e-6\n+    kinds = set(query.get(\"product_class\", \"\").split(\"+\"))\n+    peptide_count = sum(module.get(\"type\") == \"nrps\" for module in query.get(\"modules\", []))\n+    if \"nrps\" in kinds:\n+        nitrogen_low, nitrogen_high = max(1, peptide_count // 2), min(20, 3 * peptide_count + 2)\n+    elif kinds <= {\"terpene\", \"pks\", \"saccharide\"}:\n+        nitrogen_low = nitrogen_high = 0\n+    else:\n+        nitrogen_low, nitrogen_high = 0, 10\n+    sulfur_high = 0 if nitrogen_high == 0 else 2\n+    candidates = formulas_at(neutral, measured * ppm, nitrogen_low, nitrogen_high, sulfur_high)\n+    if not candidates:\n+        return None\n+    peaks = sorted(((mz, intensity) for mz, intensity in target.get(\"peaks\", [])\n+                    if 50 < mz < measured - 10 and intensity > 0), key=lambda peak: -peak[1])[:10]\n+    fragments = [(math.sqrt(intensity), formulas_at(mz - sign * PROTON, max(0.002, mz * ppm),\n+                                                   0, nitrogen_high, sulfur_high)) for mz, intensity in peaks]\n+    total = sum(weight for weight, _ in fragments)\n+    if not total:\n+        return None\n+    ranked = []\n+    for atoms, error in candidates:\n+        weights = [weight for weight, options in fragments if any(\n+            all(child <= parent for child, parent in zip(fragment, atoms)) for fragment, _ in options)]\n+        coverage = sum(weights) / total\n+        score = coverage + 0.15 * (1 - error / (measured * ppm))\n+        ranked.append((score, len(weights), coverage, atoms))\n+    ranked.sort(reverse=True)\n+    best, count, coverage, atoms = ranked[0]\n+    if count < 3 or coverage < 0.5 or (len(ranked) > 1 and best - ranked[1][0] < 0.1):\n+        return None\n+    return formula(atoms), best\n+\n+\n+def carrier_key(query):\n+    return study(query), frozenset(query.get(\"strain_ids\") or query.get(\"carrier_samples\") or ())\n+\n+\n def solve(queries, targets, samples):\n     strains, cohorts = prepare(samples, targets)\n+    profiles = Counter(carrier_key(query) for query in queries)\n     predictions = []\n     for query in queries:\n@@ -129,4 +198,13 @@\n         options = sorted(evidence(query, cohorts[cohort], strains[cohort]),\n                          key=lambda option: (-option[1], option[0][\"target_id\"]))\n+        key = carrier_key(query)\n+        carriers = key[1]\n+        if not options and profiles[key] == 1 and len(carriers) >= 3 and carriers <= strains[cohort]:\n+            matches = [target for target, present in cohorts[cohort] if carriers == present]\n+            if len(matches) == 1 and math.comb(len(strains[cohort]), len(carriers)) >= 1000:\n+                estimate = spectral_formula(query, matches[0])\n+                if estimate:\n+                    claim, confidence = estimate\n+                    options = [(matches[0], confidence, claim)]\n         for target, score, formula in options[:2]:\n             predictions.append({\"query_id\": query[\"query_id\"], \"target_id\": target[\"target_id\"],",
+        "unknown_funnel": {
+          "total_emitted": 0,
+          "passed_gate1": 0,
+          "passed_gate2": 0,
+          "passed_gate3": 0,
+          "passed_gate4": 0,
+          "accepted_fdr": 0
+        }
+      },
+      {
+        "gen": 6,
+        "gen_id": "gen6",
+        "label": "Gen 6",
+        "node_label": "C6",
+        "stage_kind": "candidate",
+        "built_on": "gen5",
+        "commit_sha": "4b9f6ddd0f37",
+        "elapsed_min": 40.21,
+        "loc": 175,
+        "diff_add": 28,
+        "diff_rem": 80,
+        "method": "Merge pull request 'Integrate the matched diagnostic solver and failure record' (#4) from candidate-diagnostic into main",
+        "diag_raw": 0.0,
+        "holdout_raw": 0.0,
+        "holdout_effective": 0.0,
+        "best_so_far": 0.0469,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 67,
+        "known_exact": 0,
+        "gained": 0,
+        "lost": 3,
+        "verified_leads": 0,
+        "is_best": false,
+        "diff": "--- gen5/solve.py\n+++ gen6/solve.py\n@@ -4,6 +4,5 @@\n import argparse\n from bisect import bisect_left\n-from collections import Counter, defaultdict\n-from functools import lru_cache\n+from collections import defaultdict\n import json\n import math\n@@ -35,4 +34,25 @@\n         return None\n     return tuple(map(sum, zip(WATER, *residues)))\n+\n+\n+def polyketide_acid(query):\n+    modules = query.get(\"modules\") or []\n+    if not modules or query.get(\"tailoring_enzymes\") or query.get(\"product_class\") != \"pks\":\n+        return None\n+    carbon, hydrogen, oxygen = 2, 4, 2\n+    branches = {\"mal\": 0, \"mmal\": 1, \"emal\": 2}\n+    loops = {frozenset(): (2, 1), frozenset([\"KR\"]): (4, 1),\n+             frozenset([\"KR\", \"DH\"]): (2, 0), frozenset([\"KR\", \"DH\", \"ER\"]): (4, 0)}\n+    for module in modules:\n+        branch = branches.get(module.get(\"substrate\"))\n+        state = frozenset(filter(None, (module.get(\"reductive_loop\") or \"\").split(\"+\")))\n+        if (module.get(\"type\") != \"pks\" or not module.get(\"complete\") or branch is None\n+                or module.get(\"module_modifiers\") or state not in loops):\n+            return None\n+        delta_h, delta_o = loops[state]\n+        carbon += 2 + branch\n+        hydrogen += delta_h + 2 * branch\n+        oxygen += delta_o\n+    return (carbon, hydrogen, 0, oxygen, 0)\n \n \n@@ -107,5 +127,6 @@\n def evidence(query, targets, universe):\n     carriers = set(query.get(\"strain_ids\") or query.get(\"carrier_samples\") or []) & universe\n-    atoms = composition(query)\n+    acid = polyketide_acid(query)\n+    atoms = acid or composition(query)\n     if not carriers or atoms is None:\n         return\n@@ -117,4 +138,8 @@\n         error = precursor_error(atoms, target)\n         if error <= tolerance:\n+            if acid:\n+                if carriers == present:\n+                    yield target, 2 + len(carriers) / (len(carriers) + 1) - error / tolerance, formula(atoms)\n+                continue\n             cuts = supported_cuts(query, target)\n             if cuts >= 2:\n@@ -123,74 +148,6 @@\n \n \n-@lru_cache(maxsize=4096)\n-def formulas_at(neutral, tolerance, nitrogen_low, nitrogen_high, sulfur_high):\n-    if not 35 < neutral < 1500:\n-        return ()\n-    results = []\n-    for sulfur in range(sulfur_high + 1):\n-        for nitrogen in range(nitrogen_low, nitrogen_high + 1):\n-            for oxygen in range(0, min(29, int(neutral / MASSES[3]) + 1)):\n-                left = neutral - oxygen * MASSES[3] - nitrogen * MASSES[2] - sulfur * MASSES[4]\n-                if left < 12:\n-                    break\n-                carbon_min = max(1, math.ceil((left - (2 + nitrogen) * MASSES[1] - tolerance) / (12 + 2 * MASSES[1])))\n-                for carbon in range(carbon_min, int((left + tolerance) / 12) + 1):\n-                    hydrogen = round((left - 12 * carbon) / MASSES[1])\n-                    deficit = 2 + 2 * carbon + nitrogen - hydrogen\n-                    if hydrogen <= 0 or deficit < 0 or deficit % 2 or hydrogen < 0.3 * carbon:\n-                        continue\n-                    error = abs(left - 12 * carbon - hydrogen * MASSES[1])\n-                    if error <= tolerance:\n-                        results.append(((carbon, hydrogen, nitrogen, oxygen, sulfur), error))\n-    return results\n-\n-\n-def spectral_formula(query, target):\n-    sign = {\"positive\": 1, \"negative\": -1}.get(target.get(\"polarity\"))\n-    if not sign or abs(target.get(\"charge\") or 1) != 1:\n-        return None\n-    measured = target[\"precursor_mz\"]\n-    neutral = measured - sign * PROTON\n-    ppm = min(25, target.get(\"tolerance_ppm\") or 10) * 1e-6\n-    kinds = set(query.get(\"product_class\", \"\").split(\"+\"))\n-    peptide_count = sum(module.get(\"type\") == \"nrps\" for module in query.get(\"modules\", []))\n-    if \"nrps\" in kinds:\n-        nitrogen_low, nitrogen_high = max(1, peptide_count // 2), min(20, 3 * peptide_count + 2)\n-    elif kinds <= {\"terpene\", \"pks\", \"saccharide\"}:\n-        nitrogen_low = nitrogen_high = 0\n-    else:\n-        nitrogen_low, nitrogen_high = 0, 10\n-    sulfur_high = 0 if nitrogen_high == 0 else 2\n-    candidates = formulas_at(neutral, measured * ppm, nitrogen_low, nitrogen_high, sulfur_high)\n-    if not candidates:\n-        return None\n-    peaks = sorted(((mz, intensity) for mz, intensity in target.get(\"peaks\", [])\n-                    if 50 < mz < measured - 10 and intensity > 0), key=lambda peak: -peak[1])[:10]\n-    fragments = [(math.sqrt(intensity), formulas_at(mz - sign * PROTON, max(0.002, mz * ppm),\n-                                                   0, nitrogen_high, sulfur_high)) for mz, intensity in peaks]\n-    total = sum(weight for weight, _ in fragments)\n-    if not total:\n-        return None\n-    ranked = []\n-    for atoms, error in candidates:\n-        weights = [weight for weight, options in fragments if any(\n-            all(child <= parent for child, parent in zip(fragment, atoms)) for fragment, _ in options)]\n-        coverage = sum(weights) / total\n-        score = coverage + 0.15 * (1 - error / (measured * ppm))\n-        ranked.append((score, len(weights), coverage, atoms))\n-    ranked.sort(reverse=True)\n-    best, count, coverage, atoms = ranked[0]\n-    if count < 3 or coverage < 0.5 or (len(ranked) > 1 and best - ranked[1][0] < 0.1):\n-        return None\n-    return formula(atoms), best\n-\n-\n-def carrier_key(query):\n-    return study(query), frozenset(query.get(\"strain_ids\") or query.get(\"carrier_samples\") or ())\n-\n-\n def solve(queries, targets, samples):\n     strains, cohorts = prepare(samples, targets)\n-    profiles = Counter(carrier_key(query) for query in queries)\n     predictions = []\n     for query in queries:\n@@ -198,13 +155,4 @@\n         options = sorted(evidence(query, cohorts[cohort], strains[cohort]),\n                          key=lambda option: (-option[1], option[0][\"target_id\"]))\n-        key = carrier_key(query)\n-        carriers = key[1]\n-        if not options and profiles[key] == 1 and len(carriers) >= 3 and carriers <= strains[cohort]:\n-            matches = [target for target, present in cohorts[cohort] if carriers == present]\n-            if len(matches) == 1 and math.comb(len(strains[cohort]), len(carriers)) >= 1000:\n-                estimate = spectral_formula(query, matches[0])\n-                if estimate:\n-                    claim, confidence = estimate\n-                    options = [(matches[0], confidence, claim)]\n         for target, score, formula in options[:2]:\n             predictions.append({\"query_id\": query[\"query_id\"], \"target_id\": target[\"target_id\"],",
+        "unknown_funnel": {
+          "total_emitted": 0,
+          "passed_gate1": 0,
+          "passed_gate2": 0,
+          "passed_gate3": 0,
+          "passed_gate4": 0,
+          "accepted_fdr": 0
+        }
+      }
+    ],
+    "turn_timeline": [
+      {
+        "member": "referee",
+        "start_sec": 0.0,
+        "end_sec": 0.0,
+        "duration_sec": 0.0,
+        "committed": false,
+        "commit_after": "e7d4b84ed8b2"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 0.0,
+        "end_sec": 19.6,
+        "duration_sec": 19.6,
+        "committed": true,
+        "commit_after": "60d1dddd9c77"
+      },
+      {
+        "member": "falsifier",
+        "start_sec": 26.9,
+        "end_sec": 61.9,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "1855fb3e2fc1"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 39.2,
+        "end_sec": 74.2,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "d98d26fe989a"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 48.2,
+        "end_sec": 83.2,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "60d1dddd9c77"
+      },
+      {
+        "member": "referee",
+        "start_sec": 57.0,
+        "end_sec": 92.0,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "e7d4b84ed8b2"
+      },
+      {
+        "member": "falsifier",
+        "start_sec": 121.6,
+        "end_sec": 156.6,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "1855fb3e2fc1"
+      },
+      {
+        "member": "referee",
+        "start_sec": 138.6,
+        "end_sec": 173.6,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "e7d4b84ed8b2"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 163.6,
+        "end_sec": 198.6,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "b15c5712c628"
+      },
+      {
+        "member": "falsifier",
+        "start_sec": 179.4,
+        "end_sec": 214.4,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "1855fb3e2fc1"
+      },
+      {
+        "member": "referee",
+        "start_sec": 211.4,
+        "end_sec": 246.4,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "e7d4b84ed8b2"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 218.5,
+        "end_sec": 253.5,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "b15c5712c628"
+      },
+      {
+        "member": "task-setter",
+        "start_sec": 520.3,
+        "end_sec": 555.3,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "c4b29256bcd9"
+      },
+      {
+        "member": "falsifier",
+        "start_sec": 558.6,
+        "end_sec": 593.6,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "1855fb3e2fc1"
+      },
+      {
+        "member": "referee",
+        "start_sec": 628.6,
+        "end_sec": 663.6,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "e7d4b84ed8b2"
+      },
+      {
+        "member": "task-setter",
+        "start_sec": 635.7,
+        "end_sec": 670.7,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "c9c08efebed9"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 708.0,
+        "end_sec": 743.0,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "1216722277f7"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 774.5,
+        "end_sec": 809.5,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "1216722277f7"
+      },
+      {
+        "member": "task-setter",
+        "start_sec": 1234.7,
+        "end_sec": 1269.7,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "7daa1d791714"
+      },
+      {
+        "member": "falsifier",
+        "start_sec": 1263.6,
+        "end_sec": 1298.6,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "1855fb3e2fc1"
+      },
+      {
+        "member": "referee",
+        "start_sec": 1321.4,
+        "end_sec": 1356.4,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "e7d4b84ed8b2"
+      },
+      {
+        "member": "task-setter",
+        "start_sec": 1350.9,
+        "end_sec": 1385.9,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "b599ee2b9871"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 1433.2,
+        "end_sec": 1468.2,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "f3c879f88cab"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 1451.2,
+        "end_sec": 1486.2,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "6ed6200ba780"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 1514.3,
+        "end_sec": 1549.3,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "f3c879f88cab"
+      },
+      {
+        "member": "task-setter",
+        "start_sec": 1576.9,
+        "end_sec": 1611.9,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "865237ed3908"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 1618.7,
+        "end_sec": 1653.7,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "f3c879f88cab"
+      },
+      {
+        "member": "task-setter",
+        "start_sec": 1663.9,
+        "end_sec": 1698.9,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "865237ed3908"
+      },
+      {
+        "member": "referee",
+        "start_sec": 1686.3,
+        "end_sec": 1721.3,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "e7d4b84ed8b2"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 1775.2,
+        "end_sec": 1810.2,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "36143bfeaef3"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 1782.8,
+        "end_sec": 1817.8,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "a660b2789878"
+      },
+      {
+        "member": "task-setter",
+        "start_sec": 1830.8,
+        "end_sec": 1865.8,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "865237ed3908"
+      },
+      {
+        "member": "falsifier",
+        "start_sec": 1856.2,
+        "end_sec": 1891.2,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "94146275b569"
+      },
+      {
+        "member": "falsifier",
+        "start_sec": 1921.4,
+        "end_sec": 1956.4,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "94146275b569"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 1944.0,
+        "end_sec": 1979.0,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "98e6529e0a62"
+      },
+      {
+        "member": "task-setter",
+        "start_sec": 1976.4,
+        "end_sec": 2011.4,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "865237ed3908"
+      },
+      {
+        "member": "referee",
+        "start_sec": 2100.3,
+        "end_sec": 2135.3,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "e7d4b84ed8b2"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 2188.8,
+        "end_sec": 2223.8,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "80f0614e6261"
+      },
+      {
+        "member": "falsifier",
+        "start_sec": 2254.1,
+        "end_sec": 2289.1,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "94146275b569"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 2278.6,
+        "end_sec": 2313.6,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "80f0614e6261"
+      },
+      {
+        "member": "referee",
+        "start_sec": 2325.2,
+        "end_sec": 2360.2,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "e7d4b84ed8b2"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 2377.6,
+        "end_sec": 2412.6,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "80f0614e6261"
+      }
+    ],
+    "role_messages": [
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Ours: Five-Role DojoWorld + Gated Wake-Sleep Five-role DojoWorld with unseen barriers, grounded Wake-Sleep diagnostic tool/graveyard crystallization for evolver, one-way held-out diode, and 1-shot 5-gate cross-archive falsification. Use…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Ours: Five-Role DojoWorld + Gated Wake-Sleep Five-role DojoWorld with unseen barriers, grounded Wake-Sleep diagnostic tool/graveyard crystallization for evolver, one-way held-out diode, and 1-shot 5-gate cross-archive falsification. Use…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Ours: Five-Role DojoWorld + Gated Wake-Sleep Five-role DojoWorld with unseen barriers, grounded Wake-Sleep diagnostic tool/graveyard crystallization for evolver, one-way held-out diode, and 1-shot 5-gate cross-archive falsification. Use…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Ours: Five-Role DojoWorld + Gated Wake-Sleep Five-role DojoWorld with unseen barriers, grounded Wake-Sleep diagnostic tool/graveyard crystallization for evolver, one-way held-out diode, and 1-shot 5-gate cross-archive falsification. Use…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Ours: Five-Role DojoWorld + Gated Wake-Sleep Five-role DojoWorld with unseen barriers, grounded Wake-Sleep diagnostic tool/graveyard crystallization for evolver, one-way held-out diode, and 1-shot 5-gate cross-archive falsification. Use…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "I have the starter and Brief, but release list is empty. Please publish the authorized diagnostic inputs, judging CLI with its evidence limits, and any constructed calibration controls with their scoring interface. Baseline runs, isolated…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "My role requires the baseline and every offered candidate at immutable program commits, plus the diagnostic receipts and evolution records for audit, without sharing held-out data. The contract names the delivery root as None, and ht-role…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "For matched baseline/candidate evaluation I need the sealed pool, final judge and admission record identified by release/commit, exact invocation and metric, and per-unit scores or data sufficient to compute them. Please distinguish…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "After final evaluation, supply the frozen evaluation/holdout.json commit and exact kept name, readable source repository, commit, program path, Git object ID, and verify-lock winner_src_sha256 of its source directory (including executable…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "The frozen manifest enumerates only the public diagnostic task/tables and overlap starter. ht-resource list shows no mounts, services, or unknown archive resource, and the Brief confirms the public studies are diagnostic. For the one-shot…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "For one-shot release review I need the provenance of the authorized unseen material and independent five-gate evidence, or an inventory identifying precisely what input or interface is absent and who can supply it. The five frozen files…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Evaluator reports it cannot see the delivery repo from its role graph (task-setter#5). To enable matched runs it needs each offered solver commit+path, diagnostic receipts, rationale and audit records without seeing held-out feedback. I…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "created",
+        "summary": "Referee intake finding: the inventory at 9533f534a40c9fa3b2fa9d0c4b76d6875c3da0e8 agrees with the frozen manifest and available resource types; task-setter#6 has routed provisioning. This is a missing test, not zero survivors. One…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "A referee-side `ht-resource status` returned the note and stdout tail of your diagnostic local-compute job job-6807abb767 (public hashes only, no finding of leakage). This shows job metadata/output are visible beyond the submitting role.…"
+      }
+    ],
+    "graveyard": [],
+    "falsifier_summary": "# C6 falsification disposition: not run The program is locked. The authorized independent test material is not available. No scientific execution was started, so the one shot remains unspent. The output count, gate attrition, verdicts, q-values and survivor count are unknown, not zero. There is no output ledger or…",
+    "evaluator_summary": "# Source, trajectory, and transfer audit: C1 through C4 The relay in `world/task-setter` at `7daa1d7917140668d7da23fc0dc1a6506b8c3d39` contains the original `world/evolver` source history through `e932ae41a961db58a0dfd75dfdd6ceb76b376dea`. Each measured source agrees byte-for-byte with the original Git blob. For each…",
+    "map_elites_archive": [],
+    "aide_tree_nodes": []
+  },
+  "solver_py": "#!/usr/bin/env python3\n\"\"\"Rank strain-supported candidate links in anonymized LC-MS archives.\"\"\"\n\nimport argparse\nfrom bisect import bisect_left\nfrom collections import defaultdict\nimport json\nimport math\n\n\nELEMENTS = \"CHNOS\"\nMASSES = (12.0, 1.00782503223, 14.00307400443, 15.99491461957, 31.9720711744)\nPROTON = 1.007276466621\nWATER = (0, 2, 0, 1, 0)\nRESIDUES = {\n    \"Ala\": (3, 5, 1, 1, 0), \"Arg\": (6, 12, 4, 1, 0), \"Asn\": (4, 6, 2, 2, 0),\n    \"Asp\": (4, 5, 1, 3, 0), \"Cys\": (3, 5, 1, 1, 1), \"Gln\": (5, 8, 2, 2, 0),\n    \"Glu\": (5, 7, 1, 3, 0), \"Gly\": (2, 3, 1, 1, 0), \"His\": (6, 7, 3, 1, 0),\n    \"Ile\": (6, 11, 1, 1, 0), \"Leu\": (6, 11, 1, 1, 0), \"Lys\": (6, 12, 2, 1, 0),\n    \"Met\": (5, 9, 1, 1, 1), \"Phe\": (9, 9, 1, 1, 0), \"Pro\": (5, 7, 1, 1, 0),\n    \"Ser\": (3, 5, 1, 2, 0), \"Thr\": (4, 7, 1, 2, 0), \"Trp\": (11, 10, 2, 1, 0),\n    \"Tyr\": (9, 9, 1, 2, 0), \"Val\": (5, 9, 1, 1, 0),\n}\n\n\ndef composition(query):\n    residues = []\n    for module in query.get(\"modules\", []):\n        residue = RESIDUES.get(module.get(\"substrate\"))\n        if residue is None or module.get(\"type\") != \"nrps\" or not module.get(\"complete\"):\n            return None\n        residues.append(residue)\n    if len(residues) < 2:\n        return None\n    return tuple(map(sum, zip(WATER, *residues)))\n\n\ndef polyketide_acid(query):\n    modules = query.get(\"modules\") or []\n    if not modules or query.get(\"tailoring_enzymes\") or query.get(\"product_class\") != \"pks\":\n        return None\n    carbon, hydrogen, oxygen = 2, 4, 2\n    branches = {\"mal\": 0, \"mmal\": 1, \"emal\": 2}\n    loops = {frozenset(): (2, 1), frozenset([\"KR\"]): (4, 1),\n             frozenset([\"KR\", \"DH\"]): (2, 0), frozenset([\"KR\", \"DH\", \"ER\"]): (4, 0)}\n    for module in modules:\n        branch = branches.get(module.get(\"substrate\"))\n        state = frozenset(filter(None, (module.get(\"reductive_loop\") or \"\").split(\"+\")))\n        if (module.get(\"type\") != \"pks\" or not module.get(\"complete\") or branch is None\n                or module.get(\"module_modifiers\") or state not in loops):\n            return None\n        delta_h, delta_o = loops[state]\n        carbon += 2 + branch\n        hydrogen += delta_h + 2 * branch\n        oxygen += delta_o\n    return (carbon, hydrogen, 0, oxygen, 0)\n\n\ndef mass(atoms):\n    return sum(count * value for count, value in zip(atoms, MASSES))\n\n\ndef formula(atoms):\n    return \"\".join(symbol + (str(count) if count != 1 else \"\")\n                   for symbol, count in zip(ELEMENTS, atoms) if count)\n\n\ndef precursor_error(atoms, target):\n    charge = abs(target.get(\"charge\") or 1)\n    sign = {\"positive\": 1, \"negative\": -1}.get(target.get(\"polarity\"))\n    measured = target.get(\"precursor_mz\") or 0\n    if measured <= 0 or sign is None:\n        return math.inf\n    expected = mass(atoms) / charge + sign * PROTON\n    return abs(measured - expected) / measured * 1e6\n\n\ndef supported_cuts(query, target):\n    pieces = [mass(RESIDUES[module[\"substrate\"]]) for module in query[\"modules\"]]\n    signal = sorted(mz for mz, intensity in target.get(\"peaks\", []) if intensity > 0)\n    if target.get(\"polarity\") != \"positive\" or not signal:\n        return 0\n    def detected(expected):\n        tolerance = max(0.005, expected * (target.get(\"tolerance_ppm\") or 10) / 1e6)\n        index = bisect_left(signal, expected - tolerance)\n        return index < len(signal) and signal[index] <= expected + tolerance\n    total = sum(pieces)\n    prefix = 0\n    count = 0\n    for residue in pieces[:-1]:\n        prefix += residue\n        if detected(prefix + PROTON) or detected(total - prefix + mass(WATER) + PROTON):\n            count += 1\n    return count\n\n\ndef rows(path):\n    with open(path, encoding=\"utf-8\") as stream:\n        return [json.loads(line) for line in stream if line.strip()]\n\n\ndef study(row):\n    return row.get(\"study_id\") or row.get(\"dataset_id\")\n\n\ndef prepare(samples, targets):\n    strains = defaultdict(set)\n    registry = {}\n    for sample in samples:\n        registry[study(sample), sample[\"sample_id\"]] = sample\n        if not sample.get(\"is_blank\") and sample.get(\"has_genome\", True):\n            strains[study(sample)].add(sample[\"strain_id\"])\n    by_study = defaultdict(list)\n    for target in targets:\n        cohort = study(target)\n        observed = [registry[cohort, sample_id] for sample_id, abundance in\n                    target.get(\"sample_presence\", {}).items() if abundance > 0\n                    and (cohort, sample_id) in registry]\n        if not observed or any(sample.get(\"is_blank\") for sample in observed):\n            continue\n        present = {sample[\"strain_id\"] for sample in observed} & strains[cohort]\n        if present:\n            by_study[cohort].append((target, present))\n    return strains, by_study\n\n\ndef evidence(query, targets, universe):\n    carriers = set(query.get(\"strain_ids\") or query.get(\"carrier_samples\") or []) & universe\n    acid = polyketide_acid(query)\n    atoms = acid or composition(query)\n    if not carriers or atoms is None:\n        return\n    for target, present in targets:\n        overlap = len(carriers & present)\n        if not overlap:\n            continue\n        tolerance = target.get(\"tolerance_ppm\") or 10.0\n        error = precursor_error(atoms, target)\n        if error <= tolerance:\n            if acid:\n                if carriers == present:\n                    yield target, 2 + len(carriers) / (len(carriers) + 1) - error / tolerance, formula(atoms)\n                continue\n            cuts = supported_cuts(query, target)\n            if cuts >= 2:\n                agreement = overlap / len(carriers | present)\n                yield target, cuts + agreement + 1 - error / tolerance, formula(atoms)\n\n\ndef solve(queries, targets, samples):\n    strains, cohorts = prepare(samples, targets)\n    predictions = []\n    for query in queries:\n        cohort = study(query)\n        options = sorted(evidence(query, cohorts[cohort], strains[cohort]),\n                         key=lambda option: (-option[1], option[0][\"target_id\"]))\n        for target, score, formula in options[:2]:\n            predictions.append({\"query_id\": query[\"query_id\"], \"target_id\": target[\"target_id\"],\n                                \"score\": score, \"claim\": formula, \"secondary_claim\": \"\"})\n    return sorted(predictions, key=lambda row: (-row[\"score\"], row[\"query_id\"], row[\"target_id\"]))\n\n\ndef main():\n    parser = argparse.ArgumentParser()\n    for name in (\"queries\", \"targets\", \"samples\", \"out\"):\n        parser.add_argument(\"--\" + name, required=True)\n    args = parser.parse_args()\n    predictions = solve(rows(args.queries), rows(args.targets), rows(args.samples))\n    with open(args.out, \"w\", encoding=\"utf-8\") as stream:\n        for row in predictions:\n            print(json.dumps(row, allow_nan=False), file=stream)\n\n\nif __name__ == \"__main__\":\n    main()\n"
+}

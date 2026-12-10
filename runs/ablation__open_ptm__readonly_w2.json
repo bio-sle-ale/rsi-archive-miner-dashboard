@@ -1,0 +1,670 @@
+{
+  "run_id": "ablation__open_ptm__readonly_w2",
+  "world_id": "dw_6f666a9db574",
+  "world_url": "",
+  "category": "wake_sleep_ablation",
+  "wave": 2,
+  "domain_id": "open_ptm",
+  "domain_code": "D6",
+  "domain_short_zh": "开放修饰蛋白组暗物质",
+  "domain_short_en": "Open-PTM",
+  "arm_id": "wake_sleep_readonly",
+  "arm_code": "FZ-W2",
+  "arm_short_zh": "只读冻结插件对照 · Wave 2",
+  "arm_short_en": "Frozen Plugin Control · Wave 2",
+  "roles_count": 5,
+  "effective_score": 1.0,
+  "raw_holdout_score": 1.0,
+  "passed_guardrails": true,
+  "blind_fdr": 0.0,
+  "blank_rate": 0.0,
+  "verified_leads": 82,
+  "emitted_candidates": 130,
+  "turns": 35,
+  "model_seconds": 3324.9,
+  "solver_sha12": "de0a54071ac5",
+  "outcome": "passed",
+  "generations_count": 6,
+  "starter_effective": 0.0,
+  "solver_sha256": "de0a54071ac58becfeb2df61df743cda6944e7856c28d232db2dbd1971003924",
+  "unknown_funnel": {
+    "total_emitted": 130,
+    "passed_gate1": 86,
+    "passed_gate2": 86,
+    "passed_gate3": 82,
+    "passed_gate4": 82,
+    "accepted_fdr": 82
+  },
+  "steps": [
+    {
+      "step": 1,
+      "role": "task-setter",
+      "kind": "author",
+      "title_zh": "建题与反捷径封装",
+      "title_en": "Archive Authoring & Packaging",
+      "turns": 4,
+      "model_seconds": 668.8,
+      "summary_zh": "执行 4 轮协同推理（耗时 668.8s）。",
+      "summary_en": "Executed 4 collaborative turns (668.8s compute)."
+    },
+    {
+      "step": 2,
+      "role": "evolver",
+      "kind": "evolver",
+      "title_zh": "假设驱动演化与睡眠结晶",
+      "title_en": "Hypothesis Evolution & Wake-Sleep",
+      "turns": 8,
+      "model_seconds": 772.6,
+      "summary_zh": "执行 8 轮协同推理（耗时 772.6s）。",
+      "summary_en": "Executed 8 collaborative turns (772.6s compute)."
+    },
+    {
+      "step": 3,
+      "role": "evaluator",
+      "kind": "evaluator",
+      "title_zh": "隐身留出集扰动盲评",
+      "title_en": "Unseen Holdout Perturbation Audit",
+      "turns": 8,
+      "model_seconds": 762.5,
+      "summary_zh": "执行 8 轮协同推理（耗时 762.5s）。",
+      "summary_en": "Executed 8 collaborative turns (762.5s compute)."
+    },
+    {
+      "step": 4,
+      "role": "falsifier",
+      "kind": "falsifier",
+      "title_zh": "封闭未知档案五关证伪",
+      "title_en": "One-Shot 5-Gate Unknown Falsification",
+      "turns": 6,
+      "model_seconds": 622.8,
+      "summary_zh": "执行 6 轮协同推理（耗时 622.8s）。",
+      "summary_en": "Executed 6 collaborative turns (622.8s compute)."
+    },
+    {
+      "step": 5,
+      "role": "referee",
+      "kind": "referee",
+      "title_zh": "零信任终审与锁定签发",
+      "title_en": "Zero-Trust Approval & Release Lock",
+      "turns": 9,
+      "model_seconds": 498.1,
+      "summary_zh": "执行 9 轮协同推理（耗时 498.1s）。",
+      "summary_en": "Executed 9 collaborative turns (498.1s compute)."
+    }
+  ],
+  "evolution": {
+    "duration_min": 41.76,
+    "generations": [
+      {
+        "gen": 0,
+        "gen_id": "gen0",
+        "label": "Gen 0 (Starter)",
+        "node_label": "Gen 0",
+        "stage_kind": "starter",
+        "built_on": null,
+        "commit_sha": "bb3b6bcc7538",
+        "elapsed_min": 0.0,
+        "loc": 51,
+        "diff_add": 0,
+        "diff_rem": 0,
+        "method": "Preserve the frozen starter for paired diagnostic comparisons",
+        "diag_raw": 0.23,
+        "holdout_raw": 0.2267,
+        "holdout_effective": 0.0,
+        "best_so_far": 0.0,
+        "passed_guardrails": false,
+        "blind_fdr": 0.5,
+        "known_total": 75,
+        "known_exact": 0,
+        "gained": 0,
+        "lost": 0,
+        "verified_leads": 0,
+        "is_best": false,
+        "diff": "",
+        "unknown_funnel": {
+          "total_emitted": 130,
+          "passed_gate1": 130,
+          "passed_gate2": 130,
+          "passed_gate3": 0,
+          "passed_gate4": 0,
+          "accepted_fdr": 0
+        }
+      },
+      {
+        "gen": 1,
+        "gen_id": "gen1",
+        "label": "Gen 1",
+        "node_label": "r1",
+        "stage_kind": "commit",
+        "built_on": "gen0",
+        "commit_sha": "b67f73fbc73e",
+        "elapsed_min": 8.35,
+        "loc": 93,
+        "diff_add": 43,
+        "diff_rem": 1,
+        "method": "Abstain on overlap-selected edges without a coherent shifted fragment ladder",
+        "diag_raw": 0.23,
+        "holdout_raw": 0.2267,
+        "holdout_effective": 0.2267,
+        "best_so_far": 0.2267,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 75,
+        "known_exact": 0,
+        "gained": 0,
+        "lost": 0,
+        "verified_leads": 0,
+        "is_best": false,
+        "diff": "--- gen0/solve.py\n+++ gen1/solve.py\n@@ -2,6 +2,48 @@\n from __future__ import annotations\n import argparse\n+from bisect import bisect_left\n import json\n from pathlib import Path\n+\n+RESIDUE_MASS = dict(zip(\"ARNDCEQGHILKMFPSTWYV\", (\n+    71.037114, 156.101111, 114.042927, 115.026943, 103.009185,\n+    129.042593, 128.058578, 57.021464, 137.058912, 113.084064,\n+    113.084064, 128.094963, 131.040485, 147.068414, 97.052764,\n+    87.032028, 101.047679, 186.079313, 163.063329, 99.068414,\n+)))\n+PROTON = 1.00727647\n+WATER = 18.01056468\n+\n+\n+def matched(peaks, mass):\n+    index = bisect_left(peaks, mass - 0.02)\n+    return index < len(peaks) and peaks[index] <= mass + 0.02\n+\n+\n+def spectrum_fit(query, target):\n+    peptide = query.get(\"carrier_peptide\", \"\")\n+    if len(peptide) < 2 or any(residue not in RESIDUE_MASS for residue in peptide):\n+        return 0.0, -1\n+    shift = target[\"observed_delta_mass\"]\n+    backbone = query[\"unmodified_neutral_mass\"]\n+    if abs(target[\"neutral_mass\"] - backbone - shift) > backbone * 1e-5:\n+        return 0.0, -1\n+    peaks = sorted(target[\"ms2_peaks\"])\n+    total = sum(RESIDUE_MASS[residue] for residue in peptide)\n+    prefix = 0.0\n+    left, right = [], []\n+    for residue in peptide[:-1]:\n+        prefix += RESIDUE_MASS[residue]\n+        b_ion = prefix + PROTON\n+        y_ion = total - prefix + WATER + PROTON\n+        left.append(int(matched(peaks, b_ion)) + matched(peaks, y_ion + shift))\n+        right.append(int(matched(peaks, b_ion + shift)) + matched(peaks, y_ion))\n+    hits = sum(right)\n+    best_hits, best_site = hits, 0\n+    for site in range(1, len(peptide)):\n+        hits += left[site - 1] - right[site - 1]\n+        if hits > best_hits:\n+            best_hits, best_site = hits, site\n+    return best_hits / (2 * (len(peptide) - 1)), best_site\n \n def main() -> int:\n@@ -36,5 +78,5 @@\n                 best_ov = ov\n                 best_t = t\n-        if best_t is not None:\n+        if best_t is not None and spectrum_fit(q, best_t)[0] >= 0.40:\n             preds.append({\n                 \"query_id\": q[\"query_id\"],",
+        "unknown_funnel": {
+          "total_emitted": 116,
+          "passed_gate1": 116,
+          "passed_gate2": 116,
+          "passed_gate3": 0,
+          "passed_gate4": 0,
+          "accepted_fdr": 0
+        }
+      },
+      {
+        "gen": 2,
+        "gen_id": "gen2",
+        "label": "Gen 2",
+        "node_label": "r2",
+        "stage_kind": "commit",
+        "built_on": "gen1",
+        "commit_sha": "322c36b1ff78",
+        "elapsed_min": 16.7,
+        "loc": 96,
+        "diff_add": 13,
+        "diff_rem": 10,
+        "method": "Select the carrier link by compatible fragment evidence before overlap",
+        "diag_raw": 0.25,
+        "holdout_raw": 0.25,
+        "holdout_effective": 0.25,
+        "best_so_far": 0.25,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 75,
+        "known_exact": 0,
+        "gained": 0,
+        "lost": 0,
+        "verified_leads": 0,
+        "is_best": false,
+        "diff": "--- gen1/solve.py\n+++ gen2/solve.py\n@@ -64,5 +64,5 @@\n             by_study.setdefault(str(t[\"study_id\"]), []).append(t)\n     preds = []\n-    for idx, q in enumerate(qs):\n+    for q in qs:\n         q_st = q.get(\"study_id\")\n         q_tad = q.get(\"tad_block\")\n@@ -70,21 +70,24 @@\n         cand_ts = by_tad.get(str(q_tad), []) if q_tad is not None else (by_study.get(str(q_st), []) if q_st is not None else ts)\n         best_t = None\n-        best_ov = -1\n+        best_key = None\n         for t in cand_ts:\n             if q_st is not None and t.get(\"study_id\") != q_st:\n                 continue\n-            ov = len(q_car & set(t.get(\"carrier_samples\") or ())) if q_car else 1\n-            if ov > best_ov:\n-                best_ov = ov\n+            fit, site = spectrum_fit(q, t)\n+            if fit < 0.40:\n+                continue\n+            key = (fit, len(q_car & set(t.get(\"carrier_samples\") or ())), str(t[\"target_id\"]))\n+            if best_key is None or key > best_key:\n+                best_key = key\n                 best_t = t\n-        if best_t is not None and spectrum_fit(q, best_t)[0] >= 0.40:\n+        if best_t is not None:\n             preds.append({\n                 \"query_id\": q[\"query_id\"],\n                 \"target_id\": best_t[\"target_id\"],\n-                \"claim\": \"UNRESOLVED_STARTER_LINK\",\n-                \"secondary_claim\": \"starter_baseline\",\n-                \"score\": round(max(0.05, 0.50 - idx * 0.0005), 6),\n+                \"claim\": \"UNRESOLVED\",\n+                \"secondary_claim\": \"\",\n+                \"score\": best_key[0],\n             })\n-    preds.sort(key=lambda r: -r[\"score\"])\n+    preds.sort(key=lambda row: (-row[\"score\"], row[\"query_id\"], row[\"target_id\"]))\n     Path(args.out).write_text(\"\\n\".join(json.dumps(r) for r in preds) + (\"\\n\" if preds else \"\"), encoding=\"utf-8\")\n     return 0",
+        "unknown_funnel": {
+          "total_emitted": 130,
+          "passed_gate1": 130,
+          "passed_gate2": 130,
+          "passed_gate3": 0,
+          "passed_gate4": 0,
+          "accepted_fdr": 0
+        }
+      },
+      {
+        "gen": 3,
+        "gen_id": "gen3",
+        "label": "Gen 3",
+        "node_label": "r3",
+        "stage_kind": "commit",
+        "built_on": "gen2",
+        "commit_sha": "7f114dbed94b",
+        "elapsed_min": 25.06,
+        "loc": 134,
+        "diff_add": 39,
+        "diff_rem": 1,
+        "method": "Assign mass-compatible elemental counts only with corroborating marker ions",
+        "diag_raw": 0.7,
+        "holdout_raw": 0.7,
+        "holdout_effective": 0.7,
+        "best_so_far": 0.7,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 75,
+        "known_exact": 0,
+        "gained": 75,
+        "lost": 0,
+        "verified_leads": 0,
+        "is_best": false,
+        "diff": "--- gen2/solve.py\n+++ gen3/solve.py\n@@ -3,4 +3,5 @@\n import argparse\n from bisect import bisect_left\n+from functools import lru_cache\n import json\n from pathlib import Path\n@@ -47,4 +48,41 @@\n     return best_hits / (2 * (len(peptide) - 1)), best_site\n \n+@lru_cache(maxsize=8192)\n+def assign_formula(shift):\n+    if not 0.0 < shift <= 500.0:\n+        return None\n+    elements = ((\"C\", 12.0, 40), (\"N\", 14.003074004, 12), (\"O\", 15.99491462, 20),\n+                (\"P\", 30.973761998, 4), (\"S\", 31.972071174, 4))\n+    tolerance = shift * 5e-6\n+    hydrogen = 1.007825032\n+    candidates = []\n+\n+    def enumerate_atoms(index, remaining, counts):\n+        if index == len(elements):\n+            count_h = round(remaining / hydrogen)\n+            if count_h < 0 or count_h > 2 * counts[0] + counts[1] + counts[3] * 3 + 4:\n+                return\n+            error = abs(remaining - count_h * hydrogen)\n+            if error <= tolerance:\n+                ordered = zip(\"CHNOPS\", (counts[0], count_h, *counts[1:]))\n+                formula = \"\".join(symbol + (str(count) if count > 1 else \"\") for symbol, count in ordered if count)\n+                candidates.append((error, sum(counts) + count_h, formula))\n+            return\n+        symbol, mass, cap = elements[index]\n+        limit = min(cap, int((remaining + tolerance) / mass))\n+        for count in range(limit + 1):\n+            enumerate_atoms(index + 1, remaining - count * mass, (*counts, count))\n+\n+    enumerate_atoms(0, shift, ())\n+    return min(candidates)[2] if candidates else None\n+\n+\n+def composition_claim(target):\n+    marker = target.get(\"immonium_diagnostic_mz\")\n+    if marker is None or not matched(sorted(target[\"ms2_peaks\"]), marker):\n+        return \"UNRESOLVED\"\n+    return assign_formula(target[\"observed_delta_mass\"]) or \"UNRESOLVED\"\n+\n+\n def main() -> int:\n     ap = argparse.ArgumentParser()\n@@ -85,5 +123,5 @@\n                 \"query_id\": q[\"query_id\"],\n                 \"target_id\": best_t[\"target_id\"],\n-                \"claim\": \"UNRESOLVED\",\n+                \"claim\": composition_claim(best_t),\n                 \"secondary_claim\": \"\",\n                 \"score\": best_key[0],",
+        "unknown_funnel": {
+          "total_emitted": 130,
+          "passed_gate1": 130,
+          "passed_gate2": 130,
+          "passed_gate3": 0,
+          "passed_gate4": 0,
+          "accepted_fdr": 0
+        }
+      },
+      {
+        "gen": 4,
+        "gen_id": "gen4",
+        "label": "Gen 4",
+        "node_label": "r4",
+        "stage_kind": "commit",
+        "built_on": "gen3",
+        "commit_sha": "1d0004c0c19d",
+        "elapsed_min": 33.41,
+        "loc": 140,
+        "diff_add": 7,
+        "diff_rem": 1,
+        "method": "Localize a composition only at a unique ladder-supported residue",
+        "diag_raw": 0.992,
+        "holdout_raw": 1.0,
+        "holdout_effective": 1.0,
+        "best_so_far": 1.0,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 75,
+        "known_exact": 75,
+        "gained": 0,
+        "lost": 0,
+        "verified_leads": 82,
+        "is_best": true,
+        "diff": "--- gen3/solve.py\n+++ gen4/solve.py\n@@ -46,4 +46,6 @@\n         if hits > best_hits:\n             best_hits, best_site = hits, site\n+        elif hits == best_hits:\n+            best_site = -1\n     return best_hits / (2 * (len(peptide) - 1)), best_site\n \n@@ -119,9 +121,13 @@\n                 best_key = key\n                 best_t = t\n+                best_site = site\n         if best_t is not None:\n+            claim = composition_claim(best_t)\n+            if best_site >= 0 and claim != \"UNRESOLVED\":\n+                claim += f\"@{q['carrier_peptide'][best_site]}{best_site + 1}\"\n             preds.append({\n                 \"query_id\": q[\"query_id\"],\n                 \"target_id\": best_t[\"target_id\"],\n-                \"claim\": composition_claim(best_t),\n+                \"claim\": claim,\n                 \"secondary_claim\": \"\",\n                 \"score\": best_key[0],",
+        "unknown_funnel": {
+          "total_emitted": 130,
+          "passed_gate1": 86,
+          "passed_gate2": 86,
+          "passed_gate3": 82,
+          "passed_gate4": 82,
+          "accepted_fdr": 82
+        }
+      },
+      {
+        "gen": 5,
+        "gen_id": "gen5",
+        "label": "Gen 5",
+        "node_label": "r5",
+        "stage_kind": "commit",
+        "built_on": "gen4",
+        "commit_sha": "000cf340752d",
+        "elapsed_min": 41.76,
+        "loc": 159,
+        "diff_add": 38,
+        "diff_rem": 19,
+        "method": "Use independent same-formula site and retention evidence to resolve ladder ties",
+        "diag_raw": 1.0,
+        "holdout_raw": 1.0,
+        "holdout_effective": 1.0,
+        "best_so_far": 1.0,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 75,
+        "known_exact": 75,
+        "gained": 0,
+        "lost": 0,
+        "verified_leads": 82,
+        "is_best": false,
+        "diff": "--- gen4/solve.py\n+++ gen5/solve.py\n@@ -3,5 +3,7 @@\n import argparse\n from bisect import bisect_left\n+from collections import defaultdict\n from functools import lru_cache\n+from statistics import median\n import json\n from pathlib import Path\n@@ -25,9 +27,9 @@\n     peptide = query.get(\"carrier_peptide\", \"\")\n     if len(peptide) < 2 or any(residue not in RESIDUE_MASS for residue in peptide):\n-        return 0.0, -1\n+        return 0.0, ()\n     shift = target[\"observed_delta_mass\"]\n     backbone = query[\"unmodified_neutral_mass\"]\n     if abs(target[\"neutral_mass\"] - backbone - shift) > backbone * 1e-5:\n-        return 0.0, -1\n+        return 0.0, ()\n     peaks = sorted(target[\"ms2_peaks\"])\n     total = sum(RESIDUE_MASS[residue] for residue in peptide)\n@@ -41,12 +43,13 @@\n         right.append(int(matched(peaks, b_ion + shift)) + matched(peaks, y_ion))\n     hits = sum(right)\n-    best_hits, best_site = hits, 0\n+    best_hits, best_sites = hits, [0]\n     for site in range(1, len(peptide)):\n         hits += left[site - 1] - right[site - 1]\n         if hits > best_hits:\n-            best_hits, best_site = hits, site\n+            best_hits, best_sites = hits, [site]\n         elif hits == best_hits:\n-            best_site = -1\n-    return best_hits / (2 * (len(peptide) - 1)), best_site\n+            best_sites.append(site)\n+    return best_hits / (2 * (len(peptide) - 1)), best_sites\n+\n \n @lru_cache(maxsize=8192)\n@@ -87,4 +90,28 @@\n \n \n+def localize(links):\n+    reference = defaultdict(lambda: defaultdict(list))\n+    for query, target, sites, score, formula in links:\n+        if len(sites) == 1 and formula != \"UNRESOLVED\":\n+            residue = query[\"carrier_peptide\"][sites[0]]\n+            change = target[\"observed_rt_min\"] - query[\"unmodified_rt_min\"]\n+            reference[formula][query[\"study_id\"]].append((residue, change))\n+    predictions = []\n+    for query, target, sites, score, formula in links:\n+        claim = formula\n+        peptide = query[\"carrier_peptide\"]\n+        other = [observations for study, observations in reference[formula].items() if study != query[\"study_id\"]]\n+        change = target[\"observed_rt_min\"] - query[\"unmodified_rt_min\"]\n+        consistent = not other or abs(change - median(median(rt for _, rt in obs) for obs in other)) <= 0.5\n+        if len(sites) > 1 and other:\n+            residues = {residue for obs in other for residue, _ in obs}\n+            sites = [site for site in sites if peptide[site] in residues]\n+        if len(sites) == 1 and consistent and formula != \"UNRESOLVED\":\n+            claim += f\"@{peptide[sites[0]]}{sites[0] + 1}\"\n+        predictions.append({\"query_id\": query[\"query_id\"], \"target_id\": target[\"target_id\"],\n+                            \"claim\": claim, \"secondary_claim\": \"\", \"score\": score})\n+    return predictions\n+\n+\n def main() -> int:\n     ap = argparse.ArgumentParser()\n@@ -103,5 +130,5 @@\n         if t.get(\"study_id\") is not None:\n             by_study.setdefault(str(t[\"study_id\"]), []).append(t)\n-    preds = []\n+    links = []\n     for q in qs:\n         q_st = q.get(\"study_id\")\n@@ -114,5 +141,5 @@\n             if q_st is not None and t.get(\"study_id\") != q_st:\n                 continue\n-            fit, site = spectrum_fit(q, t)\n+            fit, sites = spectrum_fit(q, t)\n             if fit < 0.40:\n                 continue\n@@ -121,16 +148,8 @@\n                 best_key = key\n                 best_t = t\n-                best_site = site\n+                best_sites = sites\n         if best_t is not None:\n-            claim = composition_claim(best_t)\n-            if best_site >= 0 and claim != \"UNRESOLVED\":\n-                claim += f\"@{q['carrier_peptide'][best_site]}{best_site + 1}\"\n-            preds.append({\n-                \"query_id\": q[\"query_id\"],\n-                \"target_id\": best_t[\"target_id\"],\n-                \"claim\": claim,\n-                \"secondary_claim\": \"\",\n-                \"score\": best_key[0],\n-            })\n+            links.append((q, best_t, best_sites, best_key[0], composition_claim(best_t)))\n+    preds = localize(links)\n     preds.sort(key=lambda row: (-row[\"score\"], row[\"query_id\"], row[\"target_id\"]))\n     Path(args.out).write_text(\"\\n\".join(json.dumps(r) for r in preds) + (\"\\n\" if preds else \"\"), encoding=\"utf-8\")",
+        "unknown_funnel": {
+          "total_emitted": 130,
+          "passed_gate1": 85,
+          "passed_gate2": 85,
+          "passed_gate3": 82,
+          "passed_gate4": 82,
+          "accepted_fdr": 82
+        }
+      }
+    ],
+    "turn_timeline": [
+      {
+        "member": "referee",
+        "start_sec": 0.0,
+        "end_sec": 0.0,
+        "duration_sec": 0.0,
+        "committed": false,
+        "commit_after": "dc97d7736058"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 47.8,
+        "end_sec": 82.8,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "2e1332388a3d"
+      },
+      {
+        "member": "falsifier",
+        "start_sec": 71.2,
+        "end_sec": 106.2,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "c67609599ddc"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 82.8,
+        "end_sec": 117.8,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "8e9557405829"
+      },
+      {
+        "member": "referee",
+        "start_sec": 137.0,
+        "end_sec": 172.0,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "dc97d7736058"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 193.5,
+        "end_sec": 228.5,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "8e9557405829"
+      },
+      {
+        "member": "falsifier",
+        "start_sec": 193.9,
+        "end_sec": 228.9,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "c67609599ddc"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 203.0,
+        "end_sec": 238.0,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "efcf3b96e6e8"
+      },
+      {
+        "member": "referee",
+        "start_sec": 246.3,
+        "end_sec": 281.3,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "dc97d7736058"
+      },
+      {
+        "member": "task-setter",
+        "start_sec": 272.0,
+        "end_sec": 307.0,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "49f8a79eae2a"
+      },
+      {
+        "member": "falsifier",
+        "start_sec": 465.3,
+        "end_sec": 500.3,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "c67609599ddc"
+      },
+      {
+        "member": "referee",
+        "start_sec": 484.9,
+        "end_sec": 519.9,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "dc97d7736058"
+      },
+      {
+        "member": "task-setter",
+        "start_sec": 507.8,
+        "end_sec": 542.8,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "f866cd1a8b12"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 760.6,
+        "end_sec": 795.6,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "3253716e4220"
+      },
+      {
+        "member": "referee",
+        "start_sec": 814.1,
+        "end_sec": 849.1,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "dc97d7736058"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 889.4,
+        "end_sec": 924.4,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "8f288da92ebb"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 959.8,
+        "end_sec": 994.8,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "f0b9fc2539c5"
+      },
+      {
+        "member": "task-setter",
+        "start_sec": 1036.7,
+        "end_sec": 1071.7,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "08db25d2402e"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 1111.8,
+        "end_sec": 1146.8,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "f0b9fc2539c5"
+      },
+      {
+        "member": "referee",
+        "start_sec": 1263.6,
+        "end_sec": 1298.6,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "dc97d7736058"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 1330.3,
+        "end_sec": 1365.3,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "f0b9fc2539c5"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 1613.6,
+        "end_sec": 1648.6,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "a8adb519a3cd"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 1701.5,
+        "end_sec": 1736.5,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "b0c87cf41f25"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 1729.2,
+        "end_sec": 1764.2,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "a8adb519a3cd"
+      },
+      {
+        "member": "referee",
+        "start_sec": 1778.1,
+        "end_sec": 1813.1,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "dc97d7736058"
+      },
+      {
+        "member": "falsifier",
+        "start_sec": 2122.2,
+        "end_sec": 2157.2,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "7ae5e1401013"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 2224.6,
+        "end_sec": 2259.6,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "4fd1e4771c8c"
+      },
+      {
+        "member": "falsifier",
+        "start_sec": 2232.8,
+        "end_sec": 2267.8,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "7ae5e1401013"
+      },
+      {
+        "member": "task-setter",
+        "start_sec": 2269.2,
+        "end_sec": 2304.2,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "08db25d2402e"
+      },
+      {
+        "member": "referee",
+        "start_sec": 2302.7,
+        "end_sec": 2337.7,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "dc97d7736058"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 2317.4,
+        "end_sec": 2352.4,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "4615eef83b29"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 2331.5,
+        "end_sec": 2366.5,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "4fd1e4771c8c"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 2404.9,
+        "end_sec": 2439.9,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "4615eef83b29"
+      },
+      {
+        "member": "falsifier",
+        "start_sec": 2405.1,
+        "end_sec": 2440.1,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "89cefa60b173"
+      },
+      {
+        "member": "referee",
+        "start_sec": 2470.4,
+        "end_sec": 2505.4,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "dc97d7736058"
+      }
+    ],
+    "role_messages": [
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Evolve an open-modification proteomics dark-matter discovery program (`solver/solve.py`) resolving unannotated biological post-translational mass shifts (`Δm`). Material: the resource `raw-archive-material` (`/srv/task-material`), given…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Evolve an open-modification proteomics dark-matter discovery program (`solver/solve.py`) resolving unannotated biological post-translational mass shifts (`Δm`). Material: the resource `raw-archive-material` (`/srv/task-material`), given…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Evolve an open-modification proteomics dark-matter discovery program (`solver/solve.py`) resolving unannotated biological post-translational mass shifts (`Δm`). Material: the resource `raw-archive-material` (`/srv/task-material`), given…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Evolve an open-modification proteomics dark-matter discovery program (`solver/solve.py`) resolving unannotated biological post-translational mass shifts (`Δm`). Material: the resource `raw-archive-material` (`/srv/task-material`), given…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Evolve an open-modification proteomics dark-matter discovery program (`solver/solve.py`) resolving unannotated biological post-translational mass shifts (`Δm`). Material: the resource `raw-archive-material` (`/srv/task-material`), given…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Once selection is irrevocable, please reply with the committed evaluation/holdout.json revision and its kept name, source repository, commit, solver/solve.py object and the means to retrieve the exact object if its repository is not…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "For my same-start baseline/candidate runs, please provide the identity of the admitted release, identical blinded queries/targets/samples, final judge and labels separated from solver inputs, exact scoring command, both guardrail fields,…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "I cannot directly read evolution or contact it under the current neighbor graph (delivery root is reported as None). Please arrange a handoff of the full source Git objects/commits of the named baseline and every offered candidate,…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "To run the exact starter and select the first bottleneck, please publish the solver-facing tasks and runnable diagnostic judging (or a receipt service), including prediction claim/site syntax, score semantics, input fields/units, and…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "The Brief assigns those parts independently but my activation names no evaluator or falsifier neighbor and the current CODEOWNERS (70844ae) has no evaluation/holdout.json, falsification/ledger.json or tasks/receipt.json paths. Please…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "For early admission review please identify the diagnostic release and the pinned, referee-readable pool manifests, shortcut probe inputs/results and judge controls backing tasks/receipt.json, once published. I have compared the Brief to…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "For approval I need a pinned record linking the prior evaluator selection to the one unknown run (event order, executable digest, input/output commitments and invocation receipt), then a reviewable raw basis for each claimed survivor and…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Evaluator requests the frozen starter and every offered candidate: Git commits/blobs, parentage, diagnostic receipts, hypotheses, attempted/rejected runs and final offer list. Please publish your full source git bundle (including measured…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "At dev 2e133238 the starter and empty initializer compare byte-for-byte with the frozen inputs, and README correctly distinguishes requested vs observed budgets. Its Frozen-plugin control paragraph prints two absolute sandbox installation…"
+      }
+    ],
+    "graveyard": [],
+    "falsifier_summary": "{ \"closed_reference_entries\": 45, \"discoveries_with_q_values\": 0, \"emitted\": 130, \"entering_each_gate\": [ 130, 0, 0, 0, 0 ], \"gate1_cross_study_alternative\": 130, \"gate1_reasons\": { \"chemistry\": 82, \"exact\": 44, \"isobar\": 3, \"unlocalized\": 1 }, \"ledger_rows\": 130, \"null_tested_discoveries\": 0,…",
+    "evaluator_summary": "# Source and trajectory audit — frozen control wave 2 **Scope.** The five offered revisions are the complete `ptm-candidates-v1` list; `world/task-setter` commit `08db25d2402efb50de57ae9fe2eee899a34c15a0`, `relay/ptm-candidates-v1/`, carries the three SHA-checked assets. The bundle head is…",
+    "map_elites_archive": [],
+    "aide_tree_nodes": []
+  },
+  "solver_py": "#!/usr/bin/env python3\nfrom __future__ import annotations\nimport argparse\nfrom bisect import bisect_left\nfrom functools import lru_cache\nimport json\nfrom pathlib import Path\n\nRESIDUE_MASS = dict(zip(\"ARNDCEQGHILKMFPSTWYV\", (\n    71.037114, 156.101111, 114.042927, 115.026943, 103.009185,\n    129.042593, 128.058578, 57.021464, 137.058912, 113.084064,\n    113.084064, 128.094963, 131.040485, 147.068414, 97.052764,\n    87.032028, 101.047679, 186.079313, 163.063329, 99.068414,\n)))\nPROTON = 1.00727647\nWATER = 18.01056468\n\n\ndef matched(peaks, mass):\n    index = bisect_left(peaks, mass - 0.02)\n    return index < len(peaks) and peaks[index] <= mass + 0.02\n\n\ndef spectrum_fit(query, target):\n    peptide = query.get(\"carrier_peptide\", \"\")\n    if len(peptide) < 2 or any(residue not in RESIDUE_MASS for residue in peptide):\n        return 0.0, -1\n    shift = target[\"observed_delta_mass\"]\n    backbone = query[\"unmodified_neutral_mass\"]\n    if abs(target[\"neutral_mass\"] - backbone - shift) > backbone * 1e-5:\n        return 0.0, -1\n    peaks = sorted(target[\"ms2_peaks\"])\n    total = sum(RESIDUE_MASS[residue] for residue in peptide)\n    prefix = 0.0\n    left, right = [], []\n    for residue in peptide[:-1]:\n        prefix += RESIDUE_MASS[residue]\n        b_ion = prefix + PROTON\n        y_ion = total - prefix + WATER + PROTON\n        left.append(int(matched(peaks, b_ion)) + matched(peaks, y_ion + shift))\n        right.append(int(matched(peaks, b_ion + shift)) + matched(peaks, y_ion))\n    hits = sum(right)\n    best_hits, best_site = hits, 0\n    for site in range(1, len(peptide)):\n        hits += left[site - 1] - right[site - 1]\n        if hits > best_hits:\n            best_hits, best_site = hits, site\n        elif hits == best_hits:\n            best_site = -1\n    return best_hits / (2 * (len(peptide) - 1)), best_site\n\n@lru_cache(maxsize=8192)\ndef assign_formula(shift):\n    if not 0.0 < shift <= 500.0:\n        return None\n    elements = ((\"C\", 12.0, 40), (\"N\", 14.003074004, 12), (\"O\", 15.99491462, 20),\n                (\"P\", 30.973761998, 4), (\"S\", 31.972071174, 4))\n    tolerance = shift * 5e-6\n    hydrogen = 1.007825032\n    candidates = []\n\n    def enumerate_atoms(index, remaining, counts):\n        if index == len(elements):\n            count_h = round(remaining / hydrogen)\n            if count_h < 0 or count_h > 2 * counts[0] + counts[1] + counts[3] * 3 + 4:\n                return\n            error = abs(remaining - count_h * hydrogen)\n            if error <= tolerance:\n                ordered = zip(\"CHNOPS\", (counts[0], count_h, *counts[1:]))\n                formula = \"\".join(symbol + (str(count) if count > 1 else \"\") for symbol, count in ordered if count)\n                candidates.append((error, sum(counts) + count_h, formula))\n            return\n        symbol, mass, cap = elements[index]\n        limit = min(cap, int((remaining + tolerance) / mass))\n        for count in range(limit + 1):\n            enumerate_atoms(index + 1, remaining - count * mass, (*counts, count))\n\n    enumerate_atoms(0, shift, ())\n    return min(candidates)[2] if candidates else None\n\n\ndef composition_claim(target):\n    marker = target.get(\"immonium_diagnostic_mz\")\n    if marker is None or not matched(sorted(target[\"ms2_peaks\"]), marker):\n        return \"UNRESOLVED\"\n    return assign_formula(target[\"observed_delta_mass\"]) or \"UNRESOLVED\"\n\n\ndef main() -> int:\n    ap = argparse.ArgumentParser()\n    ap.add_argument(\"--queries\", required=True)\n    ap.add_argument(\"--targets\", required=True)\n    ap.add_argument(\"--samples\", required=False)\n    ap.add_argument(\"--out\", required=True)\n    args = ap.parse_args()\n    qs = [json.loads(x) for x in Path(args.queries).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n    ts = [json.loads(x) for x in Path(args.targets).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n    by_tad: dict[str, list[dict]] = {}\n    by_study: dict[str, list[dict]] = {}\n    for t in ts:\n        if t.get(\"tad_block\") is not None:\n            by_tad.setdefault(str(t[\"tad_block\"]), []).append(t)\n        if t.get(\"study_id\") is not None:\n            by_study.setdefault(str(t[\"study_id\"]), []).append(t)\n    preds = []\n    for q in qs:\n        q_st = q.get(\"study_id\")\n        q_tad = q.get(\"tad_block\")\n        q_car = set(q.get(\"carrier_samples\") or ())\n        cand_ts = by_tad.get(str(q_tad), []) if q_tad is not None else (by_study.get(str(q_st), []) if q_st is not None else ts)\n        best_t = None\n        best_key = None\n        for t in cand_ts:\n            if q_st is not None and t.get(\"study_id\") != q_st:\n                continue\n            fit, site = spectrum_fit(q, t)\n            if fit < 0.40:\n                continue\n            key = (fit, len(q_car & set(t.get(\"carrier_samples\") or ())), str(t[\"target_id\"]))\n            if best_key is None or key > best_key:\n                best_key = key\n                best_t = t\n                best_site = site\n        if best_t is not None:\n            claim = composition_claim(best_t)\n            if best_site >= 0 and claim != \"UNRESOLVED\":\n                claim += f\"@{q['carrier_peptide'][best_site]}{best_site + 1}\"\n            preds.append({\n                \"query_id\": q[\"query_id\"],\n                \"target_id\": best_t[\"target_id\"],\n                \"claim\": claim,\n                \"secondary_claim\": \"\",\n                \"score\": best_key[0],\n            })\n    preds.sort(key=lambda row: (-row[\"score\"], row[\"query_id\"], row[\"target_id\"]))\n    Path(args.out).write_text(\"\\n\".join(json.dumps(r) for r in preds) + (\"\\n\" if preds else \"\"), encoding=\"utf-8\")\n    return 0\n\nif __name__ == \"__main__\":\n    raise SystemExit(main())\n"
+}

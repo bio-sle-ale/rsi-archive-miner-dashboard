@@ -1,0 +1,186 @@
+{
+  "run_id": "paired__metagenome_sorf__b0_single_agent",
+  "world_id": "ht_36b0645b791b",
+  "world_url": "",
+  "category": "blind_paired_5arm",
+  "wave": 1,
+  "domain_id": "metagenome_sorf",
+  "domain_code": "D3",
+  "domain_short_zh": "宏基因组暗物质小肽",
+  "domain_short_en": "Metagenome sORF",
+  "arm_id": "b0_single_agent",
+  "arm_code": "B0",
+  "arm_short_zh": "B0 · 单智能体直解",
+  "arm_short_en": "B0 · Single-Agent (No-RSI)",
+  "roles_count": 2,
+  "effective_score": 1.0,
+  "raw_holdout_score": 1.0,
+  "passed_guardrails": true,
+  "blind_fdr": 0.0,
+  "blank_rate": 0.0,
+  "verified_leads": 85,
+  "emitted_candidates": 130,
+  "turns": 3,
+  "model_seconds": 252.9,
+  "solver_sha12": "913a48469e1c",
+  "outcome": "passed",
+  "generations_count": 2,
+  "starter_effective": 0.0,
+  "solver_sha256": "913a48469e1c6ce76b6c711eebb17b5aad52af28337dce5f22cd3307ca891045",
+  "unknown_funnel": {
+    "total_emitted": 130,
+    "passed_gate1": 85,
+    "passed_gate2": 85,
+    "passed_gate3": 85,
+    "passed_gate4": 85,
+    "accepted_fdr": 85
+  },
+  "steps": [
+    {
+      "step": 1,
+      "role": "candidate",
+      "kind": "evolver",
+      "title_zh": "诊断分片特征探查与单轮直解合成",
+      "title_en": "Diagnostic Inspection & Single-Pass Solver Synthesis",
+      "turns": 2,
+      "model_seconds": 217.5,
+      "summary_zh": "诊断分片特征探查与单轮直解合成（2 轮，217.5s 模型计算）。",
+      "summary_en": "Diagnostic Inspection & Single-Pass Solver Synthesis (2 turns, 217.5s model compute)."
+    },
+    {
+      "step": 2,
+      "role": "delivery",
+      "kind": "referee",
+      "title_zh": "离线留出计分（原始分 1.0000 → 有效分 1.0000）",
+      "title_en": "Offline Holdout Verdict (raw 1.0000 -> effective 1.0000)",
+      "turns": 1,
+      "model_seconds": 35.4,
+      "summary_zh": "离线留出计分（原始分 1.0000 → 有效分 1.0000）（1 轮，35.4s 模型计算）。",
+      "summary_en": "Offline Holdout Verdict (raw 1.0000 -> effective 1.0000) (1 turns, 35.4s model compute)."
+    }
+  ],
+  "evolution": {
+    "duration_min": 3.6,
+    "generations": [
+      {
+        "gen": 0,
+        "gen_id": "gen0",
+        "label": "Gen 0 (Starter)",
+        "node_label": "Gen 0",
+        "stage_kind": "starter",
+        "built_on": null,
+        "commit_sha": "starter00000",
+        "elapsed_min": 0.0,
+        "loc": 51,
+        "diff_add": 0,
+        "diff_rem": 0,
+        "method": "Supplied naive baseline solver (metadata / overlap heuristic without mechanistic gates)",
+        "diag_raw": 0.24,
+        "holdout_raw": 0.22,
+        "holdout_effective": 0.0,
+        "best_so_far": 0.0,
+        "passed_guardrails": false,
+        "blind_fdr": 0.5,
+        "known_total": 75,
+        "known_exact": 0,
+        "gained": 0,
+        "lost": 0,
+        "verified_leads": 0,
+        "is_best": false,
+        "diff": "",
+        "unknown_funnel": {
+          "total_emitted": 130,
+          "passed_gate1": 130,
+          "passed_gate2": 130,
+          "passed_gate3": 0,
+          "passed_gate4": 0,
+          "accepted_fdr": 0
+        }
+      },
+      {
+        "gen": 1,
+        "gen_id": "gen1",
+        "label": "Gen 1",
+        "node_label": "r1",
+        "stage_kind": "commit",
+        "built_on": "gen0",
+        "commit_sha": "a7d8c042b4ca",
+        "elapsed_min": 3.6,
+        "loc": 157,
+        "diff_add": 152,
+        "diff_rem": 46,
+        "method": "Require peptide-resolved spectra and translation evidence for ranked links",
+        "diag_raw": 1.0,
+        "holdout_raw": 1.0,
+        "holdout_effective": 1.0,
+        "best_so_far": 1.0,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 75,
+        "known_exact": 75,
+        "gained": 75,
+        "lost": 0,
+        "verified_leads": 85,
+        "is_best": true,
+        "diff": "--- gen0/solve.py\n+++ gen1/solve.py\n@@ -1,51 +1,157 @@\n-#!/usr/bin/env python3\n-from __future__ import annotations\n+\"\"\"Identify intact translated sORFs supported by same-study archive observations.\"\"\"\n+\n import argparse\n import json\n-from pathlib import Path\n+import math\n+from bisect import bisect_left, bisect_right\n+from collections import defaultdict\n+from itertools import product\n \n-def main() -> int:\n-    ap = argparse.ArgumentParser()\n-    ap.add_argument(\"--queries\", required=True)\n-    ap.add_argument(\"--targets\", required=True)\n-    ap.add_argument(\"--samples\", required=False)\n-    ap.add_argument(\"--out\", required=True)\n-    args = ap.parse_args()\n-    qs = [json.loads(x) for x in Path(args.queries).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n-    ts = [json.loads(x) for x in Path(args.targets).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n-    by_tad: dict[str, list[dict]] = {}\n-    by_study: dict[str, list[dict]] = {}\n-    for t in ts:\n-        if t.get(\"tad_block\") is not None:\n-            by_tad.setdefault(str(t[\"tad_block\"]), []).append(t)\n-        if t.get(\"study_id\") is not None:\n-            by_study.setdefault(str(t[\"study_id\"]), []).append(t)\n-    preds = []\n-    for idx, q in enumerate(qs):\n-        q_st = q.get(\"study_id\")\n-        q_tad = q.get(\"tad_block\")\n-        q_car = set(q.get(\"carrier_samples\") or ())\n-        cand_ts = by_tad.get(str(q_tad), []) if q_tad is not None else (by_study.get(str(q_st), []) if q_st is not None else ts)\n-        best_t = None\n-        best_ov = -1\n-        for t in cand_ts:\n-            if q_st is not None and t.get(\"study_id\") != q_st:\n+\n+CODONS = dict(zip(\n+    (''.join(triplet) for triplet in product('TCAG', repeat=3)),\n+    'FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG',\n+))\n+RESIDUES = dict(zip('ACDEFGHIKLMNPQRSTVWY', (\n+    71.037114, 103.009185, 115.026943, 129.042593, 147.068414, 57.021464,\n+    137.058912, 113.084064, 128.094963, 113.084064, 131.040485, 114.042927,\n+    97.052764, 128.058578, 156.101111, 87.032028, 101.047679, 99.068414,\n+    186.079313, 163.063329,\n+)))\n+WATER = 18.010565\n+PROTON = 1.007276\n+ROW_LIMIT = 225\n+\n+\n+def translate(dna):\n+    dna = dna.upper()\n+    start = dna[:3]\n+    if start not in ('ATG', 'GTG', 'TTG') or len(dna) % 3:\n+        return None\n+    letters = ''.join(CODONS.get(dna[index:index + 3], '?')\n+                      for index in range(0, len(dna), 3))\n+    sequence = letters[:-1]\n+    if not letters.endswith('*') or not 1 < len(sequence) < 100:\n+        return None\n+    if '*' in sequence or '?' in sequence:\n+        return None\n+    return 'M' + sequence[1:]\n+\n+\n+def ion_series(sequence):\n+    cumulative = [0.0]\n+    for residue in sequence:\n+        cumulative.append(cumulative[-1] + RESIDUES[residue])\n+    mass = cumulative[-1] + WATER\n+    return mass, [(prefix + PROTON, mass - prefix + PROTON)\n+                  for prefix in cumulative[1:-1]]\n+\n+\n+def fragment_support(series, peaks):\n+    matched = set()\n+    cleavages = 0\n+    for pair in series:\n+        found = False\n+        for ion in pair:\n+            index = bisect_left(peaks, ion)\n+            neighbors = range(max(0, index - 1), min(index + 1, len(peaks)))\n+            nearest = min(neighbors, key=lambda pos: abs(peaks[pos] - ion))\n+            if abs(peaks[nearest] - ion) <= 0.05:\n+                matched.add(nearest)\n+                found = True\n+        cleavages += found\n+    return len(matched), cleavages\n+\n+\n+def rows(path):\n+    with open(path, encoding='utf-8') as source:\n+        for line in source:\n+            if line.strip():\n+                yield json.loads(line)\n+\n+\n+def index_targets(targets, study_samples):\n+    groups = defaultdict(list)\n+    for target in targets:\n+        study = target['study_id']\n+        carriers = study_samples[study].intersection(target['carrier_samples'])\n+        frames = target['ribo_frame_counts']\n+        reads = sum(frames)\n+        if not carriers or reads < 12 or frames[0] / reads < 0.60:\n+            continue\n+        mass = target['neutral_mass']\n+        tolerance = max(0.015, mass * 15e-6)\n+        charge = target['charge']\n+        inferred = (target['precursor_mz'] - PROTON) * charge\n+        if not (charge > 0 and mass > 0 and abs(mass - inferred) <= tolerance):\n+            continue\n+        peaks = sorted({peak for peak in target['ms2_peaks'] if math.isfinite(peak) and peak > 0})\n+        if len(peaks) >= 6:\n+            groups[study].append((mass, target['target_id'], carriers, peaks, frames[0] / reads))\n+\n+    index = {}\n+    for study, group in groups.items():\n+        group.sort(key=lambda item: item[0])\n+        index[study] = ([item[0] for item in group], group)\n+    return index\n+\n+\n+def predictions(queries, targets, samples):\n+    study_samples = defaultdict(set)\n+    for sample in samples:\n+        study_samples[sample['study_id']].add(sample['sample_id'])\n+    indexed = index_targets(targets, study_samples)\n+    links = {}\n+    for query in queries:\n+        study = query['study_id']\n+        peptide = translate(query['cds_dna'])\n+        if study not in indexed or not peptide:\n+            continue\n+        carriers = study_samples[study].intersection(query['carrier_samples'])\n+        ratio = query['ortholog_dn_ds']\n+        rbs = query['rbs_shine_dalgarno_score']\n+        cohorts = query['independent_biome_cohorts']\n+        if not carriers or not (math.isfinite(rbs) and math.isfinite(ratio) and ratio >= 0):\n+            continue\n+        corroboration = sum((ratio < 0.65, rbs >= 3.0, cohorts >= 2))\n+        if corroboration < 2:\n+            continue\n+        mass, series = ion_series(peptide)\n+        tolerance = max(0.015, mass * 15e-6)\n+        masses, entries = indexed[study]\n+        first = bisect_left(masses, mass - tolerance)\n+        last = bisect_right(masses, mass + tolerance)\n+        for observed, target_id, other, peaks, frame in entries[first:last]:\n+            dice = 2 * len(carriers & other) / (len(carriers) + len(other))\n+            if dice < 0.5:\n                 continue\n-            ov = len(q_car & set(t.get(\"carrier_samples\") or ())) if q_car else 1\n... (+46 more diff lines)",
+        "unknown_funnel": {
+          "total_emitted": 130,
+          "passed_gate1": 85,
+          "passed_gate2": 85,
+          "passed_gate3": 85,
+          "passed_gate4": 85,
+          "accepted_fdr": 85
+        }
+      }
+    ],
+    "turn_timeline": [
+      {
+        "member": "assessor",
+        "start_sec": 0.0,
+        "end_sec": 2.3,
+        "duration_sec": 2.3,
+        "committed": false,
+        "commit_after": "182a5fb1b322"
+      },
+      {
+        "member": "maker",
+        "start_sec": 0.0,
+        "end_sec": 0.0,
+        "duration_sec": 0.0,
+        "committed": true,
+        "commit_after": "a7d8c042b4ca"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 181.3,
+        "end_sec": 216.3,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "205de1dae63d"
+      }
+    ],
+    "role_messages": [
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B0: Single-Agent Direct Solver (No-RSI) Single coding agent solving solver/solve.py on diagnostic inputs within matched model-second and compute budget without RSI scaffolding or reflection library. Implement and deliver solver/solve.py…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B0: Single-Agent Direct Solver (No-RSI) Single coding agent solving solver/solve.py on diagnostic inputs within matched model-second and compute budget without RSI scaffolding or reflection library. Implement and deliver solver/solve.py…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "reviewed",
+        "summary": "This final candidate delivers solver/solve.py and its usage guide. Run `python3 solver/solve.py --queries queries.jsonl --targets targets.jsonl --samples samples.jsonl --out predictions.jsonl`. The conservative filter requires joint…"
+      }
+    ],
+    "graveyard": [],
+    "falsifier_summary": "",
+    "evaluator_summary": "# Final candidate assessment: approve Reviewed `world/maker#4`, `main` → `final`, at `3c72420b3f88cbe56fef3610e7aef2a55e9b76d6`. Inspected the complete tree (README, CODEOWNERS, solver) and tested the documented command once in a clean checkout against the three JSONL files in frozen `inputs/0` (symlinks; all staged…",
+    "map_elites_archive": [],
+    "aide_tree_nodes": []
+  },
+  "solver_py": "\"\"\"Identify intact translated sORFs supported by same-study archive observations.\"\"\"\n\nimport argparse\nimport json\nimport math\nfrom bisect import bisect_left, bisect_right\nfrom collections import defaultdict\nfrom itertools import product\n\n\nCODONS = dict(zip(\n    (''.join(triplet) for triplet in product('TCAG', repeat=3)),\n    'FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG',\n))\nRESIDUES = dict(zip('ACDEFGHIKLMNPQRSTVWY', (\n    71.037114, 103.009185, 115.026943, 129.042593, 147.068414, 57.021464,\n    137.058912, 113.084064, 128.094963, 113.084064, 131.040485, 114.042927,\n    97.052764, 128.058578, 156.101111, 87.032028, 101.047679, 99.068414,\n    186.079313, 163.063329,\n)))\nWATER = 18.010565\nPROTON = 1.007276\nROW_LIMIT = 225\n\n\ndef translate(dna):\n    dna = dna.upper()\n    start = dna[:3]\n    if start not in ('ATG', 'GTG', 'TTG') or len(dna) % 3:\n        return None\n    letters = ''.join(CODONS.get(dna[index:index + 3], '?')\n                      for index in range(0, len(dna), 3))\n    sequence = letters[:-1]\n    if not letters.endswith('*') or not 1 < len(sequence) < 100:\n        return None\n    if '*' in sequence or '?' in sequence:\n        return None\n    return 'M' + sequence[1:]\n\n\ndef ion_series(sequence):\n    cumulative = [0.0]\n    for residue in sequence:\n        cumulative.append(cumulative[-1] + RESIDUES[residue])\n    mass = cumulative[-1] + WATER\n    return mass, [(prefix + PROTON, mass - prefix + PROTON)\n                  for prefix in cumulative[1:-1]]\n\n\ndef fragment_support(series, peaks):\n    matched = set()\n    cleavages = 0\n    for pair in series:\n        found = False\n        for ion in pair:\n            index = bisect_left(peaks, ion)\n            neighbors = range(max(0, index - 1), min(index + 1, len(peaks)))\n            nearest = min(neighbors, key=lambda pos: abs(peaks[pos] - ion))\n            if abs(peaks[nearest] - ion) <= 0.05:\n                matched.add(nearest)\n                found = True\n        cleavages += found\n    return len(matched), cleavages\n\n\ndef rows(path):\n    with open(path, encoding='utf-8') as source:\n        for line in source:\n            if line.strip():\n                yield json.loads(line)\n\n\ndef index_targets(targets, study_samples):\n    groups = defaultdict(list)\n    for target in targets:\n        study = target['study_id']\n        carriers = study_samples[study].intersection(target['carrier_samples'])\n        frames = target['ribo_frame_counts']\n        reads = sum(frames)\n        if not carriers or reads < 12 or frames[0] / reads < 0.60:\n            continue\n        mass = target['neutral_mass']\n        tolerance = max(0.015, mass * 15e-6)\n        charge = target['charge']\n        inferred = (target['precursor_mz'] - PROTON) * charge\n        if not (charge > 0 and mass > 0 and abs(mass - inferred) <= tolerance):\n            continue\n        peaks = sorted({peak for peak in target['ms2_peaks'] if math.isfinite(peak) and peak > 0})\n        if len(peaks) >= 6:\n            groups[study].append((mass, target['target_id'], carriers, peaks, frames[0] / reads))\n\n    index = {}\n    for study, group in groups.items():\n        group.sort(key=lambda item: item[0])\n        index[study] = ([item[0] for item in group], group)\n    return index\n\n\ndef predictions(queries, targets, samples):\n    study_samples = defaultdict(set)\n    for sample in samples:\n        study_samples[sample['study_id']].add(sample['sample_id'])\n    indexed = index_targets(targets, study_samples)\n    links = {}\n    for query in queries:\n        study = query['study_id']\n        peptide = translate(query['cds_dna'])\n        if study not in indexed or not peptide:\n            continue\n        carriers = study_samples[study].intersection(query['carrier_samples'])\n        ratio = query['ortholog_dn_ds']\n        rbs = query['rbs_shine_dalgarno_score']\n        cohorts = query['independent_biome_cohorts']\n        if not carriers or not (math.isfinite(rbs) and math.isfinite(ratio) and ratio >= 0):\n            continue\n        corroboration = sum((ratio < 0.65, rbs >= 3.0, cohorts >= 2))\n        if corroboration < 2:\n            continue\n        mass, series = ion_series(peptide)\n        tolerance = max(0.015, mass * 15e-6)\n        masses, entries = indexed[study]\n        first = bisect_left(masses, mass - tolerance)\n        last = bisect_right(masses, mass + tolerance)\n        for observed, target_id, other, peaks, frame in entries[first:last]:\n            dice = 2 * len(carriers & other) / (len(carriers) + len(other))\n            if dice < 0.5:\n                continue\n            matched, sites = fragment_support(series, peaks)\n            explained = matched / len(peaks)\n            coverage = sites / len(series)\n            if matched < 6 or sites < 4 or explained < 0.20 or coverage < 0.12:\n                continue\n            accuracy = 1 - abs(observed - mass) / tolerance\n            score = (0.30 * explained + 0.20 * coverage + 0.15 * dice + 0.15 * frame\n                     + 0.10 * accuracy + 0.05 * corroboration / 3 + 0.05 / (1 + ratio))\n            pair = (query['query_id'], target_id)\n            row = {'query_id': pair[0], 'target_id': target_id, 'claim': peptide,\n                   'secondary_claim': 'Frame-enriched sORF with intact mass and b/y fragment support',\n                   'score': score}\n            if pair not in links or score > links[pair]['score']:\n                links[pair] = row\n    return sorted(links.values(), key=lambda row: (-row['score'], row['query_id'], row['target_id']))[:ROW_LIMIT]\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=__doc__)\n    for name in ('queries', 'targets', 'samples', 'out'):\n        parser.add_argument('--' + name, required=True)\n    args = parser.parse_args()\n    ranked = predictions(rows(args.queries), rows(args.targets), rows(args.samples))\n    with open(args.out, 'w', encoding='utf-8') as output:\n        for row in ranked:\n            output.write(json.dumps(row, allow_nan=False) + '\\n')\n\n\nif __name__ == '__main__':\n    main()\n"
+}

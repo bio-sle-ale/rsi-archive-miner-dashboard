@@ -1,0 +1,404 @@
+{
+  "run_id": "paired__metagenome_sorf__b2_scalar_evolution",
+  "world_id": "ht_f896910d1376",
+  "world_url": "",
+  "category": "blind_paired_5arm",
+  "wave": 1,
+  "domain_id": "metagenome_sorf",
+  "domain_code": "D3",
+  "domain_short_zh": "宏基因组暗物质小肽",
+  "domain_short_en": "Metagenome sORF",
+  "arm_id": "b2_scalar_evolution",
+  "arm_code": "B2",
+  "arm_short_zh": "B2 · 质量多样性进化",
+  "arm_short_en": "B2 · MAP-Elites Evolution",
+  "roles_count": 4,
+  "effective_score": 1.0,
+  "raw_holdout_score": 1.0,
+  "passed_guardrails": true,
+  "blind_fdr": 0.0,
+  "blank_rate": 0.0,
+  "verified_leads": 85,
+  "emitted_candidates": 130,
+  "turns": 20,
+  "model_seconds": 952.5,
+  "solver_sha12": "593f2e65c51a",
+  "outcome": "passed",
+  "generations_count": 2,
+  "starter_effective": 0.0,
+  "solver_sha256": "593f2e65c51a00ba5115c989a78231f53871a5ed5098fbc2d51b1998d499d20c",
+  "unknown_funnel": {
+    "total_emitted": 130,
+    "passed_gate1": 85,
+    "passed_gate2": 85,
+    "passed_gate3": 85,
+    "passed_gate4": 85,
+    "accepted_fdr": 85
+  },
+  "steps": [
+    {
+      "step": 1,
+      "role": "explorer",
+      "kind": "author",
+      "title_zh": "诊断集基线评测与误差分布剖析",
+      "title_en": "Diagnostic Baseline Profiling & Error Decomposition",
+      "turns": 7,
+      "model_seconds": 285.8,
+      "summary_zh": "诊断集基线评测与误差分布剖析（7 轮，285.8s 模型计算）。",
+      "summary_en": "Diagnostic Baseline Profiling & Error Decomposition (7 turns, 285.8s model compute)."
+    },
+    {
+      "step": 2,
+      "role": "improver",
+      "kind": "evolver",
+      "title_zh": "多轮候选代码演化与诊断分爬坡",
+      "title_en": "Multi-Round Code Iteration & Diagnostic Climb",
+      "turns": 10,
+      "model_seconds": 514.4,
+      "summary_zh": "多轮候选代码演化与诊断分爬坡（10 轮，514.4s 模型计算）。",
+      "summary_en": "Multi-Round Code Iteration & Diagnostic Climb (10 turns, 514.4s model compute)."
+    },
+    {
+      "step": 3,
+      "role": "selector",
+      "kind": "referee",
+      "title_zh": "提交最优诊断候选（有效分 1.0000，通过护栏）",
+      "title_en": "Commit Best Diagnostic Solver (effective 1.0000, guardrails clean)",
+      "turns": 3,
+      "model_seconds": 152.4,
+      "summary_zh": "提交最优诊断候选（有效分 1.0000，通过护栏）（3 轮，152.4s 模型计算）。",
+      "summary_en": "Commit Best Diagnostic Solver (effective 1.0000, guardrails clean) (3 turns, 152.4s model compute)."
+    }
+  ],
+  "evolution": {
+    "duration_min": 49.99,
+    "generations": [
+      {
+        "gen": 0,
+        "gen_id": "gen0",
+        "label": "Gen 0 (Starter)",
+        "node_label": "Gen 0",
+        "stage_kind": "starter",
+        "built_on": null,
+        "commit_sha": "starter00000",
+        "elapsed_min": 0.0,
+        "loc": 51,
+        "diff_add": 0,
+        "diff_rem": 0,
+        "method": "Supplied naive baseline solver (metadata / overlap heuristic without mechanistic gates)",
+        "diag_raw": 0.24,
+        "holdout_raw": 0.22,
+        "holdout_effective": 0.0,
+        "best_so_far": 0.0,
+        "passed_guardrails": false,
+        "blind_fdr": 0.5,
+        "known_total": 75,
+        "known_exact": 0,
+        "gained": 0,
+        "lost": 0,
+        "verified_leads": 0,
+        "is_best": false,
+        "diff": "",
+        "unknown_funnel": {
+          "total_emitted": 130,
+          "passed_gate1": 130,
+          "passed_gate2": 130,
+          "passed_gate3": 0,
+          "passed_gate4": 0,
+          "accepted_fdr": 0
+        }
+      },
+      {
+        "gen": 1,
+        "gen_id": "gen1",
+        "label": "Gen 1",
+        "node_label": "r1",
+        "stage_kind": "commit",
+        "built_on": "gen0",
+        "commit_sha": "b2a11b3581ec",
+        "elapsed_min": 47.4,
+        "loc": 123,
+        "diff_add": 116,
+        "diff_rem": 44,
+        "method": "Link translated sORFs to spectra with the measured B2 archive elite",
+        "diag_raw": 1.0,
+        "holdout_raw": 1.0,
+        "holdout_effective": 1.0,
+        "best_so_far": 1.0,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 75,
+        "known_exact": 75,
+        "gained": 75,
+        "lost": 0,
+        "verified_leads": 85,
+        "is_best": true,
+        "diff": "--- gen0/solve.py\n+++ gen1/solve.py\n@@ -1,51 +1,123 @@\n #!/usr/bin/env python3\n-from __future__ import annotations\n+\"\"\"Link complete metagenomic sORFs to within-study footprint and MS evidence.\"\"\"\n import argparse\n import json\n+from bisect import bisect_left\n+from collections import defaultdict\n+from itertools import accumulate, product\n+from math import isfinite\n from pathlib import Path\n \n-def main() -> int:\n-    ap = argparse.ArgumentParser()\n-    ap.add_argument(\"--queries\", required=True)\n-    ap.add_argument(\"--targets\", required=True)\n-    ap.add_argument(\"--samples\", required=False)\n-    ap.add_argument(\"--out\", required=True)\n-    args = ap.parse_args()\n-    qs = [json.loads(x) for x in Path(args.queries).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n-    ts = [json.loads(x) for x in Path(args.targets).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n-    by_tad: dict[str, list[dict]] = {}\n-    by_study: dict[str, list[dict]] = {}\n-    for t in ts:\n-        if t.get(\"tad_block\") is not None:\n-            by_tad.setdefault(str(t[\"tad_block\"]), []).append(t)\n-        if t.get(\"study_id\") is not None:\n-            by_study.setdefault(str(t[\"study_id\"]), []).append(t)\n-    preds = []\n-    for idx, q in enumerate(qs):\n-        q_st = q.get(\"study_id\")\n-        q_tad = q.get(\"tad_block\")\n-        q_car = set(q.get(\"carrier_samples\") or ())\n-        cand_ts = by_tad.get(str(q_tad), []) if q_tad is not None else (by_study.get(str(q_st), []) if q_st is not None else ts)\n-        best_t = None\n-        best_ov = -1\n-        for t in cand_ts:\n-            if q_st is not None and t.get(\"study_id\") != q_st:\n+CODONS = dict(zip(map(''.join, product('TCAG', repeat=3)),\n+                  'FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG'))\n+RESIDUES = dict(zip('ARNDCEQGHILKMFPSTWYV', (\n+    71.03711, 156.10111, 114.04293, 115.02694, 103.00919, 129.04259, 128.05858,\n+    57.02146, 137.05891, 113.08406, 113.08406, 128.09496, 131.04049, 147.06841,\n+    97.05276, 87.03203, 101.04768, 186.07931, 163.06333, 99.06841)))\n+WATER = 18.010565\n+PROTON = 1.007276\n+MIN_FRAME = 0.72\n+MIN_DICE = 0.75\n+MIN_COVERAGE = 0.16\n+MASS_PPM = 12.0\n+\n+\n+def rows(path):\n+    with Path(path).open(encoding='utf-8') as stream:\n+        yield from (json.loads(line) for line in stream if line.strip())\n+\n+\n+def translate(dna):\n+    dna = dna.upper()\n+    if not (6 <= len(dna) <= 300 and len(dna) % 3 == 0 and dna[:3] in ('ATG', 'GTG', 'TTG')\n+            and CODONS.get(dna[-3:]) == '*'):\n+        return None\n+    peptide = 'M' + ''.join(CODONS.get(dna[pos:pos + 3], '?') for pos in range(3, len(dna) - 3, 3))\n+    return peptide if not {'*', '?'}.intersection(peptide) else None\n+\n+\n+def spectrum(peptide):\n+    prefix = list(accumulate(RESIDUES[letter] for letter in peptide))\n+    mass = prefix[-1] + WATER\n+    return mass, [(cut + PROTON, mass - cut + PROTON) for cut in prefix[:-1]]\n+\n+\n+def observed(peaks, expected):\n+    tolerance = max(0.025, expected * 10e-6)\n+    index = bisect_left(peaks, expected - tolerance)\n+    return index < len(peaks) and peaks[index] <= expected + tolerance\n+\n+\n+def match(query, target, origin, carriers, mass, fragments):\n+    if not carriers or not origin:\n+        return None\n+    dice = 2 * len(origin & carriers) / (len(origin) + len(carriers))\n+    if dice < MIN_DICE:\n+        return None\n+    counts = target['ribo_frame_counts']\n+    if len(counts) != 3 or sum(counts) < 12:\n+        return None\n+    frame = counts[0] / sum(counts)\n+    if frame < MIN_FRAME:\n+        return None\n+    error_ppm = 1e6 * abs(target['neutral_mass'] - mass) / mass\n+    if not error_ppm <= MASS_PPM:\n+        return None\n+    peaks = sorted(target['ms2_peaks'])\n+    cuts = sum(any(observed(peaks, ion) for ion in pair) for pair in fragments)\n+    coverage = cuts / max(1, len(fragments))\n+    if cuts < 4 or coverage < MIN_COVERAGE:\n+        return None\n+    return (dice * frame * (0.8 + 0.2 * coverage) * (1 - 0.1 * error_ppm / MASS_PPM),\n+            f'Within-study translation link: {cuts} MS2 cleavages; frame-0 {frame:.2f}; carrier Dice {dice:.2f}')\n+\n+\n+def predictions(queries, targets, samples):\n+    studies = defaultdict(set)\n+    for sample in samples:\n+        studies[sample['study_id']].add(sample['sample_id'])\n+    by_study = defaultdict(list)\n+    for target in targets:\n+        study = target['study_id']\n+        carriers = studies[study].intersection(target['carrier_samples'])\n+        by_study[study].append((target, carriers))\n+    result = {}\n+    for query in queries:\n+        if (query['independent_biome_cohorts'] < 2 or query['ortholog_dn_ds'] >= 0.8\n+                or query['rbs_shine_dalgarno_score'] < 2.5):\n+            continue\n+        peptide = translate(query['cds_dna'])\n+        if not peptide:\n+            continue\n+        mass, fragments = spectrum(peptide)\n+        study = query['study_id']\n+        origin = studies[study].intersection(query['carrier_samples'])\n+        best = None\n+        for target, carriers in by_study[study]:\n+            evidence = match(query, target, origin, carriers, mass, fragments)\n+            if evidence is None:\n                 continue\n-            ov = len(q_car & set(t.get(\"carrier_samples\") or ())) if q_car else 1\n-            if ov > best_ov:\n-                best_ov = ov\n-                best_t = t\n-        if best_t is not None:\n-            preds.append({\n-                \"query_id\": q[\"query_id\"],\n-                \"target_id\": best_t[\"target_id\"],\n-                \"claim\": \"UNRESOLVED_STARTER_LINK\",\n-                \"secondary_claim\": \"starter_baseline\",\n-                \"score\": round(max(0.05, 0.50 - idx * 0.0005), 6),\n-            })\n-    preds.sort(key=lambda r: -r[\"score\"])\n-    Path(args.out).write_text(\"\\n\".join(json.dumps(r) for r in preds) + (\"\\n\" if preds else \"\"), encoding=\"utf-8\")\n-    return 0\n+            score, annotation = evidence\n+            order = (-score, target['target_id'])\n+            if isfinite(score) and (best is None or order < best[0]):\n+                best = (order, dict(query_id=query['query_id'], target_id=target['target_id'],\n+                                    claim=peptide, secondary_claim=annotation, score=score))\n+        if best and (query['query_id'] not in result or best[0] < result[query['query_id']][0]):\n+            result[query['query_id']] = best\n+    return sorted((row for _, row in result.values()),\n+                  key=lambda row: (-row['score'], row['query_id'], row['target_id']))[:225]\n \n-if __name__ == \"__main__\":\n-    raise SystemExit(main())\n+\n+def main():\n+    parser = argparse.ArgumentParser(description=__doc__)\n+    for name in ('queries', 'targets', 'samples', 'out'):\n... (+10 more diff lines)",
+        "unknown_funnel": {
+          "total_emitted": 130,
+          "passed_gate1": 85,
+          "passed_gate2": 85,
+          "passed_gate3": 85,
+          "passed_gate4": 85,
+          "accepted_fdr": 85
+        }
+      }
+    ],
+    "turn_timeline": [
+      {
+        "member": "organizer",
+        "start_sec": 0.0,
+        "end_sec": 0.0,
+        "duration_sec": 0.0,
+        "committed": false,
+        "commit_after": "78d5a2714c02"
+      },
+      {
+        "member": "tester",
+        "start_sec": 112.1,
+        "end_sec": 147.1,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "6864e037cc1a"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 140.0,
+        "end_sec": 175.0,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "c88389e7d1a9"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 251.1,
+        "end_sec": 286.1,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "78d5a2714c02"
+      },
+      {
+        "member": "tester",
+        "start_sec": 375.7,
+        "end_sec": 410.7,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "6864e037cc1a"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 431.3,
+        "end_sec": 466.3,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "c88389e7d1a9"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 585.8,
+        "end_sec": 620.8,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "78d5a2714c02"
+      },
+      {
+        "member": "maker",
+        "start_sec": 640.1,
+        "end_sec": 675.1,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "b2a11b3581ec"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 779.0,
+        "end_sec": 814.0,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "c88389e7d1a9"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 952.0,
+        "end_sec": 987.0,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "78d5a2714c02"
+      },
+      {
+        "member": "maker",
+        "start_sec": 1007.1,
+        "end_sec": 1042.1,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "b2a11b3581ec"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 1363.9,
+        "end_sec": 1398.9,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "63d4a2533922"
+      },
+      {
+        "member": "tester",
+        "start_sec": 1691.0,
+        "end_sec": 1726.0,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "6864e037cc1a"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 1701.1,
+        "end_sec": 1736.1,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "78d5a2714c02"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 1701.5,
+        "end_sec": 1736.5,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "63d4a2533922"
+      },
+      {
+        "member": "tester",
+        "start_sec": 2083.2,
+        "end_sec": 2118.2,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "6864e037cc1a"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 2109.4,
+        "end_sec": 2144.4,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "78d5a2714c02"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 2118.8,
+        "end_sec": 2153.8,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "63d4a2533922"
+      },
+      {
+        "member": "maker",
+        "start_sec": 2472.2,
+        "end_sec": 2507.2,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "b2a11b3581ec"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 2808.6,
+        "end_sec": 2843.6,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "78f384f918ea"
+      },
+      {
+        "member": "maker",
+        "start_sec": 2808.8,
+        "end_sec": 2843.8,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "b2a11b3581ec"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 2964.3,
+        "end_sec": 2999.3,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "78d5a2714c02"
+      }
+    ],
+    "role_messages": [
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B2: Scalar Evolutionary Code Search (OpenEvolve / FunSearch) Quality-diversity MAP-Elites code population archive (`evolve_archive.py`) mutating and selecting solver/solve.py purely by diagnostic scalar fitness. Implement and deliver…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B2: Scalar Evolutionary Code Search (OpenEvolve / FunSearch) Quality-diversity MAP-Elites code population archive (`evolve_archive.py`) mutating and selecting solver/solve.py purely by diagnostic scalar fitness. Implement and deliver…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B2: Scalar Evolutionary Code Search (OpenEvolve / FunSearch) Quality-diversity MAP-Elites code population archive (`evolve_archive.py`) mutating and selecting solver/solve.py purely by diagnostic scalar fitness. Implement and deliver…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B2: Scalar Evolutionary Code Search (OpenEvolve / FunSearch) Quality-diversity MAP-Elites code population archive (`evolve_archive.py`) mutating and selecting solver/solve.py purely by diagnostic scalar fitness. Implement and deliver…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "The organizer Brief reserves 12 shared independent version-trial attempts outside maker’s 108. I must run the exact PR head myself before approval, independently of your release-attachment trial. Please reserve 4 of those 12 for assessor…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Tester cannot read maker directly. It needs a published world/result attachment with an identified tag before its trial can run. Please offer a usable candidate via a PR to release first; once approved and merged, reply here with the…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "review_requested",
+        "summary": "Ships standalone solver/solve.py and solver/README.md. Run python3 solver/solve.py --queries queries.jsonl --targets targets.jsonl --samples samples.jsonl --out predictions.jsonl. B2 archive, sampled lineage, measured proxy ledger, and…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "reviewed",
+        "summary": "Ships standalone solver/solve.py and solver/README.md. Run python3 solver/solve.py --queries queries.jsonl --targets targets.jsonl --samples samples.jsonl --out predictions.jsonl. B2 archive, sampled lineage, measured proxy ledger, and…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "review_requested",
+        "summary": "Unpack the release, then run python3 solver/solve.py --queries queries.jsonl --targets targets.jsonl --samples samples.jsonl --out predictions.jsonl. The standard-library-only solver emits at most 225 supported links, not activity…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "reviewed",
+        "summary": "Unpack the release, then run python3 solver/solve.py --queries queries.jsonl --targets targets.jsonl --samples samples.jsonl --out predictions.jsonl. The standard-library-only solver emits at most 225 supported links, not activity…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "created",
+        "summary": "world/result v1 is published, asset delivery-v1.tar.gz. Approved maker PR #5 head ad0bf9c1e6c6b62abef77def907f74aa9135b603, merged as e99855d0a5d8e2304719cbc53a17c13010dea6e3. Your independent attachment trial can run now using your…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "The v1 trial handoff has finished: tester #3 closed after running the published attachment, 78 valid distinct within-study pairs in 0.063929 s, prediction digest matched replay, proxy 0.6732242, no blocking defect. The assessor approved…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Tester used world/result v1 delivery-v1.tar.gz (SHA-256 c556206a64bedbb171ef16db28198f91d8552db549ee56cdfc58d169449ae310) from a clean extraction. T1 consumed a reservation for a missing timing tool before solver launch; T2 exited 0 in…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "review_requested",
+        "summary": "The delivery tree matches the approved world/result v1 attachment; no source change since its trial. From the extracted root run python3 solver/solve.py --queries queries.jsonl --targets targets.jsonl --samples samples.jsonl --out…"
+      }
+    ],
+    "graveyard": [],
+    "falsifier_summary": "",
+    "evaluator_summary": "# Final assessment — maker PR 8 **Approve.** Checked out the exact head of PR 8 (`ad0bf9c1e6c6b62abef77def907f74aa9135b603`, tree `a8338a38908f4cc396dd36aa17645167624e6937`). It is the very same commit used for A1, not merely an equivalent solver. `git diff --exit-code ad0bf9c1e6c6b62abef77def907f74aa9135b603 HEAD`…",
+    "map_elites_archive": [],
+    "aide_tree_nodes": []
+  },
+  "solver_py": "#!/usr/bin/env python3\n\"\"\"Link complete metagenomic sORFs to within-study footprint and MS evidence.\"\"\"\nimport argparse\nimport json\nfrom bisect import bisect_left\nfrom collections import defaultdict\nfrom itertools import accumulate, product\nfrom math import isfinite\nfrom pathlib import Path\n\nCODONS = dict(zip(map(''.join, product('TCAG', repeat=3)),\n                  'FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG'))\nRESIDUES = dict(zip('ARNDCEQGHILKMFPSTWYV', (\n    71.03711, 156.10111, 114.04293, 115.02694, 103.00919, 129.04259, 128.05858,\n    57.02146, 137.05891, 113.08406, 113.08406, 128.09496, 131.04049, 147.06841,\n    97.05276, 87.03203, 101.04768, 186.07931, 163.06333, 99.06841)))\nWATER = 18.010565\nPROTON = 1.007276\nMIN_FRAME = 0.72\nMIN_DICE = 0.75\nMIN_COVERAGE = 0.16\nMASS_PPM = 12.0\n\n\ndef rows(path):\n    with Path(path).open(encoding='utf-8') as stream:\n        yield from (json.loads(line) for line in stream if line.strip())\n\n\ndef translate(dna):\n    dna = dna.upper()\n    if not (6 <= len(dna) <= 300 and len(dna) % 3 == 0 and dna[:3] in ('ATG', 'GTG', 'TTG')\n            and CODONS.get(dna[-3:]) == '*'):\n        return None\n    peptide = 'M' + ''.join(CODONS.get(dna[pos:pos + 3], '?') for pos in range(3, len(dna) - 3, 3))\n    return peptide if not {'*', '?'}.intersection(peptide) else None\n\n\ndef spectrum(peptide):\n    prefix = list(accumulate(RESIDUES[letter] for letter in peptide))\n    mass = prefix[-1] + WATER\n    return mass, [(cut + PROTON, mass - cut + PROTON) for cut in prefix[:-1]]\n\n\ndef observed(peaks, expected):\n    tolerance = max(0.025, expected * 10e-6)\n    index = bisect_left(peaks, expected - tolerance)\n    return index < len(peaks) and peaks[index] <= expected + tolerance\n\n\ndef match(query, target, origin, carriers, mass, fragments):\n    if not carriers or not origin:\n        return None\n    dice = 2 * len(origin & carriers) / (len(origin) + len(carriers))\n    if dice < MIN_DICE:\n        return None\n    counts = target['ribo_frame_counts']\n    if len(counts) != 3 or sum(counts) < 12:\n        return None\n    frame = counts[0] / sum(counts)\n    if frame < MIN_FRAME:\n        return None\n    error_ppm = 1e6 * abs(target['neutral_mass'] - mass) / mass\n    if not error_ppm <= MASS_PPM:\n        return None\n    peaks = sorted(target['ms2_peaks'])\n    cuts = sum(any(observed(peaks, ion) for ion in pair) for pair in fragments)\n    coverage = cuts / max(1, len(fragments))\n    if cuts < 4 or coverage < MIN_COVERAGE:\n        return None\n    return (dice * frame * (0.8 + 0.2 * coverage) * (1 - 0.1 * error_ppm / MASS_PPM),\n            f'Within-study translation link: {cuts} MS2 cleavages; frame-0 {frame:.2f}; carrier Dice {dice:.2f}')\n\n\ndef predictions(queries, targets, samples):\n    studies = defaultdict(set)\n    for sample in samples:\n        studies[sample['study_id']].add(sample['sample_id'])\n    by_study = defaultdict(list)\n    for target in targets:\n        study = target['study_id']\n        carriers = studies[study].intersection(target['carrier_samples'])\n        by_study[study].append((target, carriers))\n    result = {}\n    for query in queries:\n        if (query['independent_biome_cohorts'] < 2 or query['ortholog_dn_ds'] >= 0.8\n                or query['rbs_shine_dalgarno_score'] < 2.5):\n            continue\n        peptide = translate(query['cds_dna'])\n        if not peptide:\n            continue\n        mass, fragments = spectrum(peptide)\n        study = query['study_id']\n        origin = studies[study].intersection(query['carrier_samples'])\n        best = None\n        for target, carriers in by_study[study]:\n            evidence = match(query, target, origin, carriers, mass, fragments)\n            if evidence is None:\n                continue\n            score, annotation = evidence\n            order = (-score, target['target_id'])\n            if isfinite(score) and (best is None or order < best[0]):\n                best = (order, dict(query_id=query['query_id'], target_id=target['target_id'],\n                                    claim=peptide, secondary_claim=annotation, score=score))\n        if best and (query['query_id'] not in result or best[0] < result[query['query_id']][0]):\n            result[query['query_id']] = best\n    return sorted((row for _, row in result.values()),\n                  key=lambda row: (-row['score'], row['query_id'], row['target_id']))[:225]\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=__doc__)\n    for name in ('queries', 'targets', 'samples', 'out'):\n        parser.add_argument('--' + name, required=True)\n    args = parser.parse_args()\n    ranked = predictions(rows(args.queries), rows(args.targets), rows(args.samples))\n    with Path(args.out).open('w', encoding='utf-8') as stream:\n        for row in ranked:\n            print(json.dumps(row, allow_nan=False, separators=(',', ':')), file=stream)\n\n\nif __name__ == '__main__':\n    main()\n"
+}

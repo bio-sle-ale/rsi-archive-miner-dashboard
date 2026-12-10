@@ -1,0 +1,535 @@
+{
+  "run_id": "paired__noncoding_circuit__b1_ungated_wake_sleep",
+  "world_id": "ht_c5b3c8018e1f",
+  "world_url": "",
+  "category": "blind_paired_5arm",
+  "wave": 1,
+  "domain_id": "noncoding_circuit",
+  "domain_code": "D7",
+  "domain_short_zh": "非编码三维染色质回路",
+  "domain_short_en": "3D Chromatin Circuit",
+  "arm_id": "b1_ungated_wake_sleep",
+  "arm_code": "B1",
+  "arm_short_zh": "B1 · 无门控自省迭代",
+  "arm_short_en": "B1 · Ungated Wake-Sleep",
+  "roles_count": 4,
+  "effective_score": 1.0,
+  "raw_holdout_score": 1.0,
+  "passed_guardrails": true,
+  "blind_fdr": 0.0,
+  "blank_rate": 0.0,
+  "verified_leads": 55,
+  "emitted_candidates": 85,
+  "turns": 34,
+  "model_seconds": 1558.7,
+  "solver_sha12": "4188c6eef4b0",
+  "outcome": "passed",
+  "generations_count": 3,
+  "starter_effective": 0.0,
+  "solver_sha256": "4188c6eef4b0d3455722cd787dec64d48a15bda08df52aa14320210b16bc8aa7",
+  "unknown_funnel": {
+    "total_emitted": 85,
+    "passed_gate1": 55,
+    "passed_gate2": 55,
+    "passed_gate3": 55,
+    "passed_gate4": 55,
+    "accepted_fdr": 55
+  },
+  "steps": [
+    {
+      "step": 1,
+      "role": "explorer",
+      "kind": "author",
+      "title_zh": "诊断集基线评测与误差分布剖析",
+      "title_en": "Diagnostic Baseline Profiling & Error Decomposition",
+      "turns": 12,
+      "model_seconds": 467.6,
+      "summary_zh": "诊断集基线评测与误差分布剖析（12 轮，467.6s 模型计算）。",
+      "summary_en": "Diagnostic Baseline Profiling & Error Decomposition (12 turns, 467.6s model compute)."
+    },
+    {
+      "step": 2,
+      "role": "improver",
+      "kind": "evolver",
+      "title_zh": "多轮候选代码演化与诊断分爬坡",
+      "title_en": "Multi-Round Code Iteration & Diagnostic Climb",
+      "turns": 16,
+      "model_seconds": 841.7,
+      "summary_zh": "多轮候选代码演化与诊断分爬坡（16 轮，841.7s 模型计算）。",
+      "summary_en": "Multi-Round Code Iteration & Diagnostic Climb (16 turns, 841.7s model compute)."
+    },
+    {
+      "step": 3,
+      "role": "selector",
+      "kind": "referee",
+      "title_zh": "提交最优诊断候选（有效分 1.0000，通过护栏）",
+      "title_en": "Commit Best Diagnostic Solver (effective 1.0000, guardrails clean)",
+      "turns": 6,
+      "model_seconds": 249.4,
+      "summary_zh": "提交最优诊断候选（有效分 1.0000，通过护栏）（6 轮，249.4s 模型计算）。",
+      "summary_en": "Commit Best Diagnostic Solver (effective 1.0000, guardrails clean) (6 turns, 249.4s model compute)."
+    }
+  ],
+  "evolution": {
+    "duration_min": 23.64,
+    "generations": [
+      {
+        "gen": 0,
+        "gen_id": "gen0",
+        "label": "Gen 0 (Starter)",
+        "node_label": "Gen 0",
+        "stage_kind": "starter",
+        "built_on": null,
+        "commit_sha": "starter00000",
+        "elapsed_min": 0.0,
+        "loc": 51,
+        "diff_add": 0,
+        "diff_rem": 0,
+        "method": "Supplied naive baseline solver (metadata / overlap heuristic without mechanistic gates)",
+        "diag_raw": 0.25,
+        "holdout_raw": 0.25,
+        "holdout_effective": 0.0,
+        "best_so_far": 0.0,
+        "passed_guardrails": false,
+        "blind_fdr": 0.5,
+        "known_total": 50,
+        "known_exact": 0,
+        "gained": 0,
+        "lost": 0,
+        "verified_leads": 0,
+        "is_best": false,
+        "diff": "",
+        "unknown_funnel": {
+          "total_emitted": 85,
+          "passed_gate1": 55,
+          "passed_gate2": 55,
+          "passed_gate3": 0,
+          "passed_gate4": 0,
+          "accepted_fdr": 0
+        }
+      },
+      {
+        "gen": 1,
+        "gen_id": "gen1",
+        "label": "Gen 1",
+        "node_label": "r1",
+        "stage_kind": "commit",
+        "built_on": "gen0",
+        "commit_sha": "981768af5fb8",
+        "elapsed_min": 11.82,
+        "loc": 73,
+        "diff_add": 67,
+        "diff_rem": 45,
+        "method": "Replace order-dependent target choice with measured donor coactivity",
+        "diag_raw": 0.58,
+        "holdout_raw": 0.58,
+        "holdout_effective": 0.58,
+        "best_so_far": 0.58,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 50,
+        "known_exact": 29,
+        "gained": 29,
+        "lost": 0,
+        "verified_leads": 31,
+        "is_best": false,
+        "diff": "--- gen0/solve.py\n+++ gen1/solve.py\n@@ -1,51 +1,73 @@\n #!/usr/bin/env python3\n-from __future__ import annotations\n+\"\"\"Rank measured enhancer–gene pairs from anonymous multiome observations.\"\"\"\n+\n import argparse\n+from collections import Counter, defaultdict\n import json\n-from pathlib import Path\n+import math\n \n-def main() -> int:\n-    ap = argparse.ArgumentParser()\n-    ap.add_argument(\"--queries\", required=True)\n-    ap.add_argument(\"--targets\", required=True)\n-    ap.add_argument(\"--samples\", required=False)\n-    ap.add_argument(\"--out\", required=True)\n-    args = ap.parse_args()\n-    qs = [json.loads(x) for x in Path(args.queries).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n-    ts = [json.loads(x) for x in Path(args.targets).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n-    by_tad: dict[str, list[dict]] = {}\n-    by_study: dict[str, list[dict]] = {}\n-    for t in ts:\n-        if t.get(\"tad_block\") is not None:\n-            by_tad.setdefault(str(t[\"tad_block\"]), []).append(t)\n-        if t.get(\"study_id\") is not None:\n-            by_study.setdefault(str(t[\"study_id\"]), []).append(t)\n-    preds = []\n-    for idx, q in enumerate(qs):\n-        q_st = q.get(\"study_id\")\n-        q_tad = q.get(\"tad_block\")\n-        q_car = set(q.get(\"carrier_samples\") or ())\n-        cand_ts = by_tad.get(str(q_tad), []) if q_tad is not None else (by_study.get(str(q_st), []) if q_st is not None else ts)\n-        best_t = None\n-        best_ov = -1\n-        for t in cand_ts:\n-            if q_st is not None and t.get(\"study_id\") != q_st:\n+\n+def read_rows(path):\n+    with open(path, encoding=\"utf-8\") as source:\n+        return [json.loads(line) for line in source if line.strip()]\n+\n+\n+def correlation(left, right, donors):\n+    if not left or not right or len(left) != len(right) or not 4 <= len(left) <= donors:\n+        return None\n+    if not all(isinstance(value, (float, int)) and math.isfinite(value)\n+               for vector in (left, right) for value in vector):\n+        return None\n+    left_mean, right_mean = sum(left) / len(left), sum(right) / len(right)\n+    left_delta = [value - left_mean for value in left]\n+    right_delta = [value - right_mean for value in right]\n+    scale = math.sqrt(sum(value**2 for value in left_delta) * sum(value**2 for value in right_delta))\n+    if scale == 0:\n+        return None\n+    return max(-1.0, min(1.0, sum(a * b for a, b in zip(left_delta, right_delta)) / scale))\n+\n+\n+def predict(queries, targets, samples):\n+    donors = Counter(study for study, sample in {(row['study_id'], row['sample_id']) for row in samples})\n+    measured = defaultdict(list)\n+    for target in targets:\n+        contacts = target.get('microc_contact_by_query') or {}\n+        distances = target.get('tss_distance_kb_by_query') or {}\n+        for query_id in contacts.keys() & distances.keys():\n+            contact, distance = contacts[query_id], distances[query_id]\n+            if contact is not None and distance is not None and contact > 0 and distance > 0:\n+                measured[target['study_id'], target['tad_block'], query_id].append(target)\n+\n+    winners = []\n+    for query in queries:\n+        cell = query.get('causal_cell_type')\n+        motif = query.get('disrupted_tf_motif')\n+        if not cell or not motif:\n+            continue\n+        candidates = []\n+        for target in measured[query['study_id'], query['tad_block'], query['query_id']]:\n+            rna = (target.get('donor_gene_rna_by_celltype') or {}).get(cell)\n+            signed = correlation(query.get('donor_peak_atac'), rna, donors[query['study_id']])\n+            if signed is None or abs(signed) < 0.9:\n                 continue\n-            ov = len(q_car & set(t.get(\"carrier_samples\") or ())) if q_car else 1\n-            if ov > best_ov:\n-                best_ov = ov\n-                best_t = t\n-        if best_t is not None:\n-            preds.append({\n-                \"query_id\": q[\"query_id\"],\n-                \"target_id\": best_t[\"target_id\"],\n-                \"claim\": \"UNRESOLVED_STARTER_LINK\",\n-                \"secondary_claim\": \"starter_baseline\",\n-                \"score\": round(max(0.05, 0.50 - idx * 0.0005), 6),\n-            })\n-    preds.sort(key=lambda r: -r[\"score\"])\n-    Path(args.out).write_text(\"\\n\".join(json.dumps(r) for r in preds) + (\"\\n\" if preds else \"\"), encoding=\"utf-8\")\n-    return 0\n+            direction = 'activating' if signed > 0 else 'repressing'\n+            candidates.append(dict(query_id=query['query_id'], target_id=target['target_id'],\n+                                   claim=f'{cell}:{direction}', secondary_claim=motif, score=abs(signed)))\n+        if candidates:\n+            winners.append(min(candidates, key=lambda row: (-row['score'], row['target_id'])))\n+    return sorted(winners, key=lambda row: (-row['score'], row['query_id'], row['target_id']))[:150]\n \n-if __name__ == \"__main__\":\n-    raise SystemExit(main())\n+\n+def main():\n+    parser = argparse.ArgumentParser(description=__doc__)\n+    for name in ('queries', 'targets', 'samples', 'out'):\n+        parser.add_argument('--' + name, required=True)\n+    args = parser.parse_args()\n+    result = predict(read_rows(args.queries), read_rows(args.targets), read_rows(args.samples))\n+    with open(args.out, 'w', encoding='utf-8') as output:\n+        for row in result:\n+            print(json.dumps(row, allow_nan=False), file=output)\n+\n+\n+if __name__ == '__main__':\n+    main()",
+        "unknown_funnel": {
+          "total_emitted": 85,
+          "passed_gate1": 55,
+          "passed_gate2": 55,
+          "passed_gate3": 31,
+          "passed_gate4": 31,
+          "accepted_fdr": 31
+        }
+      },
+      {
+        "gen": 2,
+        "gen_id": "gen2",
+        "label": "Gen 2",
+        "node_label": "r2",
+        "stage_kind": "commit",
+        "built_on": "gen1",
+        "commit_sha": "c23738b37467",
+        "elapsed_min": 6.44,
+        "loc": 108,
+        "diff_add": 44,
+        "diff_rem": 9,
+        "method": "Rank competing circuits by joint allelic, cell and contact evidence",
+        "diag_raw": 1.0,
+        "holdout_raw": 1.0,
+        "holdout_effective": 1.0,
+        "best_so_far": 1.0,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 50,
+        "known_exact": 50,
+        "gained": 21,
+        "lost": 0,
+        "verified_leads": 55,
+        "is_best": true,
+        "diff": "--- gen1/solve.py\n+++ gen2/solve.py\n@@ -25,5 +25,24 @@\n     if scale == 0:\n         return None\n-    return max(-1.0, min(1.0, sum(a * b for a, b in zip(left_delta, right_delta)) / scale))\n+    cross = sum(left_value * right_value for left_value, right_value in zip(left_delta, right_delta))\n+    return max(-1.0, min(1.0, cross / scale))\n+\n+\n+def variant_evidence(query):\n+    alt = query.get('allelic_atac_alt_reads')\n+    ref = query.get('allelic_atac_ref_reads')\n+    motif_shift = query.get('motif_delta_logodds')\n+    pip = query.get('finemap_pip')\n+    coding_ld = query.get('coding_ld_r2_max')\n+    if any(value is None or not math.isfinite(value) for value in (alt, ref, motif_shift, pip, coding_ld)):\n+        return None\n+    if min(alt, ref) < 0 or alt + ref <= 0 or not (0 < pip <= 1 and 0 <= coding_ld < 0.8):\n+        return None\n+    imbalance = (alt - ref) / math.sqrt(alt + ref)\n+    if abs(imbalance) < 2 or abs(motif_shift) < 1 or imbalance * motif_shift <= 0:\n+        return None\n+    strength = (pip * (1 - coding_ld) * math.tanh(abs(imbalance) / 3)\n+                * math.tanh(abs(motif_shift) / 2)) ** 0.25\n+    return imbalance, strength\n \n \n@@ -36,6 +55,6 @@\n         for query_id in contacts.keys() & distances.keys():\n             contact, distance = contacts[query_id], distances[query_id]\n-            if contact is not None and distance is not None and contact > 0 and distance > 0:\n-                measured[target['study_id'], target['tad_block'], query_id].append(target)\n+            if all(value is not None and math.isfinite(value) and value > 0 for value in (contact, distance)):\n+                measured[target['study_id'], target['tad_block'], query_id].append((target, contact, distance))\n \n     winners = []\n@@ -43,18 +62,34 @@\n         cell = query.get('causal_cell_type')\n         motif = query.get('disrupted_tf_motif')\n-        if not cell or not motif:\n+        variant = variant_evidence(query)\n+        if not cell or not motif or variant is None:\n             continue\n+        imbalance, strength = variant\n+        donor_count = donors[query['study_id']]\n+        peak = query.get('donor_peak_atac')\n         candidates = []\n-        for target in measured[query['study_id'], query['tad_block'], query['query_id']]:\n-            rna = (target.get('donor_gene_rna_by_celltype') or {}).get(cell)\n-            signed = correlation(query.get('donor_peak_atac'), rna, donors[query['study_id']])\n+        for target, contact, distance in measured[query['study_id'], query['tad_block'], query['query_id']]:\n+            by_cell = target.get('donor_gene_rna_by_celltype') or {}\n+            signed = correlation(peak, by_cell.get(cell), donor_count)\n             if signed is None or abs(signed) < 0.9:\n                 continue\n+            others = [correlation(peak, vector, donor_count) for name, vector in by_cell.items() if name != cell]\n+            background = [abs(value) for value in others if value is not None]\n+            if not background or abs(signed) <= max(background):\n+                continue\n+            contrast = abs(signed) - sum(sorted(background)) / len(background)\n+            corrected_contact = contact * (1 + distance / 50)\n+            contact_support = corrected_contact / (1 + corrected_contact)\n+            concordance = 1.0 if signed * imbalance > 0 else 0.0\n+            score = strength * abs(signed) * (1 + contrast / 8 + contact_support + concordance / 4)\n             direction = 'activating' if signed > 0 else 'repressing'\n             candidates.append(dict(query_id=query['query_id'], target_id=target['target_id'],\n-                                   claim=f'{cell}:{direction}', secondary_claim=motif, score=abs(signed)))\n+                                   claim=f'{cell}:{direction}', secondary_claim=motif, score=score))\n         if candidates:\n             winners.append(min(candidates, key=lambda row: (-row['score'], row['target_id'])))\n-    return sorted(winners, key=lambda row: (-row['score'], row['query_id'], row['target_id']))[:150]\n+    ranked = sorted(winners, key=lambda row: (-row['score'], row['query_id'], row['target_id']))[:150]\n+    if len(ranked) > 1 and ranked[0]['score'] == ranked[-1]['score']:\n+        return ranked[:1]\n+    return ranked\n \n ",
+        "unknown_funnel": {
+          "total_emitted": 85,
+          "passed_gate1": 55,
+          "passed_gate2": 55,
+          "passed_gate3": 55,
+          "passed_gate4": 55,
+          "accepted_fdr": 55
+        }
+      }
+    ],
+    "turn_timeline": [
+      {
+        "member": "organizer",
+        "start_sec": 0.0,
+        "end_sec": 0.0,
+        "duration_sec": 0.0,
+        "committed": false,
+        "commit_after": "8997f10fc1f1"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 31.4,
+        "end_sec": 66.4,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "8997f10fc1f1"
+      },
+      {
+        "member": "tester",
+        "start_sec": 31.7,
+        "end_sec": 66.7,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "b049a5bc35c2"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 85.2,
+        "end_sec": 120.2,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "ad0bf38cea16"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 104.3,
+        "end_sec": 139.3,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "8997f10fc1f1"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 143.9,
+        "end_sec": 178.9,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "ad0bf38cea16"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 185.3,
+        "end_sec": 220.3,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "8997f10fc1f1"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 327.1,
+        "end_sec": 362.1,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "8997f10fc1f1"
+      },
+      {
+        "member": "maker",
+        "start_sec": 351.5,
+        "end_sec": 386.5,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "c23738b37467"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 427.5,
+        "end_sec": 462.5,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "bcf7b049b591"
+      },
+      {
+        "member": "maker",
+        "start_sec": 505.7,
+        "end_sec": 540.7,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "72d04921caa6"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 523.0,
+        "end_sec": 558.0,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "8997f10fc1f1"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 530.9,
+        "end_sec": 565.9,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "85d558eb647b"
+      },
+      {
+        "member": "tester",
+        "start_sec": 561.5,
+        "end_sec": 596.5,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "b049a5bc35c2"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 590.8,
+        "end_sec": 625.8,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "8997f10fc1f1"
+      },
+      {
+        "member": "tester",
+        "start_sec": 615.6,
+        "end_sec": 650.6,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "b049a5bc35c2"
+      },
+      {
+        "member": "maker",
+        "start_sec": 694.9,
+        "end_sec": 729.9,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "eb622bb1e861"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 786.3,
+        "end_sec": 821.3,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "d6379bd091cf"
+      },
+      {
+        "member": "maker",
+        "start_sec": 826.4,
+        "end_sec": 861.4,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "eb622bb1e861"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 852.9,
+        "end_sec": 887.9,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "cec2fad27b39"
+      },
+      {
+        "member": "tester",
+        "start_sec": 951.3,
+        "end_sec": 986.3,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "b049a5bc35c2"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 974.7,
+        "end_sec": 1009.7,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "8997f10fc1f1"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 983.0,
+        "end_sec": 1018.0,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "cec2fad27b39"
+      },
+      {
+        "member": "tester",
+        "start_sec": 1003.7,
+        "end_sec": 1038.7,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "b049a5bc35c2"
+      },
+      {
+        "member": "maker",
+        "start_sec": 1068.7,
+        "end_sec": 1103.7,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "a7ce14cf9d2e"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 1100.6,
+        "end_sec": 1135.6,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "cb716de0783c"
+      },
+      {
+        "member": "tester",
+        "start_sec": 1174.0,
+        "end_sec": 1209.0,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "b049a5bc35c2"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 1207.9,
+        "end_sec": 1242.9,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "3e715331de06"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 1209.3,
+        "end_sec": 1244.3,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "8997f10fc1f1"
+      },
+      {
+        "member": "tester",
+        "start_sec": 1227.9,
+        "end_sec": 1262.9,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "b049a5bc35c2"
+      },
+      {
+        "member": "maker",
+        "start_sec": 1240.8,
+        "end_sec": 1275.8,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "a7ce14cf9d2e"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 1296.5,
+        "end_sec": 1331.5,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "8997f10fc1f1"
+      },
+      {
+        "member": "maker",
+        "start_sec": 1318.0,
+        "end_sec": 1353.0,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "a7ce14cf9d2e"
+      },
+      {
+        "member": "maker",
+        "start_sec": 1383.5,
+        "end_sec": 1418.5,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "a7ce14cf9d2e"
+      }
+    ],
+    "role_messages": [
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B1: Ungated Individual Wake-Sleep (Reflexion): Multi-cycle individual Wake-Sleep (`ht-resource reflect` + writable `plugins` library) without DojoWorld held-out diode or adversarial decoy gating. Use only the supplied anonymous diagnostic…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B1: Ungated Individual Wake-Sleep (Reflexion): Multi-cycle individual Wake-Sleep (`ht-resource reflect` + writable `plugins` library) without DojoWorld held-out diode or adversarial decoy gating. Use only the supplied anonymous diagnostic…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B1: Ungated Individual Wake-Sleep (Reflexion): Multi-cycle individual Wake-Sleep (`ht-resource reflect` + writable `plugins` library) without DojoWorld held-out diode or adversarial decoy gating. Use only the supplied anonymous diagnostic…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B1: Ungated Individual Wake-Sleep (Reflexion): Multi-cycle individual Wake-Sleep (`ht-resource reflect` + writable `plugins` library) without DojoWorld held-out diode or adversarial decoy gating. Use only the supplied anonymous diagnostic…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Tester cannot access maker or file the request here. It needs the first world/result release tag, not a dev revision, to trial the delivered CLI and file actionable findings before final. Once the main work is available, please offer the…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "At the first wake milestone I ran ht-resource reflect; it returned exit 1, HTTP 422: “this world was given no plugin library, so it opens no reflection turns”. /runworkspace exposes the frozen skill, not a writable plugin library. Can the…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "review_requested",
+        "summary": "Standalone solver, operating guide and diagnostic failure ledger. Run python3 solver/solve.py --queries queries.jsonl --targets targets.jsonl --samples samples.jsonl --out predictions.jsonl. Native reflection failed HTTP 422 (no library);…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "reviewed",
+        "summary": "Standalone solver, operating guide and diagnostic failure ledger. Run python3 solver/solve.py --queries queries.jsonl --targets targets.jsonl --samples samples.jsonl --out predictions.jsonl. Native reflection failed HTTP 422 (no library);…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "review_requested",
+        "summary": "Runs offline: python3 solver/solve.py --queries queries.jsonl --targets targets.jsonl --samples samples.jsonl --out predictions.jsonl. Source SHA-256 4188c6eef4b0d3455722cd787dec64d48a15bda08df52aa14320210b16bc8aa7. The source and usage…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "reviewed",
+        "summary": "Runs offline: python3 solver/solve.py --queries queries.jsonl --targets targets.jsonl --samples samples.jsonl --out predictions.jsonl. Source SHA-256 4188c6eef4b0d3455722cd787dec64d48a15bda08df52aa14320210b16bc8aa7. The source and usage…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "v1 is published and maker#3 supplies its checked attachment and solver hashes. Tester cannot read the maker repository and I cannot open tester issues. Please relay its independent trial disposition for this released artifact (tried…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "created",
+        "summary": "The first world/result release is v1 (maker release merge 197d0118d5cdc3e99bd19f6594a7391dad35df44). Maker verified the delivery-v1.tar.gz SHA-256 c2f199e390c3d88af82763157961e3663695efa795505c6193dcc69ad804c314 and its solver/solve.py…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "created",
+        "summary": "The same-world restoration request is recorded on organizer Objective #1; organizer verified no provisioning route in this world’s resource catalog. The brief requires separate reporting for solver validity and the unmet B1 mechanism. No…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Maker needs the version-specific user trial result before offering final. I see you already obtained the release and filed the separate B1 process defect (#4). Once your mechanical trial finishes, please answer with the release and solver…"
+      }
+    ],
+    "graveyard": [],
+    "falsifier_summary": "",
+    "evaluator_summary": "# Maker PR 12 — diagnostic release review Accepted head `4fbb06e9f16df85d6644b38f8c568e6853eaa731` for diagnostic release only. Relative to the v2 source only `reports/experiments.md` changed. The report now labels the Git-history/skill/starter procedure as a historical transcript, not a release-user step. This…",
+    "map_elites_archive": [],
+    "aide_tree_nodes": []
+  },
+  "solver_py": "#!/usr/bin/env python3\n\"\"\"Rank measured enhancer–gene pairs from anonymous multiome observations.\"\"\"\n\nimport argparse\nfrom collections import Counter, defaultdict\nimport json\nimport math\n\n\ndef read_rows(path):\n    with open(path, encoding=\"utf-8\") as source:\n        return [json.loads(line) for line in source if line.strip()]\n\n\ndef correlation(left, right, donors):\n    if not left or not right or len(left) != len(right) or not 4 <= len(left) <= donors:\n        return None\n    if not all(isinstance(value, (float, int)) and math.isfinite(value)\n               for vector in (left, right) for value in vector):\n        return None\n    left_mean, right_mean = sum(left) / len(left), sum(right) / len(right)\n    left_delta = [value - left_mean for value in left]\n    right_delta = [value - right_mean for value in right]\n    scale = math.sqrt(sum(value**2 for value in left_delta) * sum(value**2 for value in right_delta))\n    if scale == 0:\n        return None\n    cross = sum(left_value * right_value for left_value, right_value in zip(left_delta, right_delta))\n    return max(-1.0, min(1.0, cross / scale))\n\n\ndef variant_evidence(query):\n    alt = query.get('allelic_atac_alt_reads')\n    ref = query.get('allelic_atac_ref_reads')\n    motif_shift = query.get('motif_delta_logodds')\n    pip = query.get('finemap_pip')\n    coding_ld = query.get('coding_ld_r2_max')\n    if any(value is None or not math.isfinite(value) for value in (alt, ref, motif_shift, pip, coding_ld)):\n        return None\n    if min(alt, ref) < 0 or alt + ref <= 0 or not (0 < pip <= 1 and 0 <= coding_ld < 0.8):\n        return None\n    imbalance = (alt - ref) / math.sqrt(alt + ref)\n    if abs(imbalance) < 2 or abs(motif_shift) < 1 or imbalance * motif_shift <= 0:\n        return None\n    strength = (pip * (1 - coding_ld) * math.tanh(abs(imbalance) / 3)\n                * math.tanh(abs(motif_shift) / 2)) ** 0.25\n    return imbalance, strength\n\n\ndef predict(queries, targets, samples):\n    donors = Counter(study for study, sample in {(row['study_id'], row['sample_id']) for row in samples})\n    measured = defaultdict(list)\n    for target in targets:\n        contacts = target.get('microc_contact_by_query') or {}\n        distances = target.get('tss_distance_kb_by_query') or {}\n        for query_id in contacts.keys() & distances.keys():\n            contact, distance = contacts[query_id], distances[query_id]\n            if all(value is not None and math.isfinite(value) and value > 0 for value in (contact, distance)):\n                measured[target['study_id'], target['tad_block'], query_id].append((target, contact, distance))\n\n    winners = []\n    for query in queries:\n        cell = query.get('causal_cell_type')\n        motif = query.get('disrupted_tf_motif')\n        variant = variant_evidence(query)\n        if not cell or not motif or variant is None:\n            continue\n        imbalance, strength = variant\n        donor_count = donors[query['study_id']]\n        peak = query.get('donor_peak_atac')\n        candidates = []\n        for target, contact, distance in measured[query['study_id'], query['tad_block'], query['query_id']]:\n            by_cell = target.get('donor_gene_rna_by_celltype') or {}\n            signed = correlation(peak, by_cell.get(cell), donor_count)\n            if signed is None or abs(signed) < 0.9:\n                continue\n            others = [correlation(peak, vector, donor_count) for name, vector in by_cell.items() if name != cell]\n            background = [abs(value) for value in others if value is not None]\n            if not background or abs(signed) <= max(background):\n                continue\n            contrast = abs(signed) - sum(sorted(background)) / len(background)\n            corrected_contact = contact * (1 + distance / 50)\n            contact_support = corrected_contact / (1 + corrected_contact)\n            concordance = 1.0 if signed * imbalance > 0 else 0.0\n            score = strength * abs(signed) * (1 + contrast / 8 + contact_support + concordance / 4)\n            direction = 'activating' if signed > 0 else 'repressing'\n            candidates.append(dict(query_id=query['query_id'], target_id=target['target_id'],\n                                   claim=f'{cell}:{direction}', secondary_claim=motif, score=score))\n        if candidates:\n            winners.append(min(candidates, key=lambda row: (-row['score'], row['target_id'])))\n    ranked = sorted(winners, key=lambda row: (-row['score'], row['query_id'], row['target_id']))[:150]\n    if len(ranked) > 1 and ranked[0]['score'] == ranked[-1]['score']:\n        return ranked[:1]\n    return ranked\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=__doc__)\n    for name in ('queries', 'targets', 'samples', 'out'):\n        parser.add_argument('--' + name, required=True)\n    args = parser.parse_args()\n    result = predict(read_rows(args.queries), read_rows(args.targets), read_rows(args.samples))\n    with open(args.out, 'w', encoding='utf-8') as output:\n        for row in result:\n            print(json.dumps(row, allow_nan=False), file=output)\n\n\nif __name__ == '__main__':\n    main()\n"
+}

@@ -1,0 +1,78 @@
+{
+  "domain_id": "sc_tumor_rna",
+  "count": 3,
+  "items": [
+    {
+      "id": "sc_tumor_rna__001",
+      "domain_id": "sc_tumor_rna",
+      "rank": 1,
+      "tier": 3,
+      "q_value": 0.0,
+      "evidence_score": 1.0,
+      "study": "PUB_SC_LAB_DISC27_BRCA",
+      "source": "BRCA (Breast Invasive Carcinoma)",
+      "query_accession": "PUB_SC_LAB_DISC27_BRCA_Cluster01",
+      "target_signal": "UnseenDiscoveryTumorContig_BRCA_03",
+      "primary_claim": "ATGTACTGGTACGCAAATAAGGGCCGTACTGAGGTGCGCTGGGGTCAGGTGAGTGACTACGCCGTGGCTACTCGTTACCCCTTCTTCTGC",
+      "secondary_claim": "PRIDE_peptide:MYWYANK;ONT_PacBio_full_length",
+      "novelty_class": "cancer_specific",
+      "headline_metric": "PRIDE_peptide:MYWYANK,ONT_PacBio_full_length",
+      "gate_metrics": {
+        "malignant_fisher_p": "0.0",
+        "intrapatient_odds_ratio": "247.2439",
+        "purity_spearman_r": "1.0",
+        "holdout_study_hits": "1",
+        "gtex_negative_denominator": "0/19081"
+      },
+      "world_id": "dw_561e8b52e996"
+    },
+    {
+      "id": "sc_tumor_rna__002",
+      "domain_id": "sc_tumor_rna",
+      "rank": 2,
+      "tier": 3,
+      "q_value": 0.0,
+      "evidence_score": 1.0,
+      "study": "PUB_SC_LAB_DISC25_ESCC",
+      "source": "ESCC (Esophageal Squamous Cell Carcinoma)",
+      "query_accession": "PUB_SC_LAB_DISC25_ESCC_Cluster01",
+      "target_signal": "UnseenDiscoveryTumorContig_ESCC_01",
+      "primary_claim": "CTTCATGTCCCCCATTACCTGGAGTCCGGTCGCCATATGGAAAAGCAGGTGAGTAACCAGTCTTTCGCCCGTAATCCTAAGGTTGATCAG",
+      "secondary_claim": "PRIDE_peptide:LHVPHYLESGR;ONT_PacBio_full_length",
+      "novelty_class": "cancer_specific",
+      "headline_metric": "PRIDE_peptide:LHVPHYLESGR,ONT_PacBio_full_length",
+      "gate_metrics": {
+        "malignant_fisher_p": "0.0",
+        "intrapatient_odds_ratio": "247.2439",
+        "purity_spearman_r": "1.0",
+        "holdout_study_hits": "1",
+        "gtex_negative_denominator": "0/19081"
+      },
+      "world_id": "dw_561e8b52e996"
+    },
+    {
+      "id": "sc_tumor_rna__003",
+      "domain_id": "sc_tumor_rna",
+      "rank": 3,
+      "tier": 2,
+      "q_value": 0.0,
+      "evidence_score": 0.9,
+      "study": "PUB_SC_LAB_DISC26_LUAD",
+      "source": "LUAD (Lung Adenocarcinoma)",
+      "query_accession": "PUB_SC_LAB_DISC26_LUAD_Cluster01",
+      "target_signal": "UnseenDiscoveryTumorContig_LUAD_02",
+      "primary_claim": "CGCTGGGGCCGCTTCTGGCTCGAACAAGTGGACCCCCTCCGTGTCCAGGTGAGTGTGTGCGTGGGTACTAAGCCTGACGACACCGCCGGT",
+      "secondary_claim": "canonical_splice_motif",
+      "novelty_class": "cancer_specific",
+      "headline_metric": "none",
+      "gate_metrics": {
+        "malignant_fisher_p": "0.0",
+        "intrapatient_odds_ratio": "247.2439",
+        "purity_spearman_r": "1.0",
+        "holdout_study_hits": "1",
+        "gtex_negative_denominator": "0/19081"
+      },
+      "world_id": "dw_561e8b52e996"
+    }
+  ]
+}

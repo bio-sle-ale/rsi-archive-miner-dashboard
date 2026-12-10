@@ -1,0 +1,605 @@
+{
+  "run_id": "paired__bgc_ms__b1_ungated_wake_sleep",
+  "world_id": "ht_8d8c875bc2af",
+  "world_url": "",
+  "category": "blind_paired_5arm",
+  "wave": 1,
+  "domain_id": "bgc_ms",
+  "domain_code": "D1",
+  "domain_short_zh": "BGC-质谱关联",
+  "domain_short_en": "BGC-MS",
+  "arm_id": "b1_ungated_wake_sleep",
+  "arm_code": "B1",
+  "arm_short_zh": "B1 · 无门控自省迭代",
+  "arm_short_en": "B1 · Ungated Wake-Sleep",
+  "roles_count": 4,
+  "effective_score": 0.1302,
+  "raw_holdout_score": 0.1302,
+  "passed_guardrails": true,
+  "blind_fdr": 0.0,
+  "blank_rate": 0.0,
+  "verified_leads": 0,
+  "emitted_candidates": 1,
+  "turns": 34,
+  "model_seconds": 1929.1,
+  "solver_sha12": "a1bef34b0514",
+  "outcome": "below_threshold",
+  "generations_count": 5,
+  "starter_effective": 0.0,
+  "solver_sha256": "a1bef34b0514c9d895d695cda56abe99e7aa8b39a52c413f6058561303a6867a",
+  "unknown_funnel": {
+    "total_emitted": 1,
+    "passed_gate1": 1,
+    "passed_gate2": 1,
+    "passed_gate3": 0,
+    "passed_gate4": 0,
+    "accepted_fdr": 0
+  },
+  "steps": [
+    {
+      "step": 1,
+      "role": "explorer",
+      "kind": "author",
+      "title_zh": "诊断集基线评测与误差分布剖析",
+      "title_en": "Diagnostic Baseline Profiling & Error Decomposition",
+      "turns": 12,
+      "model_seconds": 578.7,
+      "summary_zh": "诊断集基线评测与误差分布剖析（12 轮，578.7s 模型计算）。",
+      "summary_en": "Diagnostic Baseline Profiling & Error Decomposition (12 turns, 578.7s model compute)."
+    },
+    {
+      "step": 2,
+      "role": "improver",
+      "kind": "evolver",
+      "title_zh": "多轮候选代码演化与诊断分爬坡",
+      "title_en": "Multi-Round Code Iteration & Diagnostic Climb",
+      "turns": 16,
+      "model_seconds": 1041.7,
+      "summary_zh": "多轮候选代码演化与诊断分爬坡（16 轮，1041.7s 模型计算）。",
+      "summary_en": "Multi-Round Code Iteration & Diagnostic Climb (16 turns, 1041.7s model compute)."
+    },
+    {
+      "step": 3,
+      "role": "selector",
+      "kind": "referee",
+      "title_zh": "提交最优诊断候选（有效分 0.1302，通过护栏）",
+      "title_en": "Commit Best Diagnostic Solver (effective 0.1302, guardrails clean)",
+      "turns": 6,
+      "model_seconds": 308.7,
+      "summary_zh": "提交最优诊断候选（有效分 0.1302，通过护栏）（6 轮，308.7s 模型计算）。",
+      "summary_en": "Commit Best Diagnostic Solver (effective 0.1302, guardrails clean) (6 turns, 308.7s model compute)."
+    }
+  ],
+  "evolution": {
+    "duration_min": 23.61,
+    "generations": [
+      {
+        "gen": 0,
+        "gen_id": "gen0",
+        "label": "Gen 0 (Starter)",
+        "node_label": "Gen 0",
+        "stage_kind": "starter",
+        "built_on": null,
+        "commit_sha": "starter00000",
+        "elapsed_min": 0.0,
+        "loc": 51,
+        "diff_add": 0,
+        "diff_rem": 0,
+        "method": "Supplied naive baseline solver (metadata / overlap heuristic without mechanistic gates)",
+        "diag_raw": 0.1427,
+        "holdout_raw": 0.1432,
+        "holdout_effective": 0.0,
+        "best_so_far": 0.0,
+        "passed_guardrails": false,
+        "blind_fdr": 0.5,
+        "known_total": 67,
+        "known_exact": 0,
+        "gained": 0,
+        "lost": 0,
+        "verified_leads": 0,
+        "is_best": false,
+        "diff": "",
+        "unknown_funnel": {
+          "total_emitted": 496,
+          "passed_gate1": 496,
+          "passed_gate2": 496,
+          "passed_gate3": 0,
+          "passed_gate4": 0,
+          "accepted_fdr": 0
+        }
+      },
+      {
+        "gen": 1,
+        "gen_id": "gen1",
+        "label": "Gen 1",
+        "node_label": "r1",
+        "stage_kind": "commit",
+        "built_on": "gen0",
+        "commit_sha": "4af1d44579d8",
+        "elapsed_min": 5.9,
+        "loc": 174,
+        "diff_add": 169,
+        "diff_rem": 46,
+        "method": "Rank replicated carrier matches with mass-compatible neutral formulas",
+        "diag_raw": 0.2483,
+        "holdout_raw": 0.2266,
+        "holdout_effective": 0.0,
+        "best_so_far": 0.0,
+        "passed_guardrails": false,
+        "blind_fdr": 0.2517,
+        "known_total": 67,
+        "known_exact": 12,
+        "gained": 12,
+        "lost": 0,
+        "verified_leads": 0,
+        "is_best": false,
+        "diff": "--- gen0/solve.py\n+++ gen1/solve.py\n@@ -1,51 +1,174 @@\n-#!/usr/bin/env python3\n-from __future__ import annotations\n+\"\"\"Link study-local BGC and feature carriers; propose a neutral formula, not a structure.\"\"\"\n+\n import argparse\n import json\n-from pathlib import Path\n+import math\n+from collections import Counter, defaultdict\n+from functools import lru_cache\n \n-def main() -> int:\n-    ap = argparse.ArgumentParser()\n-    ap.add_argument(\"--queries\", required=True)\n-    ap.add_argument(\"--targets\", required=True)\n-    ap.add_argument(\"--samples\", required=False)\n-    ap.add_argument(\"--out\", required=True)\n-    args = ap.parse_args()\n-    qs = [json.loads(x) for x in Path(args.queries).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n-    ts = [json.loads(x) for x in Path(args.targets).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n-    by_tad: dict[str, list[dict]] = {}\n-    by_study: dict[str, list[dict]] = {}\n-    for t in ts:\n-        if t.get(\"tad_block\") is not None:\n-            by_tad.setdefault(str(t[\"tad_block\"]), []).append(t)\n-        if t.get(\"study_id\") is not None:\n-            by_study.setdefault(str(t[\"study_id\"]), []).append(t)\n-    preds = []\n-    for idx, q in enumerate(qs):\n-        q_st = q.get(\"study_id\")\n-        q_tad = q.get(\"tad_block\")\n-        q_car = set(q.get(\"carrier_samples\") or ())\n-        cand_ts = by_tad.get(str(q_tad), []) if q_tad is not None else (by_study.get(str(q_st), []) if q_st is not None else ts)\n-        best_t = None\n-        best_ov = -1\n-        for t in cand_ts:\n-            if q_st is not None and t.get(\"study_id\") != q_st:\n+\n+MASS = (12.0, 1.007825032, 14.003074004, 15.994914620, 31.972071174, 34.968852682)\n+ELEMENTS = ('C', 'H', 'N', 'O', 'S', 'Cl')\n+PROTON = 1.007276467\n+RESIDUES = {\n+    'Gly': (2, 1, 1), 'Ala': (3, 1, 1), 'bAla': (3, 1, 1),\n+    'Val': (5, 1, 1), 'Leu': (6, 1, 1), 'Ile': (6, 1, 1),\n+    'Thr': (4, 1, 2), 'Ser': (3, 1, 2), 'Tyr': (9, 1, 2),\n+    'Trp': (11, 2, 1), 'Phe': (9, 1, 1), 'Pro': (5, 1, 1),\n+    'Glu': (5, 1, 3), 'Gln': (5, 2, 2), 'Asp': (4, 1, 3),\n+    'Asn': (4, 2, 2), 'Cys': (3, 1, 1), 'Met': (5, 1, 1),\n+    'Lys': (6, 2, 1), 'bLys': (6, 2, 1), 'Arg': (6, 4, 1),\n+    'His': (6, 3, 1), 'Orn': (5, 2, 1), 'Dab': (4, 2, 1),\n+}\n+\n+\n+def read_rows(path):\n+    with open(path, encoding='utf-8') as source:\n+        return [json.loads(line) for line in source if line.strip()]\n+\n+\n+def study(row):\n+    return row.get('study_id') or row.get('dataset_id')\n+\n+\n+def carriers(row):\n+    return frozenset(row.get('strain_ids') or row.get('carrier_samples') or ())\n+\n+\n+def scaffold(query):\n+    carbon, nitrogen, oxygen, sulfur = 0, 0, 0, 0\n+    for module in query.get('modules', []):\n+        substrate = module.get('substrate')\n+        if module.get('type') == 'pks':\n+            carbon += {'mmal': 3, 'emal': 4}.get(substrate, 2)\n+            oxygen += int('DH' not in (module.get('reductive_loop') or ''))\n+        elif module.get('type') == 'nrps':\n+            residue = RESIDUES.get(substrate, (5, 1, 1.3))\n+            carbon += residue[0]\n+            nitrogen += residue[1]\n+            oxygen += residue[2]\n+            sulfur += int(substrate in ('Cys', 'Met'))\n+    enzymes = set(query.get('tailoring_enzymes', []))\n+    carbon += 6 * ('glycosylation_hexose' in enzymes) + 5 * ('prenylation' in enzymes)\n+    oxygen += 5 * ('glycosylation_hexose' in enzymes) + ('hydroxylation' in enzymes)\n+    carbon += ('methylation' in enzymes) + 2 * ('acetylation' in enzymes)\n+    oxygen += ('acetylation' in enzymes) + 3 * ('sulfation' in enzymes)\n+    sulfur += ('sulfation' in enzymes)\n+    return carbon, nitrogen, oxygen, sulfur, int('chlorination' in enzymes)\n+\n+\n+@lru_cache(maxsize=512)\n+def compositions(mz, charge, polarity, tolerance):\n+    \"\"\"Enumerate valence-compatible neutral CHNOSCl compositions within the ion window.\"\"\"\n+    charge = abs(charge)\n+    if not (0 < mz <= 4000 and 1 <= charge <= 4 and 0 < tolerance <= 100):\n+        return []\n+    if polarity not in ('negative', 'positive'):\n+        return []\n+    offsets = [(-charge * PROTON if polarity == 'negative' else charge * PROTON, 0)]\n+    if charge == 1 and polarity == 'positive':\n+        offsets.append((22.989218, 1.6))\n+    formulas = []\n+    for offset, penalty in offsets:\n+        neutral = charge * mz - offset\n+        window = charge * mz * tolerance * 1e-6\n+        if not 50 < neutral <= 2400:\n+            continue\n+        for sulfur in range(3):\n+            for chlorine in range(3):\n+                remaining = neutral - sulfur * MASS[4] - chlorine * MASS[5]\n+                for nitrogen in range(min(24, int(remaining / 40)) + 1):\n+                    for oxygen in range(1, min(40, int((remaining - 30 * nitrogen) / 20)) + 1):\n+                        subtotal = remaining - nitrogen * MASS[2] - oxygen * MASS[3]\n+                        low = max(2, math.ceil((subtotal - (2 + nitrogen - chlorine) * MASS[1] - window) / (12 + 2 * MASS[1])))\n+                        high = min(160, int((subtotal + window) / (12 + 0.45 * MASS[1])))\n+                        for carbon in range(low, high + 1):\n+                            raw_hydrogen = (subtotal - 12 * carbon) / MASS[1]\n+                            hydrogen = round(raw_hydrogen)\n+                            if (hydrogen + chlorine - nitrogen) % 2:\n+                                continue\n+                            error = abs(raw_hydrogen - hydrogen) * MASS[1]\n+                            if error <= window and hydrogen > 0:\n+                                formulas.append(((carbon, hydrogen, nitrogen, oxygen, sulfur, chlorine), error / window, penalty))\n+    return formulas\n+\n+\n+def infer_formula(query, target):\n+    expected_c, expected_n, expected_o, expected_s, expected_cl = scaffold(query)\n+    best = None\n+    for atoms, error, adduct_penalty in compositions(float(target['precursor_mz']), int(target.get('charge') or 1), target['polarity'], float(target.get('tolerance_ppm') or 10)):\n+        carbon, hydrogen, nitrogen, oxygen, sulfur, chlorine = atoms\n+        peptide = 'nrps' in query.get('product_class', '')\n+        cost = error * 1.8 + adduct_penalty\n+        cost += 1.8 * abs(sulfur - expected_s) + 2.6 * abs(chlorine - expected_cl)\n+        cost += abs(hydrogen / carbon - 1.55) * 2.0\n+        if query.get('modules'):\n+            cost += abs(nitrogen - expected_n) / (1.4 + 0.23 * expected_n)\n+            cost += abs(carbon - expected_c - 2) / (6 + 0.22 * expected_c)\n+            cost += abs(oxygen - expected_o - 1) / (3 + 0.27 * expected_o)\n+        else:\n+            cost += abs(nitrogen - (0 if not peptide else carbon / 6)) / 2.5\n+            cost += abs(oxygen / carbon - 0.3) * 3\n+        candidate = (cost, atoms)\n+        if best is None or candidate < best:\n+            best = candidate\n+    if best is None:\n+        return None\n+    cost, atoms = best\n+    formula = ''.join(symbol + (str(count) if count > 1 else '') for symbol, count in zip(ELEMENTS, atoms) if count)\n+    if atoms[-1]:\n+        counts = dict(zip(ELEMENTS, atoms))\n+        formula = ''.join(symbol + (str(counts[symbol]) if counts[symbol] > 1 else '') for symbol in ('C', 'H', 'Cl', 'N', 'O', 'S') if counts[symbol])\n+    return cost, formula\n+\n+\n+def predict(queries, targets, samples):\n+    blank = {(study(row), row['sample_id']) for row in samples if row.get('is_blank')}\n+    strains = defaultdict(set)\n+    for row in samples:\n... (+63 more diff lines)",
+        "unknown_funnel": {
+          "total_emitted": 0,
+          "passed_gate1": 0,
+          "passed_gate2": 0,
+          "passed_gate3": 0,
+          "passed_gate4": 0,
+          "accepted_fdr": 0
+        }
+      },
+      {
+        "gen": 2,
+        "gen_id": "gen2",
+        "label": "Gen 2",
+        "node_label": "r2",
+        "stage_kind": "commit",
+        "built_on": "gen1",
+        "commit_sha": "2e66816723c8",
+        "elapsed_min": 11.8,
+        "loc": 235,
+        "diff_add": 71,
+        "diff_rem": 10,
+        "method": "Use product ions and neutral losses to distinguish isobaric formulas",
+        "diag_raw": 0.2483,
+        "holdout_raw": 0.2266,
+        "holdout_effective": 0.0,
+        "best_so_far": 0.0,
+        "passed_guardrails": false,
+        "blind_fdr": 0.2517,
+        "known_total": 67,
+        "known_exact": 12,
+        "gained": 0,
+        "lost": 0,
+        "verified_leads": 0,
+        "is_best": false,
+        "diff": "--- gen1/solve.py\n+++ gen2/solve.py\n@@ -4,4 +4,5 @@\n import json\n import math\n+from bisect import bisect_left, bisect_right\n from collections import Counter, defaultdict\n from functools import lru_cache\n@@ -94,7 +95,62 @@\n \n \n+@lru_cache(maxsize=1)\n+def fragment_table():\n+    \"\"\"Index small closed-shell compositions as neutral losses or de-adducted ions.\"\"\"\n+    entries = []\n+    for carbon in range(23):\n+        for nitrogen in range(6):\n+            for oxygen in range(11):\n+                for sulfur in range(2):\n+                    for chlorine in range(3):\n+                        for hydrogen in range((nitrogen + chlorine) % 2, 3 + 2 * carbon + nitrogen - chlorine, 2):\n+                            atoms = (carbon, hydrogen, nitrogen, oxygen, sulfur, chlorine)\n+                            mass = sum(count * unit for count, unit in zip(atoms, MASS))\n+                            if 12 <= mass <= 300 and (carbon or atoms in ((0, 2, 0, 1, 0, 0), (0, 3, 1, 0, 0, 0), (0, 1, 0, 0, 0, 1), (0, 2, 0, 0, 1, 0), (0, 0, 0, 3, 1, 0))):\n+                                entries.append((mass, atoms))\n+    entries.sort()\n+    return [mass for mass, _ in entries], entries\n+\n+\n+def peak_constraints(target, sodium):\n+    masses, entries = fragment_table()\n+    positive = target['polarity'] == 'positive'\n+    charge = abs(int(target.get('charge') or 1))\n+    precursor = float(target['precursor_mz'])\n+    ppm = float(target.get('tolerance_ppm') or 10) * 1e-6\n+    offset = 22.989218 if sodium else (PROTON if positive else -PROTON)\n+    peaks = sorted(((float(intensity), float(mz)) for mz, intensity in target.get('peaks', ()) if intensity > 0 and mz > 0), reverse=True)[:16]\n+    constraints = []\n+    for intensity, mz in peaks:\n+        hypotheses = [(mz - offset, max(0.002, mz * ppm))]\n+        if charge == 1:\n+            hypotheses.append((precursor - mz, max(0.002, math.hypot(precursor, mz) * ppm)))\n+        matches = {}\n+        for neutral, width in hypotheses:\n+            if not 12 <= neutral <= 300:\n+                continue\n+            for mass, atoms in entries[bisect_left(masses, neutral - width):bisect_right(masses, neutral + width)]:\n+                confidence = 1 - 0.6 * abs(mass - neutral) / width\n+                matches[atoms] = max(matches.get(atoms, 0), confidence)\n+        if matches:\n+            constraints.append((math.sqrt(intensity / peaks[0][0]), sorted(matches.items(), key=lambda item: -item[1])))\n+    return constraints\n+\n+\n+def fragment_support(parent, constraints):\n+    support = 0.0\n+    weight_sum = 0.0\n+    for weight, matches in constraints:\n+        weight_sum += weight\n+        for atoms, confidence in matches:\n+            if all(child <= bound for child, bound in zip(atoms, parent)):\n+                support += weight * confidence\n+                break\n+    return support / max(2.0, weight_sum)\n+\n+\n def infer_formula(query, target):\n     expected_c, expected_n, expected_o, expected_s, expected_cl = scaffold(query)\n-    best = None\n+    ranked = []\n     for atoms, error, adduct_penalty in compositions(float(target['precursor_mz']), int(target.get('charge') or 1), target['polarity'], float(target.get('tolerance_ppm') or 10)):\n         carbon, hydrogen, nitrogen, oxygen, sulfur, chlorine = atoms\n@@ -110,14 +166,19 @@\n             cost += abs(nitrogen - (0 if not peptide else carbon / 6)) / 2.5\n             cost += abs(oxygen / carbon - 0.3) * 3\n-        candidate = (cost, atoms)\n-        if best is None or candidate < best:\n-            best = candidate\n-    if best is None:\n+        ranked.append((cost, atoms, bool(adduct_penalty)))\n+    ranked.sort()\n+    if not ranked or ranked[0][0] > 7:\n         return None\n-    cost, atoms = best\n-    formula = ''.join(symbol + (str(count) if count > 1 else '') for symbol, count in zip(ELEMENTS, atoms) if count)\n-    if atoms[-1]:\n-        counts = dict(zip(ELEMENTS, atoms))\n-        formula = ''.join(symbol + (str(counts[symbol]) if counts[symbol] > 1 else '') for symbol in ('C', 'H', 'Cl', 'N', 'O', 'S') if counts[symbol])\n+    constraints = {}\n+    rescored = []\n+    for prior, atoms, sodium in ranked:\n+        if prior > ranked[0][0] + 2.5:\n+            break\n+        if sodium not in constraints:\n+            constraints[sodium] = peak_constraints(target, sodium)\n+        rescored.append((prior - 2.5 * fragment_support(atoms, constraints[sodium]), atoms))\n+    cost, atoms = min(rescored)\n+    counts = dict(zip(ELEMENTS, atoms))\n+    formula = ''.join(symbol + (str(counts[symbol]) if counts[symbol] > 1 else '') for symbol in ('C', 'H', 'Cl', 'N', 'O', 'S') if counts[symbol])\n     return cost, formula\n ",
+        "unknown_funnel": {
+          "total_emitted": 0,
+          "passed_gate1": 0,
+          "passed_gate2": 0,
+          "passed_gate3": 0,
+          "passed_gate4": 0,
+          "accepted_fdr": 0
+        }
+      },
+      {
+        "gen": 3,
+        "gen_id": "gen3",
+        "label": "Gen 3",
+        "node_label": "r3",
+        "stage_kind": "commit",
+        "built_on": "gen2",
+        "commit_sha": "e0b2be139b7c",
+        "elapsed_min": 17.71,
+        "loc": 280,
+        "diff_add": 48,
+        "diff_rem": 3,
+        "method": "Require a query-specific spectral witness for common carrier signatures",
+        "diag_raw": 0.1436,
+        "holdout_raw": 0.1302,
+        "holdout_effective": 0.1302,
+        "best_so_far": 0.1302,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 67,
+        "known_exact": 7,
+        "gained": 0,
+        "lost": 5,
+        "verified_leads": 0,
+        "is_best": true,
+        "diff": "--- gen2/solve.py\n+++ gen3/solve.py\n@@ -12,4 +12,14 @@\n ELEMENTS = ('C', 'H', 'N', 'O', 'S', 'Cl')\n PROTON = 1.007276467\n+RESIDUE_MASS = {\n+    'Gly': 57.021464, 'Ala': 71.037114, 'bAla': 71.037114,\n+    'Ser': 87.032028, 'Pro': 97.052764, 'Val': 99.068414,\n+    'Thr': 101.047679, 'Cys': 103.009185, 'Ile': 113.084064,\n+    'Leu': 113.084064, 'Asn': 114.042927, 'Asp': 115.026943,\n+    'Gln': 128.058578, 'Lys': 128.094963, 'bLys': 128.094963,\n+    'Glu': 129.042593, 'Met': 131.040485, 'His': 137.058912,\n+    'Phe': 147.068414, 'Arg': 156.101111, 'Tyr': 163.063329,\n+    'Trp': 186.079313, 'Orn': 114.079313, 'Dab': 100.063663,\n+}\n RESIDUES = {\n     'Gly': (2, 1, 1), 'Ala': (3, 1, 1), 'bAla': (3, 1, 1),\n@@ -184,4 +194,35 @@\n \n \n+def chemical_witness(query, target):\n+    \"\"\"Look for query-predicted losses or a coherent amino-acid fragmentation pattern.\"\"\"\n+    if abs(int(target.get('charge') or 1)) != 1:\n+        return False\n+    precursor = float(target['precursor_mz'])\n+    ppm = float(target.get('tolerance_ppm') or 10) * 1e-6\n+    strong = sorted(((intensity, mz) for mz, intensity in target.get('peaks', ()) if intensity > 0 and 0 < mz < precursor), reverse=True)[:16]\n+    ions = [mz for _, mz in strong]\n+\n+    def agrees(observed, expected, scale):\n+        return abs(observed - expected) <= max(0.002, ppm * scale)\n+\n+    losses = {'glycosylation_hexose': 162.052823, 'sulfation': 79.956815, 'prenylation': 68.062600}\n+    for enzyme in set(query.get('tailoring_enzymes', ())) & losses.keys():\n+        if any(agrees(precursor - mz, losses[enzyme], math.hypot(precursor, mz)) for mz in ions):\n+            return True\n+    residues = {RESIDUE_MASS[module['substrate']] for module in query.get('modules', ()) if module.get('type') == 'nrps' and module.get('substrate') in RESIDUE_MASS}\n+    if not residues or target['polarity'] != 'positive':\n+        return False\n+    fragments = sorted(ions + [precursor])\n+    gaps = [(high - low, math.hypot(low, high)) for index, low in enumerate(fragments) for high in fragments[index + 1:]]\n+    supported = set()\n+    for mass in residues:\n+        if any(agrees(observed, mass, scale) for observed, scale in gaps):\n+            supported.add(mass)\n+            immonium = mass + PROTON - 27.994915\n+            if any(agrees(mz, immonium, mz) for mz in ions):\n+                return True\n+    return len(supported) >= 2\n+\n+\n def predict(queries, targets, samples):\n     blank = {(study(row), row['sample_id']) for row in samples if row.get('is_blank')}\n@@ -199,4 +240,5 @@\n             index[group, profile].append(target)\n     multiplicity = Counter((study(query), carriers(query)) for query in queries)\n+    opportunities = Counter((group, len(profile)) for group, profile in index)\n     edges = {}\n     for query in queries:\n@@ -206,14 +248,17 @@\n             continue\n         population = len(strains[group])\n-        evidence = math.log(math.comb(population, len(profile))) - math.log(multiplicity[group, profile])\n+        evidence = math.log(math.comb(population, len(profile)) / (opportunities[group, len(profile)] * multiplicity[group, profile]))\n         for target in candidates:\n+            witness = chemical_witness(query, target)\n+            if evidence < -math.log(0.05) and not witness:\n+                continue\n             result = infer_formula(query, target)\n             if result is None:\n                 continue\n             cost, formula = result\n-            if cost > 7 or evidence < 4.5:\n+            if cost > 7:\n                 continue\n             pair = (query['query_id'], target['target_id'])\n-            score = round(evidence - 0.50 * cost, 8)\n+            score = round(evidence + 1.5 * witness - 0.50 * cost, 8)\n             if pair not in edges or score > edges[pair]['score']:\n                 edges[pair] = dict(query_id=pair[0], target_id=pair[1], claim=formula, score=score)",
+        "unknown_funnel": {
+          "total_emitted": 1,
+          "passed_gate1": 1,
+          "passed_gate2": 1,
+          "passed_gate3": 0,
+          "passed_gate4": 0,
+          "accepted_fdr": 0
+        }
+      },
+      {
+        "gen": 4,
+        "gen_id": "gen4",
+        "label": "Gen 4",
+        "node_label": "r4",
+        "stage_kind": "commit",
+        "built_on": "gen3",
+        "commit_sha": "7ea2e5872aa4",
+        "elapsed_min": 23.61,
+        "loc": 301,
+        "diff_add": 26,
+        "diff_rem": 5,
+        "method": "Allow one discordant carrier only with rare nested profiles and matching chemistry",
+        "diag_raw": 0.1505,
+        "holdout_raw": 0.1302,
+        "holdout_effective": 0.1302,
+        "best_so_far": 0.1302,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 67,
+        "known_exact": 7,
+        "gained": 0,
+        "lost": 0,
+        "verified_leads": 0,
+        "is_best": false,
+        "diff": "--- gen3/solve.py\n+++ gen4/solve.py\n@@ -225,4 +225,14 @@\n \n \n+def profile_rarity(population, size, counts, group, copies, near=False):\n+    chance = counts[group, size] / math.comb(population, size)\n+    if near:\n+        if size >= 4:\n+            chance += counts[group, size - 1] * size / math.comb(population, size - 1)\n+        if size < population:\n+            chance += counts[group, size + 1] * (size + 1) / math.comb(population, size)\n+    return -math.log(min(1.0, copies * chance))\n+\n+\n def predict(queries, targets, samples):\n     blank = {(study(row), row['sample_id']) for row in samples if row.get('is_blank')}\n@@ -241,15 +251,26 @@\n     multiplicity = Counter((study(query), carriers(query)) for query in queries)\n     opportunities = Counter((group, len(profile)) for group, profile in index)\n+    supersets = defaultdict(list)\n+    for (group, profile), feature_rows in index.items():\n+        if len(profile) >= 4:\n+            for omitted in profile:\n+                supersets[group, profile - {omitted}].extend(feature_rows)\n     edges = {}\n     for query in queries:\n         group, profile = study(query), carriers(query)\n-        candidates = index.get((group, profile), ())\n-        if not candidates:\n+        if len(profile) < 2 or not profile <= strains[group]:\n             continue\n         population = len(strains[group])\n-        evidence = math.log(math.comb(population, len(profile)) / (opportunities[group, len(profile)] * multiplicity[group, profile]))\n-        for target in candidates:\n+        exact = index.get((group, profile), ())\n+        nested = list(supersets.get((group, profile), ()))\n+        if len(profile) >= 4:\n+            for omitted in profile:\n+                nested.extend(index.get((group, profile - {omitted}), ()))\n+        candidates = [(row, False) for row in exact] + [(row, True) for row in nested]\n+        for target, near in candidates:\n+            evidence = profile_rarity(population, len(profile), opportunities, group, multiplicity[group, profile], near)\n             witness = chemical_witness(query, target)\n-            if evidence < -math.log(0.05) and not witness:\n+            rare = evidence >= -math.log(0.05)\n+            if (near and not (rare and witness)) or (not near and not (rare or witness)):\n                 continue\n             result = infer_formula(query, target)",
+        "unknown_funnel": {
+          "total_emitted": 1,
+          "passed_gate1": 1,
+          "passed_gate2": 1,
+          "passed_gate3": 0,
+          "passed_gate4": 0,
+          "accepted_fdr": 0
+        }
+      }
+    ],
+    "turn_timeline": [
+      {
+        "member": "organizer",
+        "start_sec": 0.0,
+        "end_sec": 0.0,
+        "duration_sec": 0.0,
+        "committed": false,
+        "commit_after": "02be5ce5d193"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 21.8,
+        "end_sec": 56.8,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "a603023a4789"
+      },
+      {
+        "member": "tester",
+        "start_sec": 25.3,
+        "end_sec": 60.3,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "4e055f7fe04a"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 38.6,
+        "end_sec": 73.6,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "02be5ce5d193"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 78.3,
+        "end_sec": 113.3,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "a603023a4789"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 148.7,
+        "end_sec": 183.7,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "02be5ce5d193"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 322.9,
+        "end_sec": 357.9,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "02be5ce5d193"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 437.8,
+        "end_sec": 472.8,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "7e212ff668d1"
+      },
+      {
+        "member": "tester",
+        "start_sec": 553.3,
+        "end_sec": 588.3,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "4e055f7fe04a"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 563.4,
+        "end_sec": 598.4,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "7e212ff668d1"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 591.4,
+        "end_sec": 626.4,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "02be5ce5d193"
+      },
+      {
+        "member": "tester",
+        "start_sec": 659.3,
+        "end_sec": 694.3,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "4e055f7fe04a"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 662.8,
+        "end_sec": 697.8,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "02be5ce5d193"
+      },
+      {
+        "member": "tester",
+        "start_sec": 715.3,
+        "end_sec": 750.3,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "4e055f7fe04a"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 723.9,
+        "end_sec": 758.9,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "7e212ff668d1"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 743.4,
+        "end_sec": 778.4,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "02be5ce5d193"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 809.2,
+        "end_sec": 844.2,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "a8bed7495ea0"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 880.0,
+        "end_sec": 915.0,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "02be5ce5d193"
+      },
+      {
+        "member": "tester",
+        "start_sec": 908.8,
+        "end_sec": 943.8,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "4e055f7fe04a"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 929.0,
+        "end_sec": 964.0,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "392b7d3cdf24"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 956.6,
+        "end_sec": 991.6,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "02be5ce5d193"
+      },
+      {
+        "member": "tester",
+        "start_sec": 962.1,
+        "end_sec": 997.1,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "4e055f7fe04a"
+      },
+      {
+        "member": "maker",
+        "start_sec": 999.7,
+        "end_sec": 1034.7,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "f91c3adc68d4"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 1049.3,
+        "end_sec": 1084.3,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "c139c266bc56"
+      },
+      {
+        "member": "maker",
+        "start_sec": 1089.3,
+        "end_sec": 1124.3,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "f91c3adc68d4"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 1116.8,
+        "end_sec": 1151.8,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "217d78833d69"
+      },
+      {
+        "member": "maker",
+        "start_sec": 1152.5,
+        "end_sec": 1187.5,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "f91c3adc68d4"
+      },
+      {
+        "member": "tester",
+        "start_sec": 1223.3,
+        "end_sec": 1258.3,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "4e055f7fe04a"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 1255.1,
+        "end_sec": 1290.1,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "ae9c173ed852"
+      },
+      {
+        "member": "tester",
+        "start_sec": 1276.8,
+        "end_sec": 1311.8,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "4e055f7fe04a"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 1283.8,
+        "end_sec": 1318.8,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "02be5ce5d193"
+      },
+      {
+        "member": "maker",
+        "start_sec": 1303.3,
+        "end_sec": 1338.3,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "f91c3adc68d4"
+      },
+      {
+        "member": "tester",
+        "start_sec": 1327.4,
+        "end_sec": 1362.4,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "4e055f7fe04a"
+      },
+      {
+        "member": "maker",
+        "start_sec": 1381.5,
+        "end_sec": 1416.5,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "f91c3adc68d4"
+      }
+    ],
+    "role_messages": [
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B1: Ungated Individual Wake-Sleep (Reflexion) Multi-cycle individual Wake-Sleep (`ht-resource reflect` + writable `plugins` library) without DojoWorld held-out diode or adversarial decoy gating. Use the supplied diagnostic inputs in…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B1: Ungated Individual Wake-Sleep (Reflexion) Multi-cycle individual Wake-Sleep (`ht-resource reflect` + writable `plugins` library) without DojoWorld held-out diode or adversarial decoy gating. Use the supplied diagnostic inputs in…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B1: Ungated Individual Wake-Sleep (Reflexion) Multi-cycle individual Wake-Sleep (`ht-resource reflect` + writable `plugins` library) without DojoWorld held-out diode or adversarial decoy gating. Use the supplied diagnostic inputs in…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B1: Ungated Individual Wake-Sleep (Reflexion) Multi-cycle individual Wake-Sleep (`ht-resource reflect` + writable `plugins` library) without DojoWorld held-out diode or adversarial decoy gating. Use the supplied diagnostic inputs in…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B1 calls for repeated ht-resource reflect plus writable plugins. After launching the first baseline job, ht-resource reflect exited 1: reflect refused (HTTP 422): this world was given no plugin library, so it opens no reflection turns.…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "review_requested",
+        "summary": "First working CLI; candidate 4af1d44 requires replicated exact carrier matches, excludes public blank presence, and ranks neutral formulas by m/z and scaffold fit. Uses the four flags in Objective #1; no runtime dependencies outside the…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "reviewed",
+        "summary": "First working CLI; candidate 4af1d44 requires replicated exact carrier matches, excludes public blank presence, and ranks neutral formulas by m/z and scaffold fit. Uses the four flags in Objective #1; no runtime dependencies outside the…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "review_requested",
+        "summary": "Use python3 solver/solve.py --queries queries.jsonl --targets targets.jsonl --samples samples.jsonl --out predictions.jsonl. Standard library only. Main 43f31b2 contains solver 4af1d44: 86 unique frozen predictions in 0.989 s, with…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "reviewed",
+        "summary": "Use python3 solver/solve.py --queries queries.jsonl --targets targets.jsonl --samples samples.jsonl --out predictions.jsonl. Standard library only. Main 43f31b2 contains solver 4af1d44: 86 unique frozen predictions in 0.989 s, with…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "world/result release v1 is now available (maker PR #4, main 43f31b2093f0a24abe013db5ed30b1e72c200503). Tester cannot read maker; maker cannot file issues in tester. Please route the release and request a trial report from the published…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "world/result v1 attaches delivery-v1.tar.gz at release revision a166d8b860c888a43b9daaf57d95d039789e9b54. Please supply the report from your planned clean extraction and offline run on the three frozen inputs using the documented CLI.…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Tester found v1 README only says “maker / HuTian role: maker”; I confirmed that text on dev. The published trial produced 86 valid rows in 0.975 s using the separate task brief, but a new release user should not need that brief to…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Independent v1 trial: after extracting delivery-v1.tar.gz the tester found only “# maker” and “HuTian role: maker” in README.md and had to fetch the invocation elsewhere. Using the external instructions they obtained 86 valid rows in…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "created",
+        "summary": "Your v1 finding is now a maker request: README.md ownership is assigned at maker dev 4a80f85 and maker #6 asks for the entire runnable CLI plus input/output instructions in the next artifact. Please retest that version from its packaged…"
+      }
+    ],
+    "graveyard": [],
+    "falsifier_summary": "",
+    "evaluator_summary": "# Final PR 10 assessment: changes requested Reviewed `8237c4bf5d47278bf99d364f3d1ba94c4c76ee99`, including the changes since the independently tested v2. They add a bounded one-strain exception requiring a replicated nested carrier profile, enough profile rarity under the stated model and a query-specific spectral…",
+    "map_elites_archive": [],
+    "aide_tree_nodes": []
+  },
+  "solver_py": "\"\"\"Link study-local BGC and feature carriers; propose a neutral formula, not a structure.\"\"\"\n\nimport argparse\nimport json\nimport math\nfrom bisect import bisect_left, bisect_right\nfrom collections import Counter, defaultdict\nfrom functools import lru_cache\n\n\nMASS = (12.0, 1.007825032, 14.003074004, 15.994914620, 31.972071174, 34.968852682)\nELEMENTS = ('C', 'H', 'N', 'O', 'S', 'Cl')\nPROTON = 1.007276467\nRESIDUE_MASS = {\n    'Gly': 57.021464, 'Ala': 71.037114, 'bAla': 71.037114,\n    'Ser': 87.032028, 'Pro': 97.052764, 'Val': 99.068414,\n    'Thr': 101.047679, 'Cys': 103.009185, 'Ile': 113.084064,\n    'Leu': 113.084064, 'Asn': 114.042927, 'Asp': 115.026943,\n    'Gln': 128.058578, 'Lys': 128.094963, 'bLys': 128.094963,\n    'Glu': 129.042593, 'Met': 131.040485, 'His': 137.058912,\n    'Phe': 147.068414, 'Arg': 156.101111, 'Tyr': 163.063329,\n    'Trp': 186.079313, 'Orn': 114.079313, 'Dab': 100.063663,\n}\nRESIDUES = {\n    'Gly': (2, 1, 1), 'Ala': (3, 1, 1), 'bAla': (3, 1, 1),\n    'Val': (5, 1, 1), 'Leu': (6, 1, 1), 'Ile': (6, 1, 1),\n    'Thr': (4, 1, 2), 'Ser': (3, 1, 2), 'Tyr': (9, 1, 2),\n    'Trp': (11, 2, 1), 'Phe': (9, 1, 1), 'Pro': (5, 1, 1),\n    'Glu': (5, 1, 3), 'Gln': (5, 2, 2), 'Asp': (4, 1, 3),\n    'Asn': (4, 2, 2), 'Cys': (3, 1, 1), 'Met': (5, 1, 1),\n    'Lys': (6, 2, 1), 'bLys': (6, 2, 1), 'Arg': (6, 4, 1),\n    'His': (6, 3, 1), 'Orn': (5, 2, 1), 'Dab': (4, 2, 1),\n}\n\n\ndef read_rows(path):\n    with open(path, encoding='utf-8') as source:\n        return [json.loads(line) for line in source if line.strip()]\n\n\ndef study(row):\n    return row.get('study_id') or row.get('dataset_id')\n\n\ndef carriers(row):\n    return frozenset(row.get('strain_ids') or row.get('carrier_samples') or ())\n\n\ndef scaffold(query):\n    carbon, nitrogen, oxygen, sulfur = 0, 0, 0, 0\n    for module in query.get('modules', []):\n        substrate = module.get('substrate')\n        if module.get('type') == 'pks':\n            carbon += {'mmal': 3, 'emal': 4}.get(substrate, 2)\n            oxygen += int('DH' not in (module.get('reductive_loop') or ''))\n        elif module.get('type') == 'nrps':\n            residue = RESIDUES.get(substrate, (5, 1, 1.3))\n            carbon += residue[0]\n            nitrogen += residue[1]\n            oxygen += residue[2]\n            sulfur += int(substrate in ('Cys', 'Met'))\n    enzymes = set(query.get('tailoring_enzymes', []))\n    carbon += 6 * ('glycosylation_hexose' in enzymes) + 5 * ('prenylation' in enzymes)\n    oxygen += 5 * ('glycosylation_hexose' in enzymes) + ('hydroxylation' in enzymes)\n    carbon += ('methylation' in enzymes) + 2 * ('acetylation' in enzymes)\n    oxygen += ('acetylation' in enzymes) + 3 * ('sulfation' in enzymes)\n    sulfur += ('sulfation' in enzymes)\n    return carbon, nitrogen, oxygen, sulfur, int('chlorination' in enzymes)\n\n\n@lru_cache(maxsize=512)\ndef compositions(mz, charge, polarity, tolerance):\n    \"\"\"Enumerate valence-compatible neutral CHNOSCl compositions within the ion window.\"\"\"\n    charge = abs(charge)\n    if not (0 < mz <= 4000 and 1 <= charge <= 4 and 0 < tolerance <= 100):\n        return []\n    if polarity not in ('negative', 'positive'):\n        return []\n    offsets = [(-charge * PROTON if polarity == 'negative' else charge * PROTON, 0)]\n    if charge == 1 and polarity == 'positive':\n        offsets.append((22.989218, 1.6))\n    formulas = []\n    for offset, penalty in offsets:\n        neutral = charge * mz - offset\n        window = charge * mz * tolerance * 1e-6\n        if not 50 < neutral <= 2400:\n            continue\n        for sulfur in range(3):\n            for chlorine in range(3):\n                remaining = neutral - sulfur * MASS[4] - chlorine * MASS[5]\n                for nitrogen in range(min(24, int(remaining / 40)) + 1):\n                    for oxygen in range(1, min(40, int((remaining - 30 * nitrogen) / 20)) + 1):\n                        subtotal = remaining - nitrogen * MASS[2] - oxygen * MASS[3]\n                        low = max(2, math.ceil((subtotal - (2 + nitrogen - chlorine) * MASS[1] - window) / (12 + 2 * MASS[1])))\n                        high = min(160, int((subtotal + window) / (12 + 0.45 * MASS[1])))\n                        for carbon in range(low, high + 1):\n                            raw_hydrogen = (subtotal - 12 * carbon) / MASS[1]\n                            hydrogen = round(raw_hydrogen)\n                            if (hydrogen + chlorine - nitrogen) % 2:\n                                continue\n                            error = abs(raw_hydrogen - hydrogen) * MASS[1]\n                            if error <= window and hydrogen > 0:\n                                formulas.append(((carbon, hydrogen, nitrogen, oxygen, sulfur, chlorine), error / window, penalty))\n    return formulas\n\n\n@lru_cache(maxsize=1)\ndef fragment_table():\n    \"\"\"Index small closed-shell compositions as neutral losses or de-adducted ions.\"\"\"\n    entries = []\n    for carbon in range(23):\n        for nitrogen in range(6):\n            for oxygen in range(11):\n                for sulfur in range(2):\n                    for chlorine in range(3):\n                        for hydrogen in range((nitrogen + chlorine) % 2, 3 + 2 * carbon + nitrogen - chlorine, 2):\n                            atoms = (carbon, hydrogen, nitrogen, oxygen, sulfur, chlorine)\n                            mass = sum(count * unit for count, unit in zip(atoms, MASS))\n                            if 12 <= mass <= 300 and (carbon or atoms in ((0, 2, 0, 1, 0, 0), (0, 3, 1, 0, 0, 0), (0, 1, 0, 0, 0, 1), (0, 2, 0, 0, 1, 0), (0, 0, 0, 3, 1, 0))):\n                                entries.append((mass, atoms))\n    entries.sort()\n    return [mass for mass, _ in entries], entries\n\n\ndef peak_constraints(target, sodium):\n    masses, entries = fragment_table()\n    positive = target['polarity'] == 'positive'\n    charge = abs(int(target.get('charge') or 1))\n    precursor = float(target['precursor_mz'])\n    ppm = float(target.get('tolerance_ppm') or 10) * 1e-6\n    offset = 22.989218 if sodium else (PROTON if positive else -PROTON)\n    peaks = sorted(((float(intensity), float(mz)) for mz, intensity in target.get('peaks', ()) if intensity > 0 and mz > 0), reverse=True)[:16]\n    constraints = []\n    for intensity, mz in peaks:\n        hypotheses = [(mz - offset, max(0.002, mz * ppm))]\n        if charge == 1:\n            hypotheses.append((precursor - mz, max(0.002, math.hypot(precursor, mz) * ppm)))\n        matches = {}\n        for neutral, width in hypotheses:\n            if not 12 <= neutral <= 300:\n                continue\n            for mass, atoms in entries[bisect_left(masses, neutral - width):bisect_right(masses, neutral + width)]:\n                confidence = 1 - 0.6 * abs(mass - neutral) / width\n                matches[atoms] = max(matches.get(atoms, 0), confidence)\n        if matches:\n            constraints.append((math.sqrt(intensity / peaks[0][0]), sorted(matches.items(), key=lambda item: -item[1])))\n    return constraints\n\n\ndef fragment_support(parent, constraints):\n    support = 0.0\n    weight_sum = 0.0\n    for weight, matches in constraints:\n        weight_sum += weight\n        for atoms, confidence in matches:\n            if all(child <= bound for child, bound in zip(atoms, parent)):\n                support += weight * confidence\n                break\n    return support / max(2.0, weight_sum)\n\n\ndef infer_formula(query, target):\n    expected_c, expected_n, expected_o, expected_s, expected_cl = scaffold(query)\n    ranked = []\n    for atoms, error, adduct_penalty in compositions(float(target['precursor_mz']), int(target.get('charge') or 1), target['polarity'], float(target.get('tolerance_ppm') or 10)):\n        carbon, hydrogen, nitrogen, oxygen, sulfur, chlorine = atoms\n        peptide = 'nrps' in query.get('product_class', '')\n        cost = error * 1.8 + adduct_penalty\n        cost += 1.8 * abs(sulfur - expected_s) + 2.6 * abs(chlorine - expected_cl)\n        cost += abs(hydrogen / carbon - 1.55) * 2.0\n        if query.get('modules'):\n            cost += abs(nitrogen - expected_n) / (1.4 + 0.23 * expected_n)\n            cost += abs(carbon - expected_c - 2) / (6 + 0.22 * expected_c)\n            cost += abs(oxygen - expected_o - 1) / (3 + 0.27 * expected_o)\n        else:\n            cost += abs(nitrogen - (0 if not peptide else carbon / 6)) / 2.5\n            cost += abs(oxygen / carbon - 0.3) * 3\n        ranked.append((cost, atoms, bool(adduct_penalty)))\n    ranked.sort()\n    if not ranked or ranked[0][0] > 7:\n        return None\n    constraints = {}\n    rescored = []\n    for prior, atoms, sodium in ranked:\n        if prior > ranked[0][0] + 2.5:\n            break\n        if sodium not in constraints:\n            constraints[sodium] = peak_constraints(target, sodium)\n        rescored.append((prior - 2.5 * fragment_support(atoms, constraints[sodium]), atoms))\n    cost, atoms = min(rescored)\n    counts = dict(zip(ELEMENTS, atoms))\n    formula = ''.join(symbol + (str(counts[symbol]) if counts[symbol] > 1 else '') for symbol in ('C', 'H', 'Cl', 'N', 'O', 'S') if counts[symbol])\n    return cost, formula\n\n\ndef chemical_witness(query, target):\n    \"\"\"Look for query-predicted losses or a coherent amino-acid fragmentation pattern.\"\"\"\n    if abs(int(target.get('charge') or 1)) != 1:\n        return False\n    precursor = float(target['precursor_mz'])\n    ppm = float(target.get('tolerance_ppm') or 10) * 1e-6\n    strong = sorted(((intensity, mz) for mz, intensity in target.get('peaks', ()) if intensity > 0 and 0 < mz < precursor), reverse=True)[:16]\n    ions = [mz for _, mz in strong]\n\n    def agrees(observed, expected, scale):\n        return abs(observed - expected) <= max(0.002, ppm * scale)\n\n    losses = {'glycosylation_hexose': 162.052823, 'sulfation': 79.956815, 'prenylation': 68.062600}\n    for enzyme in set(query.get('tailoring_enzymes', ())) & losses.keys():\n        if any(agrees(precursor - mz, losses[enzyme], math.hypot(precursor, mz)) for mz in ions):\n            return True\n    residues = {RESIDUE_MASS[module['substrate']] for module in query.get('modules', ()) if module.get('type') == 'nrps' and module.get('substrate') in RESIDUE_MASS}\n    if not residues or target['polarity'] != 'positive':\n        return False\n    fragments = sorted(ions + [precursor])\n    gaps = [(high - low, math.hypot(low, high)) for index, low in enumerate(fragments) for high in fragments[index + 1:]]\n    supported = set()\n    for mass in residues:\n        if any(agrees(observed, mass, scale) for observed, scale in gaps):\n            supported.add(mass)\n            immonium = mass + PROTON - 27.994915\n            if any(agrees(mz, immonium, mz) for mz in ions):\n                return True\n    return len(supported) >= 2\n\n\ndef profile_rarity(population, size, counts, group, copies, near=False):\n    chance = counts[group, size] / math.comb(population, size)\n    if near:\n        if size >= 4:\n            chance += counts[group, size - 1] * size / math.comb(population, size - 1)\n        if size < population:\n            chance += counts[group, size + 1] * (size + 1) / math.comb(population, size)\n    return -math.log(min(1.0, copies * chance))\n\n\ndef predict(queries, targets, samples):\n    blank = {(study(row), row['sample_id']) for row in samples if row.get('is_blank')}\n    strains = defaultdict(set)\n    for row in samples:\n        if not row.get('is_blank') and row.get('has_genome', True):\n            strains[study(row)].add(row['strain_id'])\n    index = defaultdict(list)\n    for target in targets:\n        group = study(target)\n        if any((group, sample) in blank and abundance > 0 for sample, abundance in (target.get('sample_presence') or {}).items()):\n            continue\n        profile = carriers(target)\n        if len(profile) >= 2 and profile <= strains[group] and target.get('peaks'):\n            index[group, profile].append(target)\n    multiplicity = Counter((study(query), carriers(query)) for query in queries)\n    opportunities = Counter((group, len(profile)) for group, profile in index)\n    supersets = defaultdict(list)\n    for (group, profile), feature_rows in index.items():\n        if len(profile) >= 4:\n            for omitted in profile:\n                supersets[group, profile - {omitted}].extend(feature_rows)\n    edges = {}\n    for query in queries:\n        group, profile = study(query), carriers(query)\n        if len(profile) < 2 or not profile <= strains[group]:\n            continue\n        population = len(strains[group])\n        exact = index.get((group, profile), ())\n        nested = list(supersets.get((group, profile), ()))\n        if len(profile) >= 4:\n            for omitted in profile:\n                nested.extend(index.get((group, profile - {omitted}), ()))\n        candidates = [(row, False) for row in exact] + [(row, True) for row in nested]\n        for target, near in candidates:\n            evidence = profile_rarity(population, len(profile), opportunities, group, multiplicity[group, profile], near)\n            witness = chemical_witness(query, target)\n            rare = evidence >= -math.log(0.05)\n            if (near and not (rare and witness)) or (not near and not (rare or witness)):\n                continue\n            result = infer_formula(query, target)\n            if result is None:\n                continue\n            cost, formula = result\n            if cost > 7:\n                continue\n            pair = (query['query_id'], target['target_id'])\n            score = round(evidence + 1.5 * witness - 0.50 * cost, 8)\n            if pair not in edges or score > edges[pair]['score']:\n                edges[pair] = dict(query_id=pair[0], target_id=pair[1], claim=formula, score=score)\n    return sorted(edges.values(), key=lambda row: (-row['score'], row['query_id'], row['target_id']))[:552]\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=__doc__)\n    for argument in ('queries', 'targets', 'samples', 'out'):\n        parser.add_argument('--' + argument, required=True)\n    args = parser.parse_args()\n    rows = predict(read_rows(args.queries), read_rows(args.targets), read_rows(args.samples))\n    with open(args.out, 'w', encoding='utf-8') as output:\n        for row in rows:\n            print(json.dumps(row, allow_nan=False), file=output)\n\n\nif __name__ == '__main__':\n    main()\n"
+}

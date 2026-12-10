@@ -1,0 +1,388 @@
+{
+  "run_id": "paired__open_ptm__b3_tree_search_aide",
+  "world_id": "ht_b09a4c81a5db",
+  "world_url": "",
+  "category": "blind_paired_5arm",
+  "wave": 1,
+  "domain_id": "open_ptm",
+  "domain_code": "D6",
+  "domain_short_zh": "开放修饰蛋白组暗物质",
+  "domain_short_en": "Open-PTM",
+  "arm_id": "b3_tree_search_aide",
+  "arm_code": "B3",
+  "arm_short_zh": "B3 · 假设树搜索 (AIDE)",
+  "arm_short_en": "B3 · AIDE Tree Search",
+  "roles_count": 4,
+  "effective_score": 0.8667,
+  "raw_holdout_score": 0.8667,
+  "passed_guardrails": true,
+  "blind_fdr": 0.0,
+  "blank_rate": 0.0,
+  "verified_leads": 76,
+  "emitted_candidates": 116,
+  "turns": 20,
+  "model_seconds": 1173.3,
+  "solver_sha12": "2512fedc01e7",
+  "outcome": "passed",
+  "generations_count": 2,
+  "starter_effective": 0.0,
+  "solver_sha256": "2512fedc01e7d280455ec2f2c5892606d9a0b33c31079ee80a468b199c24b278",
+  "unknown_funnel": {
+    "total_emitted": 116,
+    "passed_gate1": 76,
+    "passed_gate2": 76,
+    "passed_gate3": 76,
+    "passed_gate4": 76,
+    "accepted_fdr": 76
+  },
+  "steps": [
+    {
+      "step": 1,
+      "role": "explorer",
+      "kind": "author",
+      "title_zh": "诊断集基线评测与误差分布剖析",
+      "title_en": "Diagnostic Baseline Profiling & Error Decomposition",
+      "turns": 7,
+      "model_seconds": 352.0,
+      "summary_zh": "诊断集基线评测与误差分布剖析（7 轮，352.0s 模型计算）。",
+      "summary_en": "Diagnostic Baseline Profiling & Error Decomposition (7 turns, 352.0s model compute)."
+    },
+    {
+      "step": 2,
+      "role": "improver",
+      "kind": "evolver",
+      "title_zh": "多轮候选代码演化与诊断分爬坡",
+      "title_en": "Multi-Round Code Iteration & Diagnostic Climb",
+      "turns": 10,
+      "model_seconds": 633.6,
+      "summary_zh": "多轮候选代码演化与诊断分爬坡（10 轮，633.6s 模型计算）。",
+      "summary_en": "Multi-Round Code Iteration & Diagnostic Climb (10 turns, 633.6s model compute)."
+    },
+    {
+      "step": 3,
+      "role": "selector",
+      "kind": "referee",
+      "title_zh": "提交最优诊断候选（有效分 0.8667，通过护栏）",
+      "title_en": "Commit Best Diagnostic Solver (effective 0.8667, guardrails clean)",
+      "turns": 3,
+      "model_seconds": 187.7,
+      "summary_zh": "提交最优诊断候选（有效分 0.8667，通过护栏）（3 轮，187.7s 模型计算）。",
+      "summary_en": "Commit Best Diagnostic Solver (effective 0.8667, guardrails clean) (3 turns, 187.7s model compute)."
+    }
+  ],
+  "evolution": {
+    "duration_min": 16.93,
+    "generations": [
+      {
+        "gen": 0,
+        "gen_id": "gen0",
+        "label": "Gen 0 (Starter)",
+        "node_label": "Gen 0",
+        "stage_kind": "starter",
+        "built_on": null,
+        "commit_sha": "starter00000",
+        "elapsed_min": 0.0,
+        "loc": 51,
+        "diff_add": 0,
+        "diff_rem": 0,
+        "method": "Supplied naive baseline solver (metadata / overlap heuristic without mechanistic gates)",
+        "diag_raw": 0.23,
+        "holdout_raw": 0.2267,
+        "holdout_effective": 0.0,
+        "best_so_far": 0.0,
+        "passed_guardrails": false,
+        "blind_fdr": 0.5,
+        "known_total": 75,
+        "known_exact": 0,
+        "gained": 0,
+        "lost": 0,
+        "verified_leads": 0,
+        "is_best": false,
+        "diff": "",
+        "unknown_funnel": {
+          "total_emitted": 130,
+          "passed_gate1": 130,
+          "passed_gate2": 130,
+          "passed_gate3": 0,
+          "passed_gate4": 0,
+          "accepted_fdr": 0
+        }
+      },
+      {
+        "gen": 1,
+        "gen_id": "gen1",
+        "label": "Gen 1",
+        "node_label": "r1",
+        "stage_kind": "commit",
+        "built_on": "gen0",
+        "commit_sha": "7d26af085086",
+        "elapsed_min": 11.45,
+        "loc": 208,
+        "diff_add": 205,
+        "diff_rem": 48,
+        "method": "Localize open mass increments with competing fragment ladders and blind run controls",
+        "diag_raw": 0.9867,
+        "holdout_raw": 0.8667,
+        "holdout_effective": 0.8667,
+        "best_so_far": 0.8667,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 75,
+        "known_exact": 65,
+        "gained": 65,
+        "lost": 0,
+        "verified_leads": 76,
+        "is_best": true,
+        "diff": "--- gen0/solve.py\n+++ gen1/solve.py\n@@ -1,51 +1,208 @@\n #!/usr/bin/env python3\n-from __future__ import annotations\n+\"\"\"Localize a single neutral mass increment against singly charged b/y fragments.\"\"\"\n import argparse\n import json\n-from pathlib import Path\n-\n-def main() -> int:\n-    ap = argparse.ArgumentParser()\n-    ap.add_argument(\"--queries\", required=True)\n-    ap.add_argument(\"--targets\", required=True)\n-    ap.add_argument(\"--samples\", required=False)\n-    ap.add_argument(\"--out\", required=True)\n-    args = ap.parse_args()\n-    qs = [json.loads(x) for x in Path(args.queries).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n-    ts = [json.loads(x) for x in Path(args.targets).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n-    by_tad: dict[str, list[dict]] = {}\n-    by_study: dict[str, list[dict]] = {}\n-    for t in ts:\n-        if t.get(\"tad_block\") is not None:\n-            by_tad.setdefault(str(t[\"tad_block\"]), []).append(t)\n-        if t.get(\"study_id\") is not None:\n-            by_study.setdefault(str(t[\"study_id\"]), []).append(t)\n-    preds = []\n-    for idx, q in enumerate(qs):\n-        q_st = q.get(\"study_id\")\n-        q_tad = q.get(\"tad_block\")\n-        q_car = set(q.get(\"carrier_samples\") or ())\n-        cand_ts = by_tad.get(str(q_tad), []) if q_tad is not None else (by_study.get(str(q_st), []) if q_st is not None else ts)\n-        best_t = None\n-        best_ov = -1\n-        for t in cand_ts:\n-            if q_st is not None and t.get(\"study_id\") != q_st:\n-                continue\n-            ov = len(q_car & set(t.get(\"carrier_samples\") or ())) if q_car else 1\n-            if ov > best_ov:\n-                best_ov = ov\n-                best_t = t\n-        if best_t is not None:\n-            preds.append({\n-                \"query_id\": q[\"query_id\"],\n-                \"target_id\": best_t[\"target_id\"],\n-                \"claim\": \"UNRESOLVED_STARTER_LINK\",\n-                \"secondary_claim\": \"starter_baseline\",\n-                \"score\": round(max(0.05, 0.50 - idx * 0.0005), 6),\n-            })\n-    preds.sort(key=lambda r: -r[\"score\"])\n-    Path(args.out).write_text(\"\\n\".join(json.dumps(r) for r in preds) + (\"\\n\" if preds else \"\"), encoding=\"utf-8\")\n-    return 0\n-\n-if __name__ == \"__main__\":\n-    raise SystemExit(main())\n+import math\n+from bisect import bisect_left, bisect_right\n+from collections import defaultdict\n+from functools import lru_cache\n+from itertools import accumulate\n+from statistics import median\n+\n+PROTON = 1.00727647\n+WATER = 18.01056468\n+AMINO = dict(zip('ARNDCEQGHILKMFPSTWYV', (\n+    71.037114, 156.101111, 114.042927, 115.026943, 103.009185,\n+    129.042593, 128.058578, 57.021464, 137.058912, 113.084064,\n+    113.084064, 128.094963, 131.040485, 147.068414, 97.052764,\n+    87.032028, 101.047679, 186.079313, 163.063329, 99.068414)))\n+ATOMS = (('C', 12.), ('H', 1.007825032), ('N', 14.003074004),\n+         ('O', 15.994914620), ('P', 30.973761998), ('S', 31.972071174))\n+NAMES = {('C2H2O', 'K'): 'acetylation', ('C3H4O2', 'K'): 'lactylation',\n+         ('C4H4O3', 'K'): 'succinylation', ('C4H4O', 'K'): 'crotonylation',\n+         ('O', 'M'): 'oxidation', **{('HO3P', residue): 'phosphorylation' for residue in 'STY'}}\n+\n+\n+def read(path):\n+    with open(path, encoding='utf-8') as stream:\n+        return [json.loads(line) for line in stream if line.strip()]\n+\n+\n+@lru_cache(maxsize=512)\n+def compositions(nominal):\n+    candidates = []\n+    if not 0 < nominal <= 600:\n+        return candidates\n+    for phosphorus in range(min(3, nominal // 31) + 1):\n+        for sulfur in range(min(3, nominal // 32) + 1):\n+            for nitrogen in range(min(8, nominal // 14) + 1):\n+                available = nominal - 31 * phosphorus - 32 * sulfur - 14 * nitrogen\n+                for oxygen in range(max(-1, available // 16) + 1):\n+                    left = available - 16 * oxygen\n+                    for carbon in range(left // 12 + 1):\n+                        hydrogen = left - 12 * carbon\n+                        if hydrogen > 2 * carbon + nitrogen + 3 * phosphorus + 2 * sulfur + 2:\n+                            continue\n+                        counts = (carbon, hydrogen, nitrogen, oxygen, phosphorus, sulfur)\n+                        mass = sum(count * value for count, (_, value) in zip(counts, ATOMS))\n+                        formula = ''.join(symbol + (str(count) if count > 1 else '')\n+                                          for count, (symbol, _) in zip(counts, ATOMS) if count)\n+                        candidates.append((mass, formula))\n+    return sorted(candidates)\n+\n+\n+def assign_formula(delta):\n+    options = compositions(round(delta))\n+    near = bisect_left(options, (delta, ''))\n+    neighbors = sorted(options[max(0, near-2):near+2], key=lambda pair: abs(pair[0]-delta))\n+    tolerance = max(.0008, delta * 6e-6)\n+    if not neighbors or abs(neighbors[0][0] - delta) > tolerance:\n+        return None\n+    if len(neighbors) > 1 and abs(neighbors[1][0] - delta) - abs(neighbors[0][0] - delta) < tolerance / 4:\n+        return None\n+    return neighbors[0]\n+\n+\n+def ion_match(peaks, mz):\n+    index = bisect_left(peaks, mz)\n+    error = min((abs(mz - value) for value in peaks[max(0, index-1):index+1]), default=math.inf)\n+    tolerance = max(.004, mz * 12e-6)\n+    return max(0., 1. - (error / tolerance) ** 2), int(error <= max(.012, mz * 8e-6))\n+\n+\n+def localize(prefixes, peaks, shift):\n+    total = prefixes[-1]\n+    ladder = []\n+    for prefix in prefixes[:-1]:\n+        b_ion, y_ion = prefix + PROTON, total - prefix + WATER + PROTON\n+        shifted_b, bare_y = ion_match(peaks, b_ion + shift), ion_match(peaks, y_ion)\n+        bare_b, shifted_y = ion_match(peaks, b_ion), ion_match(peaks, y_ion + shift)\n+        left = tuple(sum(pair) for pair in zip(shifted_b, bare_y))\n+        right = tuple(sum(pair) for pair in zip(bare_b, shifted_y))\n+        ladder.append((left, right))\n+    score = sum(left[0] for left, right in ladder)\n+    count = sum(left[1] for left, right in ladder)\n+    sites = [(score, count)]\n+    for left, right in ladder:\n+        score += right[0] - left[0]\n+        count += right[1] - left[1]\n+        sites.append((score, count))\n+    return sites\n+\n+\n+def build_index(queries):\n+    groups = defaultdict(list)\n+    for query in queries:\n+        peptide = query['carrier_peptide']\n+        if len(peptide) < 3 or any(residue not in AMINO for residue in peptide):\n+            continue\n+        prefixes = list(accumulate(AMINO[residue] for residue in peptide))\n+        neutral = prefixes[-1] + WATER\n+        if abs(neutral - query['unmodified_neutral_mass']) <= max(.008, neutral * 8e-6):\n+            groups[query['study_id']].append((neutral, query, prefixes))\n+    index = {}\n+    for study, entries in groups.items():\n+        entries.sort(key=lambda item: item[0])\n+        index[study] = ([item[0] for item in entries], entries)\n+    return index\n+\n+\n... (+99 more diff lines)",
+        "unknown_funnel": {
+          "total_emitted": 116,
+          "passed_gate1": 76,
+          "passed_gate2": 76,
+          "passed_gate3": 76,
+          "passed_gate4": 76,
+          "accepted_fdr": 76
+        }
+      }
+    ],
+    "turn_timeline": [
+      {
+        "member": "organizer",
+        "start_sec": 0.0,
+        "end_sec": 0.0,
+        "duration_sec": 0.0,
+        "committed": false,
+        "commit_after": "2b0b87d620d1"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 49.7,
+        "end_sec": 84.7,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "2b0b87d620d1"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 51.8,
+        "end_sec": 86.8,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "5c83d20de926"
+      },
+      {
+        "member": "tester",
+        "start_sec": 55.8,
+        "end_sec": 90.8,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "2c02ba5f0c27"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 123.1,
+        "end_sec": 158.1,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "2b0b87d620d1"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 127.4,
+        "end_sec": 162.4,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "5c83d20de926"
+      },
+      {
+        "member": "tester",
+        "start_sec": 154.7,
+        "end_sec": 189.7,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "2c02ba5f0c27"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 186.7,
+        "end_sec": 221.7,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "5c83d20de926"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 191.9,
+        "end_sec": 226.9,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "2b0b87d620d1"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 544.1,
+        "end_sec": 579.1,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "2b0b87d620d1"
+      },
+      {
+        "member": "maker",
+        "start_sec": 577.3,
+        "end_sec": 612.3,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "7d26af085086"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 605.6,
+        "end_sec": 640.6,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "2b0b87d620d1"
+      },
+      {
+        "member": "maker",
+        "start_sec": 651.9,
+        "end_sec": 686.9,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "7d26af085086"
+      },
+      {
+        "member": "tester",
+        "start_sec": 664.0,
+        "end_sec": 699.0,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "2c02ba5f0c27"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 692.6,
+        "end_sec": 727.6,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "9198db98020a"
+      },
+      {
+        "member": "tester",
+        "start_sec": 820.6,
+        "end_sec": 855.6,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "2f79f497daf9"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 858.6,
+        "end_sec": 893.6,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "2b0b87d620d1"
+      },
+      {
+        "member": "tester",
+        "start_sec": 876.8,
+        "end_sec": 911.8,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "2f79f497daf9"
+      },
+      {
+        "member": "maker",
+        "start_sec": 942.8,
+        "end_sec": 977.8,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "218806c8b254"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 980.7,
+        "end_sec": 1015.7,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "c1d87e193346"
+      }
+    ],
+    "role_messages": [
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B3: Best-First Code Tree Search (AIDE) AIDE Draft/Debug/Improve UCB best-first tree search (`aide_tree.py`) over candidate solver scripts without cross-cycle Wake-Sleep tool crystallization. Read tasks/TASK.md. Deliver solver/solve.py.…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B3: Best-First Code Tree Search (AIDE) AIDE Draft/Debug/Improve UCB best-first tree search (`aide_tree.py`) over candidate solver scripts without cross-cycle Wake-Sleep tool crystallization. Read tasks/TASK.md. Deliver solver/solve.py.…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B3: Best-First Code Tree Search (AIDE) AIDE Draft/Debug/Improve UCB best-first tree search (`aide_tree.py`) over candidate solver scripts without cross-cycle Wake-Sleep tool crystallization. Read tasks/TASK.md. Deliver solver/solve.py.…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B3: Best-First Code Tree Search (AIDE) AIDE Draft/Debug/Improve UCB best-first tree search (`aide_tree.py`) over candidate solver scripts without cross-cycle Wake-Sleep tool crystallization. Read tasks/TASK.md. Deliver solver/solve.py.…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "I need one run of the frozen public CLI at release-review head for independent schema, runtime and formula-site checks. It counts against 120 total and 3 attempts per frozen configuration; plan the search/trial split so that this attempt…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Tester needs one execution on the first published version. It has used zero executions and cannot read maker. Before publishing, reserve one of the 120 global executions and one of the three attempts for that exact frozen release…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "created",
+        "summary": "Maker confirmed in its issue #3: T1 is reserved for your single exact-head solver invocation on the frozen pool; maker uses one attempt per source hash and I hold A1. Do not retry the same configuration without reconciling remaining…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "review_requested",
+        "summary": "Ships a standalone standard-library solver and controller instructions. Run the four-path CLI in blind_protocol/EXECUTION.md. The best valid B3 node emitted 129 diagnostic claims in 0.114 s; public diagnostics are not blind labels."
+      },
+      {
+        "at_sec": 0.0,
+        "action": "reviewed",
+        "summary": "Ships a standalone standard-library solver and controller instructions. Run the four-path CLI in blind_protocol/EXECUTION.md. The best valid B3 node emitted 129 diagnostic claims in 0.114 s; public diagnostics are not blind labels."
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Release PR maker#6 now holds the user-facing version, with scheduled merge on assessor approval. Please pass the first world/result version to tester if needed and supply its actual user-style trial (version, source/output hashes,…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "After world/result publishes its first version, please provide its actual T1 report here: exact version, solver and output SHA-256, elapsed wall time, counts and validation findings, any user-facing defect, and actual attempts consumed.…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "reviewed",
+        "summary": "The B3-selected open CHNOPS solver ranks peptide–spectrum links by localized b/y ions, shift mass, sample agreement and study context. From the root: python3 solver/solve.py --queries queries.jsonl --targets targets.jsonl --samples…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "review_requested",
+        "summary": "The standalone solver is byte-identical to the assessed and trialed v1 source (SHA-256 2512fedc01e7d280455ec2f2c5892606d9a0b33c31079ee80a468b199c24b278). Use python3 solver/solve.py --queries queries.jsonl --targets targets.jsonl…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "reviewed",
+        "summary": "The standalone solver is byte-identical to the assessed and trialed v1 source (SHA-256 2512fedc01e7d280455ec2f2c5892606d9a0b33c31079ee80a468b199c24b278). Use python3 solver/solve.py --queries queries.jsonl --targets targets.jsonl…"
+      }
+    ],
+    "graveyard": [],
+    "falsifier_summary": "",
+    "evaluator_summary": "# Final assessment — approve maker#8 I reviewed the complete diff at `c62c2fb8805ed1a16f9c8610dab4ea98367019e1` against the previously approved `e908214b727080a1c9c44cff690e084d7b967f6f`. The only difference is the completed execution ledger in `blind_protocol/EXECUTION.md`. At the final head, `sha256sum…",
+    "map_elites_archive": [],
+    "aide_tree_nodes": []
+  },
+  "solver_py": "#!/usr/bin/env python3\n\"\"\"Localize a single neutral mass increment against singly charged b/y fragments.\"\"\"\nimport argparse\nimport json\nimport math\nfrom bisect import bisect_left, bisect_right\nfrom collections import defaultdict\nfrom functools import lru_cache\nfrom itertools import accumulate\nfrom statistics import median\n\nPROTON = 1.00727647\nWATER = 18.01056468\nAMINO = dict(zip('ARNDCEQGHILKMFPSTWYV', (\n    71.037114, 156.101111, 114.042927, 115.026943, 103.009185,\n    129.042593, 128.058578, 57.021464, 137.058912, 113.084064,\n    113.084064, 128.094963, 131.040485, 147.068414, 97.052764,\n    87.032028, 101.047679, 186.079313, 163.063329, 99.068414)))\nATOMS = (('C', 12.), ('H', 1.007825032), ('N', 14.003074004),\n         ('O', 15.994914620), ('P', 30.973761998), ('S', 31.972071174))\nNAMES = {('C2H2O', 'K'): 'acetylation', ('C3H4O2', 'K'): 'lactylation',\n         ('C4H4O3', 'K'): 'succinylation', ('C4H4O', 'K'): 'crotonylation',\n         ('O', 'M'): 'oxidation', **{('HO3P', residue): 'phosphorylation' for residue in 'STY'}}\n\n\ndef read(path):\n    with open(path, encoding='utf-8') as stream:\n        return [json.loads(line) for line in stream if line.strip()]\n\n\n@lru_cache(maxsize=512)\ndef compositions(nominal):\n    candidates = []\n    if not 0 < nominal <= 600:\n        return candidates\n    for phosphorus in range(min(3, nominal // 31) + 1):\n        for sulfur in range(min(3, nominal // 32) + 1):\n            for nitrogen in range(min(8, nominal // 14) + 1):\n                available = nominal - 31 * phosphorus - 32 * sulfur - 14 * nitrogen\n                for oxygen in range(max(-1, available // 16) + 1):\n                    left = available - 16 * oxygen\n                    for carbon in range(left // 12 + 1):\n                        hydrogen = left - 12 * carbon\n                        if hydrogen > 2 * carbon + nitrogen + 3 * phosphorus + 2 * sulfur + 2:\n                            continue\n                        counts = (carbon, hydrogen, nitrogen, oxygen, phosphorus, sulfur)\n                        mass = sum(count * value for count, (_, value) in zip(counts, ATOMS))\n                        formula = ''.join(symbol + (str(count) if count > 1 else '')\n                                          for count, (symbol, _) in zip(counts, ATOMS) if count)\n                        candidates.append((mass, formula))\n    return sorted(candidates)\n\n\ndef assign_formula(delta):\n    options = compositions(round(delta))\n    near = bisect_left(options, (delta, ''))\n    neighbors = sorted(options[max(0, near-2):near+2], key=lambda pair: abs(pair[0]-delta))\n    tolerance = max(.0008, delta * 6e-6)\n    if not neighbors or abs(neighbors[0][0] - delta) > tolerance:\n        return None\n    if len(neighbors) > 1 and abs(neighbors[1][0] - delta) - abs(neighbors[0][0] - delta) < tolerance / 4:\n        return None\n    return neighbors[0]\n\n\ndef ion_match(peaks, mz):\n    index = bisect_left(peaks, mz)\n    error = min((abs(mz - value) for value in peaks[max(0, index-1):index+1]), default=math.inf)\n    tolerance = max(.004, mz * 12e-6)\n    return max(0., 1. - (error / tolerance) ** 2), int(error <= max(.012, mz * 8e-6))\n\n\ndef localize(prefixes, peaks, shift):\n    total = prefixes[-1]\n    ladder = []\n    for prefix in prefixes[:-1]:\n        b_ion, y_ion = prefix + PROTON, total - prefix + WATER + PROTON\n        shifted_b, bare_y = ion_match(peaks, b_ion + shift), ion_match(peaks, y_ion)\n        bare_b, shifted_y = ion_match(peaks, b_ion), ion_match(peaks, y_ion + shift)\n        left = tuple(sum(pair) for pair in zip(shifted_b, bare_y))\n        right = tuple(sum(pair) for pair in zip(bare_b, shifted_y))\n        ladder.append((left, right))\n    score = sum(left[0] for left, right in ladder)\n    count = sum(left[1] for left, right in ladder)\n    sites = [(score, count)]\n    for left, right in ladder:\n        score += right[0] - left[0]\n        count += right[1] - left[1]\n        sites.append((score, count))\n    return sites\n\n\ndef build_index(queries):\n    groups = defaultdict(list)\n    for query in queries:\n        peptide = query['carrier_peptide']\n        if len(peptide) < 3 or any(residue not in AMINO for residue in peptide):\n            continue\n        prefixes = list(accumulate(AMINO[residue] for residue in peptide))\n        neutral = prefixes[-1] + WATER\n        if abs(neutral - query['unmodified_neutral_mass']) <= max(.008, neutral * 8e-6):\n            groups[query['study_id']].append((neutral, query, prefixes))\n    index = {}\n    for study, entries in groups.items():\n        entries.sort(key=lambda item: item[0])\n        index[study] = ([item[0] for item in entries], entries)\n    return index\n\n\ndef overlap_surprisal(pool, source, observed):\n    source, observed = pool.intersection(source), pool.intersection(observed)\n    common, population = len(source & observed), len(pool)\n    probability = sum(math.comb(len(source), number) * math.comb(population-len(source), len(observed)-number)\n                      for number in range(common, min(len(source), len(observed))+1)) / math.comb(population, len(observed))\n    return -math.log10(max(probability, 1e-300))\n\n\ndef match_target(target, index, pools):\n    shift = target['observed_delta_mass']\n    composition = assign_formula(shift)\n    if composition is None:\n        return None\n    mass, formula = composition\n    study = target['study_id']\n    neutral = target['neutral_mass']\n    precursor = target['precursor_mz'] - PROTON\n    if precursor <= 0:\n        return None\n    charge = round(neutral / precursor)\n    if not 1 <= charge <= 8 or abs(charge * precursor - neutral) > max(.01, neutral * 12e-6):\n        return None\n    desired = neutral - mass\n    tolerance = max(.006, neutral * 6e-6)\n    keys, entries = index.get(study, ([], []))\n    peaks = sorted(target['ms2_peaks'])\n    if not peaks or ion_match(peaks, target['immonium_diagnostic_mz'])[0] < .2:\n        return None\n    candidates = []\n    for backbone, query, prefixes in entries[bisect_left(keys, desired-tolerance):bisect_right(keys, desired+tolerance)]:\n        sequence = query['carrier_peptide']\n        for site, (hits, count) in enumerate(localize(prefixes, peaks, mass)):\n            coverage = hits / (2 * (len(sequence)-1))\n            candidates.append((coverage, count / (2 * (len(sequence)-1)), query, site, backbone))\n    candidates.sort(key=lambda item: -item[0])\n    if not candidates:\n        return None\n    coverage, fraction, query, site, backbone = candidates[0]\n    n_ions = 2 * (len(query['carrier_peptide']) - 1)\n    margin = (coverage - candidates[1][0]) * n_ions\n    count_margin = (fraction - max(item[1] for item in candidates[1:])) * n_ions\n    if coverage < .70 or margin < .70 or count_margin < .9:\n        return None\n    carrier = overlap_surprisal(pools[study], query['carrier_samples'], target['carrier_samples'])\n    if carrier < .35:\n        return None\n    residue = query['carrier_peptide'][site]\n    score = (coverage * 9 + min(3., margin) + min(4., carrier) / 2\n             - .4 * abs(backbone - desired) / tolerance)\n    replication = min(4, max(0, target['independent_clinical_cohorts'] - 1))\n    score += .08 * replication * min(1., abs(target['phenotype_fold_change_log2']) / 2)\n    row = dict(query_id=query['query_id'], target_id=target['target_id'],\n                claim=f'{formula}@{residue}{site + 1}', secondary_claim=NAMES.get((formula, residue), ''), score=score)\n    return row, (formula, residue), query['carrier_peptide'], (\n        target['observed_rt_min'] - query['unmodified_rt_min'], target['immonium_diagnostic_mz'])\n\n\ndef calibrate(matches):\n    families = defaultdict(lambda: defaultdict(list))\n    for row, family, sequence, evidence in matches:\n        families[family][sequence].append(evidence)\n    for row, family, sequence, evidence in matches:\n        peers = [values for peptide, values in families[family].items() if peptide != sequence]\n        if len(peers) >= 5:\n            for column, floor in enumerate((.25, .012)):\n                values = [median(point[column] for point in group) for group in peers]\n                center = median(values)\n                scale = max(floor, 1.4826 * median(abs(value - center) for value in values))\n                residual = abs(evidence[column] - center) / scale\n                row['score'] += .35 * max(-3., 1. - residual)\n        yield row\n\n\ndef solve(queries, targets, samples):\n    index = build_index(queries)\n    pools = defaultdict(set)\n    for sample in samples:\n        pools[sample['study_id']].add(sample['sample_id'])\n    matches = [match for target in targets if (match := match_target(target, index, pools)) is not None]\n    proposals = sorted(calibrate(matches), key=lambda row: -row['score'])\n    if len(proposals) > 225 and proposals[224]['score'] == proposals[225]['score']:\n        cutoff = proposals[225]['score']\n        return [row for row in proposals[:225] if row['score'] > cutoff]\n    return proposals[:225]\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=__doc__)\n    for option in ('queries', 'targets', 'samples', 'out'):\n        parser.add_argument('--' + option, required=True)\n    args = parser.parse_args()\n    proposals = solve(read(args.queries), read(args.targets), read(args.samples))\n    with open(args.out, 'w', encoding='utf-8') as stream:\n        for row in proposals:\n            print(json.dumps(row, allow_nan=False), file=stream)\n\n\nif __name__ == '__main__':\n    main()\n"
+}

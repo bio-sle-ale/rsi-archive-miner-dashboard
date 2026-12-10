@@ -1,0 +1,769 @@
+{
+  "run_id": "paired__noncoding_circuit__ours_dojoworld_wake_sleep",
+  "world_id": "dw_d9f2f21d1e93",
+  "world_url": "",
+  "category": "blind_paired_5arm",
+  "wave": 1,
+  "domain_id": "noncoding_circuit",
+  "domain_code": "D7",
+  "domain_short_zh": "非编码三维染色质回路",
+  "domain_short_en": "3D Chromatin Circuit",
+  "arm_id": "ours_dojoworld_wake_sleep",
+  "arm_code": "Ours",
+  "arm_short_zh": "五岗屏障 + 睡眠结晶 (Ours)",
+  "arm_short_en": "5-Role Unseen + Wake-Sleep (Ours)",
+  "roles_count": 5,
+  "effective_score": 0.78,
+  "raw_holdout_score": 0.78,
+  "passed_guardrails": true,
+  "blind_fdr": 0.0,
+  "blank_rate": 0.0,
+  "verified_leads": 35,
+  "emitted_candidates": 85,
+  "turns": 43,
+  "model_seconds": 3137.8,
+  "solver_sha12": "55ef5fff0006",
+  "outcome": "passed",
+  "generations_count": 7,
+  "starter_effective": 0.0,
+  "solver_sha256": "55ef5fff0006b7172d57ab58d1461ab447554de888f77faef711e6f28d9077d2",
+  "unknown_funnel": {
+    "total_emitted": 85,
+    "passed_gate1": 55,
+    "passed_gate2": 55,
+    "passed_gate3": 35,
+    "passed_gate4": 35,
+    "accepted_fdr": 35
+  },
+  "steps": [
+    {
+      "step": 1,
+      "role": "task-setter",
+      "kind": "author",
+      "title_zh": "双侧隔离建题与特征校验",
+      "title_en": "Dual-Side Packaging & Schema Verification",
+      "turns": 7,
+      "model_seconds": 658.9,
+      "summary_zh": "双侧隔离建题与特征校验（7 轮，658.9s 模型计算）。",
+      "summary_en": "Dual-Side Packaging & Schema Verification (7 turns, 658.9s model compute)."
+    },
+    {
+      "step": 2,
+      "role": "evolver",
+      "kind": "evolver",
+      "title_zh": "假设驱动求解演化与诱饵排伪",
+      "title_en": "Hypothesis-Driven Solver Evolution & Decoy Pruning",
+      "turns": 12,
+      "model_seconds": 1066.9,
+      "summary_zh": "假设驱动求解演化与诱饵排伪（12 轮，1066.9s 模型计算）。",
+      "summary_en": "Hypothesis-Driven Solver Evolution & Decoy Pruning (12 turns, 1066.9s model compute)."
+    },
+    {
+      "step": 3,
+      "role": "evaluator",
+      "kind": "evaluator",
+      "title_zh": "双向隐身留出盲评与扰动锁定",
+      "title_en": "Unseen Holdout Audit & Perturbation Lock",
+      "turns": 9,
+      "model_seconds": 596.2,
+      "summary_zh": "双向隐身留出盲评与扰动锁定（9 轮，596.2s 模型计算）。",
+      "summary_en": "Unseen Holdout Audit & Perturbation Lock (9 turns, 596.2s model compute)."
+    },
+    {
+      "step": 4,
+      "role": "falsifier",
+      "kind": "falsifier",
+      "title_zh": "单次开盒五关证伪（留存 35 条线索）",
+      "title_en": "One-Shot 5-Gate Falsification (35 leads verified)",
+      "turns": 8,
+      "model_seconds": 470.7,
+      "summary_zh": "单次开盒五关证伪（留存 35 条线索）（8 轮，470.7s 模型计算）。",
+      "summary_en": "One-Shot 5-Gate Falsification (35 leads verified) (8 turns, 470.7s model compute)."
+    },
+    {
+      "step": 5,
+      "role": "referee",
+      "kind": "referee",
+      "title_zh": "零信任护栏复核（有效分 0.7800，FDR 0.0000）",
+      "title_en": "Zero-Trust Guardrail Sign-Off (score 0.7800, FDR 0.0000)",
+      "turns": 7,
+      "model_seconds": 345.2,
+      "summary_zh": "零信任护栏复核（有效分 0.7800，FDR 0.0000）（7 轮，345.2s 模型计算）。",
+      "summary_en": "Zero-Trust Guardrail Sign-Off (score 0.7800, FDR 0.0000) (7 turns, 345.2s model compute)."
+    }
+  ],
+  "evolution": {
+    "duration_min": 30.38,
+    "generations": [
+      {
+        "gen": 0,
+        "gen_id": "gen0",
+        "label": "Gen 0 (Starter)",
+        "node_label": "Gen 0",
+        "stage_kind": "starter",
+        "built_on": null,
+        "commit_sha": "264e500d0133",
+        "elapsed_min": 0.0,
+        "loc": 51,
+        "diff_add": 0,
+        "diff_rem": 0,
+        "method": "Pin the unmodified starter for matched diagnostic comparison",
+        "diag_raw": 0.25,
+        "holdout_raw": 0.25,
+        "holdout_effective": 0.0,
+        "best_so_far": 0.0,
+        "passed_guardrails": false,
+        "blind_fdr": 0.5,
+        "known_total": 50,
+        "known_exact": 0,
+        "gained": 0,
+        "lost": 0,
+        "verified_leads": 0,
+        "is_best": false,
+        "diff": "",
+        "unknown_funnel": {
+          "total_emitted": 85,
+          "passed_gate1": 55,
+          "passed_gate2": 55,
+          "passed_gate3": 0,
+          "passed_gate4": 0,
+          "accepted_fdr": 0
+        }
+      },
+      {
+        "gen": 1,
+        "gen_id": "gen1",
+        "label": "Gen 1",
+        "node_label": "r1",
+        "stage_kind": "commit",
+        "built_on": "gen0",
+        "commit_sha": "a705bd38aca0",
+        "elapsed_min": 5.06,
+        "loc": 101,
+        "diff_add": 95,
+        "diff_rem": 45,
+        "method": "Require directional allelic support before assigning a measured contact",
+        "diag_raw": 0.04,
+        "holdout_raw": 0.04,
+        "holdout_effective": 0.04,
+        "best_so_far": 0.04,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 50,
+        "known_exact": 2,
+        "gained": 2,
+        "lost": 0,
+        "verified_leads": 4,
+        "is_best": false,
+        "diff": "--- gen0/solve.py\n+++ gen1/solve.py\n@@ -1,51 +1,101 @@\n #!/usr/bin/env python3\n-from __future__ import annotations\n+\"\"\"Score anonymous cis-regulatory links using matched assays.\"\"\"\n import argparse\n import json\n+import math\n+from collections import defaultdict\n from pathlib import Path\n \n-def main() -> int:\n-    ap = argparse.ArgumentParser()\n-    ap.add_argument(\"--queries\", required=True)\n-    ap.add_argument(\"--targets\", required=True)\n-    ap.add_argument(\"--samples\", required=False)\n-    ap.add_argument(\"--out\", required=True)\n-    args = ap.parse_args()\n-    qs = [json.loads(x) for x in Path(args.queries).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n-    ts = [json.loads(x) for x in Path(args.targets).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n-    by_tad: dict[str, list[dict]] = {}\n-    by_study: dict[str, list[dict]] = {}\n-    for t in ts:\n-        if t.get(\"tad_block\") is not None:\n-            by_tad.setdefault(str(t[\"tad_block\"]), []).append(t)\n-        if t.get(\"study_id\") is not None:\n-            by_study.setdefault(str(t[\"study_id\"]), []).append(t)\n-    preds = []\n-    for idx, q in enumerate(qs):\n-        q_st = q.get(\"study_id\")\n-        q_tad = q.get(\"tad_block\")\n-        q_car = set(q.get(\"carrier_samples\") or ())\n-        cand_ts = by_tad.get(str(q_tad), []) if q_tad is not None else (by_study.get(str(q_st), []) if q_st is not None else ts)\n-        best_t = None\n-        best_ov = -1\n-        for t in cand_ts:\n-            if q_st is not None and t.get(\"study_id\") != q_st:\n-                continue\n-            ov = len(q_car & set(t.get(\"carrier_samples\") or ())) if q_car else 1\n-            if ov > best_ov:\n-                best_ov = ov\n-                best_t = t\n-        if best_t is not None:\n-            preds.append({\n-                \"query_id\": q[\"query_id\"],\n-                \"target_id\": best_t[\"target_id\"],\n-                \"claim\": \"UNRESOLVED_STARTER_LINK\",\n-                \"secondary_claim\": \"starter_baseline\",\n-                \"score\": round(max(0.05, 0.50 - idx * 0.0005), 6),\n-            })\n-    preds.sort(key=lambda r: -r[\"score\"])\n-    Path(args.out).write_text(\"\\n\".join(json.dumps(r) for r in preds) + (\"\\n\" if preds else \"\"), encoding=\"utf-8\")\n-    return 0\n \n-if __name__ == \"__main__\":\n-    raise SystemExit(main())\n+def read_rows(path):\n+    with path.open(encoding='utf-8') as source:\n+        return [json.loads(line) for line in source if line.strip()]\n+\n+\n+def finite(value):\n+    return isinstance(value, (float, int)) and math.isfinite(value)\n+\n+\n+def variant_support(query):\n+    alt = query.get('allelic_atac_alt_reads')\n+    ref = query.get('allelic_atac_ref_reads')\n+    delta = query.get('motif_delta_logodds')\n+    pip = query.get('finemap_pip')\n+    coding = query.get('coding_ld_r2_max')\n+    if not all(finite(value) for value in (alt, ref, delta, pip, coding)):\n+        return None\n+    depth = alt + ref\n+    if min(alt, ref) < 0 or depth <= 0 or (alt-ref)*delta <= 0:\n+        return None\n+    if not 0 < pip <= 1 or not 0 <= coding < 1:\n+        return None\n+    evidence = sum(count*math.log(2*count/depth) for count in (alt, ref) if count)\n+    evidence -= 0.5*math.log(depth)\n+    prior = min(1-1e-9, pip*(1-coding))\n+    log_odds = evidence + math.log(prior/(1-prior))\n+    return log_odds if log_odds >= math.log(19) else None\n+\n+\n+def correlation(left, right):\n+    if not left or not right or len(left) != len(right):\n+        return None\n+    aligned = [(first, second) for first, second in zip(left, right) if finite(first) and finite(second)]\n+    if len(aligned) < 4:\n+        return None\n+    mean_left, mean_right = [sum(values)/len(values) for values in zip(*aligned)]\n+    centered = [(first-mean_left, second-mean_right) for first, second in aligned]\n+    norm = math.sqrt(sum(first**2 for first, _ in centered)*sum(second**2 for _, second in centered))\n+    return sum(first*second for first, second in centered)/norm if norm else None\n+\n+\n+def pair_evidence(query, target):\n+    key = query['query_id']\n+    contact = (target.get('microc_contact_by_query') or {}).get(key)\n+    distance = (target.get('tss_distance_kb_by_query') or {}).get(key)\n+    if not finite(contact) or not finite(distance) or contact <= 0 or distance <= 0:\n+        return None\n+    profiles = target.get('donor_gene_rna_by_celltype') or {}\n+    concordance = correlation(query.get('donor_peak_atac'), profiles.get(query['causal_cell_type']))\n+    if concordance is None or concordance == 0:\n+        return None\n+    return math.log(contact), concordance\n+\n+\n+def solve(queries, targets):\n+    by_domain = defaultdict(list)\n+    for target in targets:\n+        by_domain[target.get('study_id'), target.get('tad_block')].append(target)\n+    predictions = []\n+    for query in queries:\n+        support = variant_support(query)\n+        if support is None or not all(query.get(key) for key in ('causal_cell_type', 'disrupted_tf_motif', 'study_id', 'tad_block')):\n+            continue\n+        alternatives = []\n+        for target in by_domain[query['study_id'], query['tad_block']]:\n+            evidence = pair_evidence(query, target)\n+            if evidence is not None:\n+                strength, concordance = evidence\n+                alternatives.append((strength, target['target_id'], concordance))\n+        if alternatives:\n+            strength, target_id, concordance = max(alternatives)\n+            direction = 'activating' if concordance > 0 else 'repressing'\n+            predictions.append(dict(query_id=query['query_id'], target_id=target_id,\n+                                    claim=query['causal_cell_type']+':'+direction,\n+                                    secondary_claim=query['disrupted_tf_motif'],\n+                                    score=strength-math.log1p(math.exp(-support))))\n+    return sorted(predictions, key=lambda row: (-row['score'], row['query_id'], row['target_id']))[:150]\n+\n+\n+def main():\n+    parser = argparse.ArgumentParser(description=__doc__)\n+    for field in ('queries', 'targets', 'samples', 'out'):\n+        parser.add_argument('--'+field, type=Path, required=True)\n+    args = parser.parse_args()\n+    rows = solve(read_rows(args.queries), read_rows(args.targets))\n+    with args.out.open('w', encoding='utf-8') as output:\n+        for row in rows:\n+            print(json.dumps(row, allow_nan=False), file=output)\n+\n+\n+if __name__ == '__main__':\n+    main()",
+        "unknown_funnel": {
+          "total_emitted": 85,
+          "passed_gate1": 55,
+          "passed_gate2": 55,
+          "passed_gate3": 4,
+          "passed_gate4": 4,
+          "accepted_fdr": 4
+        }
+      },
+      {
+        "gen": 2,
+        "gen_id": "gen2",
+        "label": "Gen 2",
+        "node_label": "r2",
+        "stage_kind": "commit",
+        "built_on": "gen1",
+        "commit_sha": "6700098e229b",
+        "elapsed_min": 10.13,
+        "loc": 113,
+        "diff_add": 20,
+        "diff_rem": 8,
+        "method": "Require the donor slope to predict unseen members of its own study",
+        "diag_raw": 0.58,
+        "holdout_raw": 0.62,
+        "holdout_effective": 0.62,
+        "best_so_far": 0.62,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 50,
+        "known_exact": 31,
+        "gained": 30,
+        "lost": 1,
+        "verified_leads": 33,
+        "is_best": false,
+        "diff": "--- gen1/solve.py\n+++ gen2/solve.py\n@@ -37,14 +37,25 @@\n \n \n-def correlation(left, right):\n+def predictive_evidence(left, right):\n     if not left or not right or len(left) != len(right):\n         return None\n     aligned = [(first, second) for first, second in zip(left, right) if finite(first) and finite(second)]\n-    if len(aligned) < 4:\n+    size = len(aligned)\n+    if size < 5:\n         return None\n-    mean_left, mean_right = [sum(values)/len(values) for values in zip(*aligned)]\n+    mean_left, mean_right = [sum(values)/size for values in zip(*aligned)]\n     centered = [(first-mean_left, second-mean_right) for first, second in aligned]\n-    norm = math.sqrt(sum(first**2 for first, _ in centered)*sum(second**2 for _, second in centered))\n-    return sum(first*second for first, second in centered)/norm if norm else None\n+    spread = sum(first**2 for first, _ in centered)\n+    baseline = sum(second**2 for _, second in centered)*(size/(size-1))**2\n+    if min(spread, baseline) <= 1e-12:\n+        return None\n+    slope = sum(first*second for first, second in centered)/spread\n+    residual = 0.0\n+    for first, second in centered:\n+        leverage = 1/size + first**2/spread\n+        if 1-leverage < 1e-8:\n+            return None\n+        residual += ((second-slope*first)/(1-leverage))**2\n+    return -0.5*size*math.log(max(1e-9, residual/baseline)), slope\n \n \n@@ -56,8 +67,9 @@\n         return None\n     profiles = target.get('donor_gene_rna_by_celltype') or {}\n-    concordance = correlation(query.get('donor_peak_atac'), profiles.get(query['causal_cell_type']))\n-    if concordance is None or concordance == 0:\n+    model = predictive_evidence(query.get('donor_peak_atac'), profiles.get(query['causal_cell_type']))\n+    if model is None or model[0] < math.log(20):\n         return None\n-    return math.log(contact), concordance\n+    strength, slope = model\n+    return math.log(contact) + strength, slope\n \n ",
+        "unknown_funnel": {
+          "total_emitted": 85,
+          "passed_gate1": 55,
+          "passed_gate2": 55,
+          "passed_gate3": 33,
+          "passed_gate4": 33,
+          "accepted_fdr": 33
+        }
+      },
+      {
+        "gen": 3,
+        "gen_id": "gen3",
+        "label": "Gen 3",
+        "node_label": "r3",
+        "stage_kind": "commit",
+        "built_on": "gen2",
+        "commit_sha": "dc923921c3d5",
+        "elapsed_min": 15.19,
+        "loc": 121,
+        "diff_add": 9,
+        "diff_rem": 1,
+        "method": "Challenge the donor model against the strongest alternative cell",
+        "diag_raw": 0.52,
+        "holdout_raw": 0.64,
+        "holdout_effective": 0.64,
+        "best_so_far": 0.64,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 50,
+        "known_exact": 32,
+        "gained": 4,
+        "lost": 3,
+        "verified_leads": 33,
+        "is_best": false,
+        "diff": "--- gen2/solve.py\n+++ gen3/solve.py\n@@ -71,5 +71,13 @@\n         return None\n     strength, slope = model\n-    return math.log(contact) + strength, slope\n+    rivals = [predictive_evidence(query.get('donor_peak_atac'), values)\n+              for cell, values in profiles.items() if cell != query['causal_cell_type']]\n+    rivals = [model[0] for model in rivals if model is not None]\n+    if not rivals:\n+        return None\n+    contrast = strength - max(0.0, max(rivals))\n+    if contrast < math.log(20):\n+        return None\n+    return math.log(contact) + contrast, slope\n \n ",
+        "unknown_funnel": {
+          "total_emitted": 85,
+          "passed_gate1": 55,
+          "passed_gate2": 55,
+          "passed_gate3": 33,
+          "passed_gate4": 33,
+          "accepted_fdr": 33
+        }
+      },
+      {
+        "gen": 4,
+        "gen_id": "gen4",
+        "label": "Gen 4",
+        "node_label": "r4",
+        "stage_kind": "commit",
+        "built_on": "gen3",
+        "commit_sha": "1ede3d9fdf42",
+        "elapsed_min": 20.25,
+        "loc": 121,
+        "diff_add": 1,
+        "diff_rem": 1,
+        "method": "Saturate replicated donor evidence rather than ranking by tiny residual errors",
+        "diag_raw": 0.58,
+        "holdout_raw": 0.64,
+        "holdout_effective": 0.64,
+        "best_so_far": 0.64,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 50,
+        "known_exact": 32,
+        "gained": 10,
+        "lost": 10,
+        "verified_leads": 31,
+        "is_best": false,
+        "diff": "--- gen3/solve.py\n+++ gen4/solve.py\n@@ -79,5 +79,5 @@\n     if contrast < math.log(20):\n         return None\n-    return math.log(contact) + contrast, slope\n+    return math.log(contact) - math.log1p(math.exp(-contrast)), slope\n \n ",
+        "unknown_funnel": {
+          "total_emitted": 85,
+          "passed_gate1": 55,
+          "passed_gate2": 55,
+          "passed_gate3": 31,
+          "passed_gate4": 31,
+          "accepted_fdr": 31
+        }
+      },
+      {
+        "gen": 5,
+        "gen_id": "gen5",
+        "label": "Gen 5",
+        "node_label": "r5",
+        "stage_kind": "commit",
+        "built_on": "gen4",
+        "commit_sha": "d6013b724cfc",
+        "elapsed_min": 25.32,
+        "loc": 124,
+        "diff_add": 7,
+        "diff_rem": 4,
+        "method": "Charge cell-specific evidence for the measured targets competing in the domain",
+        "diag_raw": 0.58,
+        "holdout_raw": 0.64,
+        "holdout_effective": 0.64,
+        "best_so_far": 0.64,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 50,
+        "known_exact": 32,
+        "gained": 0,
+        "lost": 0,
+        "verified_leads": 31,
+        "is_best": false,
+        "diff": "--- gen4/solve.py\n+++ gen5/solve.py\n@@ -60,5 +60,5 @@\n \n \n-def pair_evidence(query, target):\n+def pair_evidence(query, target, tests):\n     key = query['query_id']\n     contact = (target.get('microc_contact_by_query') or {}).get(key)\n@@ -77,5 +77,5 @@\n         return None\n     contrast = strength - max(0.0, max(rivals))\n-    if contrast < math.log(20):\n+    if contrast < math.log(20*tests):\n         return None\n     return math.log(contact) - math.log1p(math.exp(-contrast)), slope\n@@ -92,6 +92,9 @@\n             continue\n         alternatives = []\n-        for target in by_domain[query['study_id'], query['tad_block']]:\n-            evidence = pair_evidence(query, target)\n+        measured = [target for target in by_domain[query['study_id'], query['tad_block']]\n+                    if all(query['query_id'] in (target.get(name) or {}) for name in\n+                           ('microc_contact_by_query', 'tss_distance_kb_by_query'))]\n+        for target in measured:\n+            evidence = pair_evidence(query, target, len(measured))\n             if evidence is not None:\n                 strength, concordance = evidence",
+        "unknown_funnel": {
+          "total_emitted": 85,
+          "passed_gate1": 55,
+          "passed_gate2": 55,
+          "passed_gate3": 31,
+          "passed_gate4": 31,
+          "accepted_fdr": 31
+        }
+      },
+      {
+        "gen": 6,
+        "gen_id": "gen6",
+        "label": "Gen 6",
+        "node_label": "r6",
+        "stage_kind": "commit",
+        "built_on": "gen5",
+        "commit_sha": "ff487de25159",
+        "elapsed_min": 30.38,
+        "loc": 149,
+        "diff_add": 28,
+        "diff_rem": 3,
+        "method": "Account for observed distance decay before comparing physical contacts",
+        "diag_raw": 0.76,
+        "holdout_raw": 0.78,
+        "holdout_effective": 0.78,
+        "best_so_far": 0.78,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 50,
+        "known_exact": 39,
+        "gained": 7,
+        "lost": 0,
+        "verified_leads": 35,
+        "is_best": true,
+        "diff": "--- gen5/solve.py\n+++ gen6/solve.py\n@@ -6,4 +6,5 @@\n from collections import defaultdict\n from pathlib import Path\n+from statistics import median\n \n \n@@ -60,5 +61,28 @@\n \n \n-def pair_evidence(query, target, tests):\n+def contact_decay(queries, targets):\n+    domains = {row['query_id']: (row.get('study_id'), row.get('tad_block')) for row in queries}\n+    bins = defaultdict(lambda: defaultdict(list))\n+    for target in targets:\n+        study = target.get('study_id')\n+        for key, contact in (target.get('microc_contact_by_query') or {}).items():\n+            distance = (target.get('tss_distance_kb_by_query') or {}).get(key)\n+            if domains.get(key) != (study, target.get('tad_block')):\n+                continue\n+            if finite(contact) and finite(distance) and min(contact, distance) > 0:\n+                bins[study][math.floor(math.log2(distance))].append((math.log(distance), math.log(contact)))\n+    exponents = {}\n+    for study, bands in bins.items():\n+        centers = sorted(tuple(median(column) for column in zip(*points))\n+                         for points in bands.values() if len(points) >= 3)\n+        slopes = [(near_contact-far_contact)/(far-near)\n+                  for near, near_contact in centers for far, far_contact in centers\n+                  if far-near >= math.log(2)]\n+        if len(slopes) >= 3:\n+            exponents[study] = max(0.0, min(1.5, median(slopes)))\n+    return exponents\n+\n+\n+def pair_evidence(query, target, tests, decay):\n     key = query['query_id']\n     contact = (target.get('microc_contact_by_query') or {}).get(key)\n@@ -79,8 +103,9 @@\n     if contrast < math.log(20*tests):\n         return None\n-    return math.log(contact) - math.log1p(math.exp(-contrast)), slope\n+    return math.log(contact) + decay*math.log(distance/100) - math.log1p(math.exp(-contrast)), slope\n \n \n def solve(queries, targets):\n+    decay = contact_decay(queries, targets)\n     by_domain = defaultdict(list)\n     for target in targets:\n@@ -96,5 +121,5 @@\n                            ('microc_contact_by_query', 'tss_distance_kb_by_query'))]\n         for target in measured:\n-            evidence = pair_evidence(query, target, len(measured))\n+            evidence = pair_evidence(query, target, len(measured), decay.get(query['study_id'], 0.0))\n             if evidence is not None:\n                 strength, concordance = evidence",
+        "unknown_funnel": {
+          "total_emitted": 85,
+          "passed_gate1": 55,
+          "passed_gate2": 55,
+          "passed_gate3": 35,
+          "passed_gate4": 35,
+          "accepted_fdr": 35
+        }
+      }
+    ],
+    "turn_timeline": [
+      {
+        "member": "referee",
+        "start_sec": 0.0,
+        "end_sec": 0.0,
+        "duration_sec": 0.0,
+        "committed": false,
+        "commit_after": "95f937d8160c"
+      },
+      {
+        "member": "falsifier",
+        "start_sec": 0.0,
+        "end_sec": 22.7,
+        "duration_sec": 22.7,
+        "committed": false,
+        "commit_after": "f0ed0df90f3b"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 0.0,
+        "end_sec": 6.5,
+        "duration_sec": 6.5,
+        "committed": false,
+        "commit_after": "f051ef5b22ec"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 0.0,
+        "end_sec": 2.7,
+        "duration_sec": 2.7,
+        "committed": true,
+        "commit_after": "264e500d0133"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 28.3,
+        "end_sec": 63.3,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "f051ef5b22ec"
+      },
+      {
+        "member": "referee",
+        "start_sec": 54.4,
+        "end_sec": 89.4,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "95f937d8160c"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 61.3,
+        "end_sec": 96.3,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "8ea1d9816626"
+      },
+      {
+        "member": "falsifier",
+        "start_sec": 69.3,
+        "end_sec": 104.3,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "f0ed0df90f3b"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 90.3,
+        "end_sec": 125.3,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "f051ef5b22ec"
+      },
+      {
+        "member": "falsifier",
+        "start_sec": 127.3,
+        "end_sec": 162.3,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "f0ed0df90f3b"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 192.4,
+        "end_sec": 227.4,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "1369f2b5fbc3"
+      },
+      {
+        "member": "falsifier",
+        "start_sec": 540.0,
+        "end_sec": 575.0,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "f0ed0df90f3b"
+      },
+      {
+        "member": "task-setter",
+        "start_sec": 563.3,
+        "end_sec": 598.3,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "809cd6738b63"
+      },
+      {
+        "member": "referee",
+        "start_sec": 604.0,
+        "end_sec": 639.0,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "95f937d8160c"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 622.8,
+        "end_sec": 657.8,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "4bc82a5689fa"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 692.5,
+        "end_sec": 727.5,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "4bc82a5689fa"
+      },
+      {
+        "member": "falsifier",
+        "start_sec": 822.2,
+        "end_sec": 857.2,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "f0ed0df90f3b"
+      },
+      {
+        "member": "referee",
+        "start_sec": 861.1,
+        "end_sec": 896.1,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "95f937d8160c"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 868.7,
+        "end_sec": 903.7,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "d8c8a3ae8f37"
+      },
+      {
+        "member": "task-setter",
+        "start_sec": 932.5,
+        "end_sec": 967.5,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "9c8cb47be71c"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 963.7,
+        "end_sec": 998.7,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "be5ca758619d"
+      },
+      {
+        "member": "referee",
+        "start_sec": 972.2,
+        "end_sec": 1007.2,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "95f937d8160c"
+      },
+      {
+        "member": "task-setter",
+        "start_sec": 1048.2,
+        "end_sec": 1083.2,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "9c164c953181"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 1086.8,
+        "end_sec": 1121.8,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "e976e2ad95cb"
+      },
+      {
+        "member": "referee",
+        "start_sec": 1137.5,
+        "end_sec": 1172.5,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "95f937d8160c"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 1224.4,
+        "end_sec": 1259.4,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "1256dc05443a"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 1280.3,
+        "end_sec": 1315.3,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "1256dc05443a"
+      },
+      {
+        "member": "referee",
+        "start_sec": 1303.6,
+        "end_sec": 1338.6,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "95f937d8160c"
+      },
+      {
+        "member": "falsifier",
+        "start_sec": 1320.4,
+        "end_sec": 1355.4,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "b984cc1977b7"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 1353.6,
+        "end_sec": 1388.6,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "1256dc05443a"
+      },
+      {
+        "member": "referee",
+        "start_sec": 1424.5,
+        "end_sec": 1459.5,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "95f937d8160c"
+      },
+      {
+        "member": "task-setter",
+        "start_sec": 1439.3,
+        "end_sec": 1474.3,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "9c164c953181"
+      },
+      {
+        "member": "evaluator",
+        "start_sec": 1462.8,
+        "end_sec": 1497.8,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "1256dc05443a"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 1500.1,
+        "end_sec": 1535.1,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "0489de211bfd"
+      },
+      {
+        "member": "task-setter",
+        "start_sec": 1512.4,
+        "end_sec": 1547.4,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "9c164c953181"
+      },
+      {
+        "member": "referee",
+        "start_sec": 1561.1,
+        "end_sec": 1596.1,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "95f937d8160c"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 1581.2,
+        "end_sec": 1616.2,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "0489de211bfd"
+      },
+      {
+        "member": "falsifier",
+        "start_sec": 1651.9,
+        "end_sec": 1686.9,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "b984cc1977b7"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 1658.5,
+        "end_sec": 1693.5,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "0489de211bfd"
+      },
+      {
+        "member": "task-setter",
+        "start_sec": 1712.0,
+        "end_sec": 1747.0,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "9c164c953181"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 1732.2,
+        "end_sec": 1767.2,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "0489de211bfd"
+      },
+      {
+        "member": "evolver",
+        "start_sec": 1786.8,
+        "end_sec": 1821.8,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "0489de211bfd"
+      },
+      {
+        "member": "falsifier",
+        "start_sec": 1787.8,
+        "end_sec": 1822.8,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "b984cc1977b7"
+      }
+    ],
+    "role_messages": [
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Ours: Five-Role DojoWorld + Gated Wake-Sleep: Five-role DojoWorld with unseen barriers, grounded Wake-Sleep diagnostic tool/graveyard crystallization for evolver, one-way held-out diode, and 1-shot 5-gate cross-archive falsification. Use…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Ours: Five-Role DojoWorld + Gated Wake-Sleep: Five-role DojoWorld with unseen barriers, grounded Wake-Sleep diagnostic tool/graveyard crystallization for evolver, one-way held-out diode, and 1-shot 5-gate cross-archive falsification. Use…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Ours: Five-Role DojoWorld + Gated Wake-Sleep: Five-role DojoWorld with unseen barriers, grounded Wake-Sleep diagnostic tool/graveyard crystallization for evolver, one-way held-out diode, and 1-shot 5-gate cross-archive falsification. Use…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Ours: Five-Role DojoWorld + Gated Wake-Sleep: Five-role DojoWorld with unseen barriers, grounded Wake-Sleep diagnostic tool/graveyard crystallization for evolver, one-way held-out diode, and 1-shot 5-gate cross-archive falsification. Use…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Ours: Five-Role DojoWorld + Gated Wake-Sleep: Five-role DojoWorld with unseen barriers, grounded Wake-Sleep diagnostic tool/graveyard crystallization for evolver, one-way held-out diode, and 1-shot 5-gate cross-archive falsification. Use…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "I read Brief, TASK.md, the arm protocol and the path split; no released tasks yet. Please supply the stripped observations, runnable public proxy and starter (or identify its frozen path), including commands for reproducible receipts.…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "The delivery guide literally reports repository None; the board lists task-setter/evaluator/falsifier and no evolver or delivery root. I have the frozen starter bytes but no candidate repository or official baseline Git commit/path. For…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "For the paired evaluation please supply the sealed split, final ruler/CLI, metric and guardrail definitions, admission record, and the matching stripped diagnostic release. Please make unit-level metrics on identical units available for…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "The objective map and /initial-state/manifest.json list only TASK, protocol, three diagnostic observation tables and starter. ht-resource list (catalog 45ceb8406984541a0ea6878f43dfed0df45da6beacf77bf778221cb040415bec) shows no private…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "When your baseline/candidate evaluation is final, please supply the committed evaluation/holdout.json with kept name, repository, commit, program path and exact Git object; also the certified winner_src_sha256 and hashed source directory…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "For the version review I need the pinned archive inventory and independent evidence source/gate definitions, or the specific unmet prerequisite and its owner if they cannot be obtained without breaking the blind protocol. After selection,…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Evaluator asked task-setter #5 for an official baseline revision, offered candidate commits, diagnostic records and selection recipient; its own board does not show an evolver route. Please put the exact unchanged frozen baseline plus…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "created",
+        "summary": "Referee custody check (turn a1b03983711e347f264e4ca5b0a76a39): exact manifest-to-disk set, sizes and SHA-256 match (6 files, 400067 bytes); catalog 45ceb8406984541a0ea6878f43dfed0df45da6beacf77bf778221cb040415bec lists no mounts, services…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "created",
+        "summary": "For a verifiable mirror without expanding repository access, please include the full origin commit IDs for starter, each offered round and its parent, the Git blob IDs at solver/solve.py, and unmodified source snapshots at those…"
+      }
+    ],
+    "graveyard": [],
+    "falsifier_summary": "{ \"world\": \"dw_d9f2f21d1e93\", \"turn\": \"f313cf556fcc298c1bdf954db55de256\", \"disposition\": \"NOT_RUN\", \"evaluation\": { \"repo\": \"world/evaluator\", \"commit\": \"1256dc05443a4599f054bf9d80eaab613191b76e\", \"records\": [ \"evaluation/holdout.json\", \"evaluation/evaluation_verdict.json\" ], \"final\": true, \"correction\": \"Earlier…",
+    "evaluator_summary": "# Anonymous enhancer–gene circuit discovery `solver/solve.py` ranks hypotheses, not validated causal effects. It uses only the supplied JSONL observations, runs offline in standard-library Python 3, and needs no fit file, identities, judge, or diagnostic artifacts. Run: ```sh python3 solver/solve.py --queries…",
+    "map_elites_archive": [],
+    "aide_tree_nodes": []
+  },
+  "solver_py": "#!/usr/bin/env python3\n\"\"\"Score anonymous cis-regulatory links using matched assays.\"\"\"\nimport argparse\nimport json\nimport math\nfrom collections import defaultdict\nfrom pathlib import Path\nfrom statistics import median\n\n\ndef read_rows(path):\n    with path.open(encoding='utf-8') as source:\n        return [json.loads(line) for line in source if line.strip()]\n\n\ndef finite(value):\n    return isinstance(value, (float, int)) and math.isfinite(value)\n\n\ndef variant_support(query):\n    alt = query.get('allelic_atac_alt_reads')\n    ref = query.get('allelic_atac_ref_reads')\n    delta = query.get('motif_delta_logodds')\n    pip = query.get('finemap_pip')\n    coding = query.get('coding_ld_r2_max')\n    if not all(finite(value) for value in (alt, ref, delta, pip, coding)):\n        return None\n    depth = alt + ref\n    if min(alt, ref) < 0 or depth <= 0 or (alt-ref)*delta <= 0:\n        return None\n    if not 0 < pip <= 1 or not 0 <= coding < 1:\n        return None\n    evidence = sum(count*math.log(2*count/depth) for count in (alt, ref) if count)\n    evidence -= 0.5*math.log(depth)\n    prior = min(1-1e-9, pip*(1-coding))\n    log_odds = evidence + math.log(prior/(1-prior))\n    return log_odds if log_odds >= math.log(19) else None\n\n\ndef predictive_evidence(left, right):\n    if not left or not right or len(left) != len(right):\n        return None\n    aligned = [(first, second) for first, second in zip(left, right) if finite(first) and finite(second)]\n    size = len(aligned)\n    if size < 5:\n        return None\n    mean_left, mean_right = [sum(values)/size for values in zip(*aligned)]\n    centered = [(first-mean_left, second-mean_right) for first, second in aligned]\n    spread = sum(first**2 for first, _ in centered)\n    baseline = sum(second**2 for _, second in centered)*(size/(size-1))**2\n    if min(spread, baseline) <= 1e-12:\n        return None\n    slope = sum(first*second for first, second in centered)/spread\n    residual = 0.0\n    for first, second in centered:\n        leverage = 1/size + first**2/spread\n        if 1-leverage < 1e-8:\n            return None\n        residual += ((second-slope*first)/(1-leverage))**2\n    return -0.5*size*math.log(max(1e-9, residual/baseline)), slope\n\n\ndef contact_decay(queries, targets):\n    domains = {row['query_id']: (row.get('study_id'), row.get('tad_block')) for row in queries}\n    bins = defaultdict(lambda: defaultdict(list))\n    for target in targets:\n        study = target.get('study_id')\n        for key, contact in (target.get('microc_contact_by_query') or {}).items():\n            distance = (target.get('tss_distance_kb_by_query') or {}).get(key)\n            if domains.get(key) != (study, target.get('tad_block')):\n                continue\n            if finite(contact) and finite(distance) and min(contact, distance) > 0:\n                bins[study][math.floor(math.log2(distance))].append((math.log(distance), math.log(contact)))\n    exponents = {}\n    for study, bands in bins.items():\n        centers = sorted(tuple(median(column) for column in zip(*points))\n                         for points in bands.values() if len(points) >= 3)\n        slopes = [(near_contact-far_contact)/(far-near)\n                  for near, near_contact in centers for far, far_contact in centers\n                  if far-near >= math.log(2)]\n        if len(slopes) >= 3:\n            exponents[study] = max(0.0, min(1.5, median(slopes)))\n    return exponents\n\n\ndef pair_evidence(query, target, tests, decay):\n    key = query['query_id']\n    contact = (target.get('microc_contact_by_query') or {}).get(key)\n    distance = (target.get('tss_distance_kb_by_query') or {}).get(key)\n    if not finite(contact) or not finite(distance) or contact <= 0 or distance <= 0:\n        return None\n    profiles = target.get('donor_gene_rna_by_celltype') or {}\n    model = predictive_evidence(query.get('donor_peak_atac'), profiles.get(query['causal_cell_type']))\n    if model is None or model[0] < math.log(20):\n        return None\n    strength, slope = model\n    rivals = [predictive_evidence(query.get('donor_peak_atac'), values)\n              for cell, values in profiles.items() if cell != query['causal_cell_type']]\n    rivals = [model[0] for model in rivals if model is not None]\n    if not rivals:\n        return None\n    contrast = strength - max(0.0, max(rivals))\n    if contrast < math.log(20*tests):\n        return None\n    return math.log(contact) + decay*math.log(distance/100) - math.log1p(math.exp(-contrast)), slope\n\n\ndef solve(queries, targets):\n    decay = contact_decay(queries, targets)\n    by_domain = defaultdict(list)\n    for target in targets:\n        by_domain[target.get('study_id'), target.get('tad_block')].append(target)\n    predictions = []\n    for query in queries:\n        support = variant_support(query)\n        if support is None or not all(query.get(key) for key in ('causal_cell_type', 'disrupted_tf_motif', 'study_id', 'tad_block')):\n            continue\n        alternatives = []\n        measured = [target for target in by_domain[query['study_id'], query['tad_block']]\n                    if all(query['query_id'] in (target.get(name) or {}) for name in\n                           ('microc_contact_by_query', 'tss_distance_kb_by_query'))]\n        for target in measured:\n            evidence = pair_evidence(query, target, len(measured), decay.get(query['study_id'], 0.0))\n            if evidence is not None:\n                strength, concordance = evidence\n                alternatives.append((strength, target['target_id'], concordance))\n        if alternatives:\n            strength, target_id, concordance = max(alternatives)\n            direction = 'activating' if concordance > 0 else 'repressing'\n            predictions.append(dict(query_id=query['query_id'], target_id=target_id,\n                                    claim=query['causal_cell_type']+':'+direction,\n                                    secondary_claim=query['disrupted_tf_motif'],\n                                    score=strength-math.log1p(math.exp(-support))))\n    return sorted(predictions, key=lambda row: (-row['score'], row['query_id'], row['target_id']))[:150]\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=__doc__)\n    for field in ('queries', 'targets', 'samples', 'out'):\n        parser.add_argument('--'+field, type=Path, required=True)\n    args = parser.parse_args()\n    rows = solve(read_rows(args.queries), read_rows(args.targets))\n    with args.out.open('w', encoding='utf-8') as output:\n        for row in rows:\n            print(json.dumps(row, allow_nan=False), file=output)\n\n\nif __name__ == '__main__':\n    main()\n"
+}

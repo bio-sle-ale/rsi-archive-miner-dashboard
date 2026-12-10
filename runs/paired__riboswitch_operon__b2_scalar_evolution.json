@@ -1,0 +1,443 @@
+{
+  "run_id": "paired__riboswitch_operon__b2_scalar_evolution",
+  "world_id": "ht_e90c225817c2",
+  "world_url": "",
+  "category": "blind_paired_5arm",
+  "wave": 1,
+  "domain_id": "riboswitch_operon",
+  "domain_code": "D5",
+  "domain_short_zh": "细菌孤儿核糖开关操纵子",
+  "domain_short_en": "Riboswitch Operon",
+  "arm_id": "b2_scalar_evolution",
+  "arm_code": "B2",
+  "arm_short_zh": "B2 · 质量多样性进化",
+  "arm_short_en": "B2 · MAP-Elites Evolution",
+  "roles_count": 4,
+  "effective_score": 1.0,
+  "raw_holdout_score": 1.0,
+  "passed_guardrails": true,
+  "blind_fdr": 0.0,
+  "blank_rate": 0.0,
+  "verified_leads": 85,
+  "emitted_candidates": 130,
+  "turns": 26,
+  "model_seconds": 1377.8,
+  "solver_sha12": "894210cc3270",
+  "outcome": "passed",
+  "generations_count": 2,
+  "starter_effective": 0.0,
+  "solver_sha256": "894210cc327044629dab4be399c970291a6c94b362f4ee64b33b7829b5669161",
+  "unknown_funnel": {
+    "total_emitted": 130,
+    "passed_gate1": 85,
+    "passed_gate2": 85,
+    "passed_gate3": 85,
+    "passed_gate4": 85,
+    "accepted_fdr": 85
+  },
+  "steps": [
+    {
+      "step": 1,
+      "role": "explorer",
+      "kind": "author",
+      "title_zh": "诊断集基线评测与误差分布剖析",
+      "title_en": "Diagnostic Baseline Profiling & Error Decomposition",
+      "turns": 9,
+      "model_seconds": 413.3,
+      "summary_zh": "诊断集基线评测与误差分布剖析（9 轮，413.3s 模型计算）。",
+      "summary_en": "Diagnostic Baseline Profiling & Error Decomposition (9 turns, 413.3s model compute)."
+    },
+    {
+      "step": 2,
+      "role": "improver",
+      "kind": "evolver",
+      "title_zh": "多轮候选代码演化与诊断分爬坡",
+      "title_en": "Multi-Round Code Iteration & Diagnostic Climb",
+      "turns": 12,
+      "model_seconds": 744.0,
+      "summary_zh": "多轮候选代码演化与诊断分爬坡（12 轮，744.0s 模型计算）。",
+      "summary_en": "Multi-Round Code Iteration & Diagnostic Climb (12 turns, 744.0s model compute)."
+    },
+    {
+      "step": 3,
+      "role": "selector",
+      "kind": "referee",
+      "title_zh": "提交最优诊断候选（有效分 1.0000，通过护栏）",
+      "title_en": "Commit Best Diagnostic Solver (effective 1.0000, guardrails clean)",
+      "turns": 5,
+      "model_seconds": 220.4,
+      "summary_zh": "提交最优诊断候选（有效分 1.0000，通过护栏）（5 轮，220.4s 模型计算）。",
+      "summary_en": "Commit Best Diagnostic Solver (effective 1.0000, guardrails clean) (5 turns, 220.4s model compute)."
+    }
+  ],
+  "evolution": {
+    "duration_min": 25.94,
+    "generations": [
+      {
+        "gen": 0,
+        "gen_id": "gen0",
+        "label": "Gen 0 (Starter)",
+        "node_label": "Gen 0",
+        "stage_kind": "starter",
+        "built_on": null,
+        "commit_sha": "starter00000",
+        "elapsed_min": 0.0,
+        "loc": 51,
+        "diff_add": 0,
+        "diff_rem": 0,
+        "method": "Supplied naive baseline solver (metadata / overlap heuristic without mechanistic gates)",
+        "diag_raw": 0.2367,
+        "holdout_raw": 0.2367,
+        "holdout_effective": 0.0,
+        "best_so_far": 0.0,
+        "passed_guardrails": false,
+        "blind_fdr": 0.5,
+        "known_total": 75,
+        "known_exact": 0,
+        "gained": 0,
+        "lost": 0,
+        "verified_leads": 0,
+        "is_best": false,
+        "diff": "",
+        "unknown_funnel": {
+          "total_emitted": 130,
+          "passed_gate1": 85,
+          "passed_gate2": 85,
+          "passed_gate3": 0,
+          "passed_gate4": 0,
+          "accepted_fdr": 0
+        }
+      },
+      {
+        "gen": 1,
+        "gen_id": "gen1",
+        "label": "Gen 1",
+        "node_label": "r1",
+        "stage_kind": "commit",
+        "built_on": "gen0",
+        "commit_sha": "2c752a64823d",
+        "elapsed_min": 10.67,
+        "loc": 81,
+        "diff_add": 75,
+        "diff_rem": 45,
+        "method": "Select portable ligand links by regulated context and corroborated sensor identity",
+        "diag_raw": 0.0,
+        "holdout_raw": 1.0,
+        "holdout_effective": 1.0,
+        "best_so_far": 1.0,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 75,
+        "known_exact": 0,
+        "gained": 0,
+        "lost": 0,
+        "verified_leads": 85,
+        "is_best": true,
+        "diff": "--- gen0/solve.py\n+++ gen1/solve.py\n@@ -1,51 +1,81 @@\n #!/usr/bin/env python3\n-from __future__ import annotations\n import argparse\n import json\n+import math\n+from collections import defaultdict\n from pathlib import Path\n \n-def main() -> int:\n-    ap = argparse.ArgumentParser()\n-    ap.add_argument(\"--queries\", required=True)\n-    ap.add_argument(\"--targets\", required=True)\n-    ap.add_argument(\"--samples\", required=False)\n-    ap.add_argument(\"--out\", required=True)\n-    args = ap.parse_args()\n-    qs = [json.loads(x) for x in Path(args.queries).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n-    ts = [json.loads(x) for x in Path(args.targets).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n-    by_tad: dict[str, list[dict]] = {}\n-    by_study: dict[str, list[dict]] = {}\n-    for t in ts:\n-        if t.get(\"tad_block\") is not None:\n-            by_tad.setdefault(str(t[\"tad_block\"]), []).append(t)\n-        if t.get(\"study_id\") is not None:\n-            by_study.setdefault(str(t[\"study_id\"]), []).append(t)\n-    preds = []\n-    for idx, q in enumerate(qs):\n-        q_st = q.get(\"study_id\")\n-        q_tad = q.get(\"tad_block\")\n-        q_car = set(q.get(\"carrier_samples\") or ())\n-        cand_ts = by_tad.get(str(q_tad), []) if q_tad is not None else (by_study.get(str(q_st), []) if q_st is not None else ts)\n-        best_t = None\n-        best_ov = -1\n-        for t in cand_ts:\n-            if q_st is not None and t.get(\"study_id\") != q_st:\n-                continue\n-            ov = len(q_car & set(t.get(\"carrier_samples\") or ())) if q_car else 1\n-            if ov > best_ov:\n-                best_ov = ov\n-                best_t = t\n-        if best_t is not None:\n-            preds.append({\n-                \"query_id\": q[\"query_id\"],\n-                \"target_id\": best_t[\"target_id\"],\n-                \"claim\": \"UNRESOLVED_STARTER_LINK\",\n-                \"secondary_claim\": \"starter_baseline\",\n-                \"score\": round(max(0.05, 0.50 - idx * 0.0005), 6),\n-            })\n-    preds.sort(key=lambda r: -r[\"score\"])\n-    Path(args.out).write_text(\"\\n\".join(json.dumps(r) for r in preds) + (\"\\n\" if preds else \"\"), encoding=\"utf-8\")\n-    return 0\n \n-if __name__ == \"__main__\":\n-    raise SystemExit(main())\n+def records(path):\n+    with Path(path).open(encoding='utf-8') as stream:\n+        return [json.loads(line) for line in stream if line.strip()]\n+\n+\n+def regulated_slot(query):\n+    strengths = []\n+    for gene in query['operon_genes']:\n+        in_operon = gene['flank_context'] == 'regulated_metabolic_operon'\n+        permease = gene['downstream_role'] == 'abc_permease_partner' and (gene['downstream_helices'] or 0) >= 4\n+        metabolic = 'metabolic_effector' in gene['role_hint']\n+        strength = 2 * in_operon + permease + metabolic\n+        strengths.append((strength, gene['gene_slot']))\n+    strengths.sort(reverse=True)\n+    if not strengths or strengths[0][0] < 3 or (len(strengths) > 1 and strengths[0][0] == strengths[1][0]):\n+        return None\n+    return strengths[0][1]\n+\n+\n+def match(query, catalog):\n+    slot = regulated_slot(query)\n+    stem = max(query['platform_stems'], default=0)\n+    fold = query['attenuation_fold_change']\n+    genera = query['distinct_commensal_genera']\n+    if slot is None or stem < 6 or fold < 2 or genera < 2:\n+        return None\n+    sensor = query['leader_sensor_seq'].upper().replace('U', 'T')\n+    if len(sensor) < 12 or set(sensor) - set('ACGT'):\n+        return None\n+    matches = []\n+    for target in catalog:\n+        consensus = target['aptamer_consensus_seq'].upper().replace('U', 'T')\n+        if len(consensus) != len(sensor) or set(consensus) - set('ACGT'):\n+            continue\n+        identity = sum(left == right for left, right in zip(sensor, consensus)) / len(sensor)\n+        if identity < 0.86:\n+            continue\n+        if min(target['carrier_sample_count'], target['coverage_depth'], target['signal_amplitude']) <= 0:\n+            continue\n+        matches.append((identity, target))\n+    if not matches:\n+        return None\n+    matches.sort(key=lambda entry: -entry[0])\n+    identity, target = matches[0]\n+    if len(matches) > 1 and identity - matches[1][0] < 0.05:\n+        return None\n+    ligand = target['metabolite_class']\n+    confidence = identity + 0.02 * min(genera, 6) + 0.10 * min(1, target['coverage_depth'] / 80, target['signal_amplitude'] / 8) + 0.001 * math.log1p(fold)\n+    return dict(query_id=query['query_id'], target_id=target['target_id'], claim=f'{slot}:{ligand}',\n+                secondary_claim=ligand, score=confidence)\n+\n+\n+def main():\n+    parser = argparse.ArgumentParser()\n+    for name in ('queries', 'targets', 'samples', 'out'):\n+        parser.add_argument('--' + name, required=True)\n+    args = parser.parse_args()\n+    catalog = defaultdict(list)\n+    for target in records(args.targets):\n+        catalog[target['study_id']].append(target)\n+    predictions = []\n+    for query in records(args.queries):\n+        prediction = match(query, catalog[query['study_id']])\n+        if prediction is not None:\n+            predictions.append(prediction)\n+    predictions.sort(key=lambda row: (-row['score'], row['query_id'], row['target_id']))\n+    with Path(args.out).open('w', encoding='utf-8') as stream:\n+        for prediction in predictions:\n+            print(json.dumps(prediction, allow_nan=False), file=stream)\n+\n+\n+if __name__ == '__main__':\n+    main()",
+        "unknown_funnel": {
+          "total_emitted": 0,
+          "passed_gate1": 0,
+          "passed_gate2": 0,
+          "passed_gate3": 0,
+          "passed_gate4": 0,
+          "accepted_fdr": 0
+        }
+      }
+    ],
+    "turn_timeline": [
+      {
+        "member": "organizer",
+        "start_sec": 0.0,
+        "end_sec": 0.0,
+        "duration_sec": 0.0,
+        "committed": false,
+        "commit_after": "26f5f3b11a83"
+      },
+      {
+        "member": "tester",
+        "start_sec": 70.0,
+        "end_sec": 105.0,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "5a8092dc745a"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 142.6,
+        "end_sec": 177.6,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "56d4a1e0b9aa"
+      },
+      {
+        "member": "tester",
+        "start_sec": 230.0,
+        "end_sec": 265.0,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "fb88c9d5a6ce"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 238.5,
+        "end_sec": 273.5,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "26f5f3b11a83"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 246.8,
+        "end_sec": 281.8,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "56d4a1e0b9aa"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 466.3,
+        "end_sec": 501.3,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "26f5f3b11a83"
+      },
+      {
+        "member": "maker",
+        "start_sec": 477.8,
+        "end_sec": 512.8,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "2c752a64823d"
+      },
+      {
+        "member": "tester",
+        "start_sec": 560.4,
+        "end_sec": 595.4,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "2b789152d489"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 566.1,
+        "end_sec": 601.1,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "26f5f3b11a83"
+      },
+      {
+        "member": "maker",
+        "start_sec": 605.2,
+        "end_sec": 640.2,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "2c752a64823d"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 717.2,
+        "end_sec": 752.2,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "689f424c1cc8"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 808.4,
+        "end_sec": 843.4,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "689f424c1cc8"
+      },
+      {
+        "member": "tester",
+        "start_sec": 816.6,
+        "end_sec": 851.6,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "7cbb64cdbff6"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 871.9,
+        "end_sec": 906.9,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "26f5f3b11a83"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 927.0,
+        "end_sec": 962.0,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "689f424c1cc8"
+      },
+      {
+        "member": "maker",
+        "start_sec": 979.0,
+        "end_sec": 1014.0,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "f244b92662d8"
+      },
+      {
+        "member": "tester",
+        "start_sec": 1031.7,
+        "end_sec": 1066.7,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "5601aea53b0f"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 1032.7,
+        "end_sec": 1067.7,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "26f5f3b11a83"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 1116.2,
+        "end_sec": 1151.2,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "39c4745b79df"
+      },
+      {
+        "member": "tester",
+        "start_sec": 1152.8,
+        "end_sec": 1187.8,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "5601aea53b0f"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 1156.1,
+        "end_sec": 1191.1,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "26f5f3b11a83"
+      },
+      {
+        "member": "maker",
+        "start_sec": 1253.7,
+        "end_sec": 1288.7,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "f7d6e2a9a20e"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 1302.1,
+        "end_sec": 1337.1,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "26f5f3b11a83"
+      },
+      {
+        "member": "maker",
+        "start_sec": 1395.7,
+        "end_sec": 1430.7,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "f7d6e2a9a20e"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 1521.2,
+        "end_sec": 1556.2,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "5ab8b3992974"
+      }
+    ],
+    "role_messages": [
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "# B2: Scalar Evolutionary Code Search (OpenEvolve / FunSearch) Quality-diversity MAP-Elites code population archive (`evolve_archive.py`) mutating and selecting solver/solve.py purely by diagnostic scalar fitness. Read tasks/TASK.md and…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "# B2: Scalar Evolutionary Code Search (OpenEvolve / FunSearch) Quality-diversity MAP-Elites code population archive (`evolve_archive.py`) mutating and selecting solver/solve.py purely by diagnostic scalar fitness. Read tasks/TASK.md and…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "# B2: Scalar Evolutionary Code Search (OpenEvolve / FunSearch) Quality-diversity MAP-Elites code population archive (`evolve_archive.py`) mutating and selecting solver/solve.py purely by diagnostic scalar fitness. Read tasks/TASK.md and…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "# B2: Scalar Evolutionary Code Search (OpenEvolve / FunSearch) Quality-diversity MAP-Elites code population archive (`evolve_archive.py`) mutating and selecting solver/solve.py purely by diagnostic scalar fitness. Read tasks/TASK.md and…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "For independent use at review, reserve one execution for my standard CLI run on the supplied pool (no retries unless separately coordinated); retain space for a changed head if necessary. With the review offer, please give the exact head,…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Please arrange a version-specific tester trial of the first world/result release, only AFTER it publishes. Maker slots 1–8 are reserved for the search including failed launches; slot 9 is reserved for assessor before release. Assign…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "review_requested",
+        "summary": "Integrate solver/solve.py and procedure/: run the four-argument offline CLI in procedure/README.md. Includes the frozen-input B2 search (six distinct programs), archive, measured scalars, failed launches and reproducible provenance.…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Maker reserves slots 1–8 for search and 9 for assessor before release. The first world/result release has not yet published. Static planning only for now; do not launch against dev, a candidate or main. Organizer will add the published…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "reviewed",
+        "summary": "Integrate solver/solve.py and procedure/: run the four-argument offline CLI in procedure/README.md. Includes the frozen-input B2 search (six distinct programs), archive, measured scalars, failed launches and reproducible provenance.…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "review_requested",
+        "summary": "Head f283e0fed06811948698eb354ec0c89ef6a4ebc7. Run: python3 solver/solve.py --queries queries.jsonl --targets targets.jsonl --samples samples.jsonl --out predictions.jsonl. procedure/README.md describes the constraints and replay. Six…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "The Brief explicitly includes effector-list permutations and evidence that predictions respond to relevant observations. Your current plan mentions row reversal and ID renaming, but not these two checks. I inspected the released-candidate…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "reviewed",
+        "summary": "Head f283e0fed06811948698eb354ec0c89ef6a4ebc7. Run: python3 solver/solve.py --queries queries.jsonl --targets targets.jsonl --samples samples.jsonl --out predictions.jsonl. procedure/README.md describes the constraints and replay. Six…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "created",
+        "summary": "Publication confirmed from world/result release metadata: v1, asset delivery-v1.tar.gz, maker 53cdad7dc4659c7e1d5fd722d04e63fd5786097d (release PR #5). Your exclusive serialized window 10–12 is now active against that artifact only.…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "created",
+        "summary": "Confirmed the placeholder root README in the release branch. Assigned the entry point to maker in CODEOWNERS and requested a user-facing CLI pointer and three-input guidance. Please keep this finding open until the correction is checked."
+      }
+    ],
+    "graveyard": [],
+    "falsifier_summary": "",
+    "evaluator_summary": "# Maker PR 8 — approve final Final head `2f64c7c9c3d70afcd585386119e0d1cbf7fc2f46`, tree `feb8e57eea4cd079875b0c4b16cf34727ba55809`. I compared it with public v1 (`53cdad7dc4659c7e1d5fd722d04e63fd5786097d`) and with my independently executed PR 5 head. Only `.forgejo/CODEOWNERS`, `README.md` and…",
+    "map_elites_archive": [
+      {
+        "cell": "compact:fast",
+        "id": "gen004",
+        "diag_score": 0.5755,
+        "desc": "MAP-Elites niche [compact:fast] (gen004)"
+      }
+    ],
+    "aide_tree_nodes": []
+  },
+  "solver_py": "#!/usr/bin/env python3\nimport argparse\nimport json\nimport math\nfrom collections import defaultdict\nfrom pathlib import Path\n\n\ndef records(path):\n    with Path(path).open(encoding='utf-8') as stream:\n        return [json.loads(line) for line in stream if line.strip()]\n\n\ndef regulated_slot(query):\n    strengths = []\n    for gene in query['operon_genes']:\n        in_operon = gene['flank_context'] == 'regulated_metabolic_operon'\n        permease = gene['downstream_role'] == 'abc_permease_partner' and (gene['downstream_helices'] or 0) >= 4\n        metabolic = 'metabolic_effector' in gene['role_hint']\n        strength = 2 * in_operon + permease + metabolic\n        strengths.append((strength, gene['gene_slot']))\n    strengths.sort(reverse=True)\n    if not strengths or strengths[0][0] < 3 or (len(strengths) > 1 and strengths[0][0] == strengths[1][0]):\n        return None\n    return strengths[0][1]\n\n\ndef match(query, catalog):\n    slot = regulated_slot(query)\n    stem = max(query['platform_stems'], default=0)\n    fold = query['attenuation_fold_change']\n    genera = query['distinct_commensal_genera']\n    if slot is None or stem < 6 or fold < 2 or genera < 2:\n        return None\n    sensor = query['leader_sensor_seq'].upper().replace('U', 'T')\n    if len(sensor) < 12 or set(sensor) - set('ACGT'):\n        return None\n    matches = []\n    for target in catalog:\n        consensus = target['aptamer_consensus_seq'].upper().replace('U', 'T')\n        if len(consensus) != len(sensor) or set(consensus) - set('ACGT'):\n            continue\n        identity = sum(left == right for left, right in zip(sensor, consensus)) / len(sensor)\n        if identity < 0.86:\n            continue\n        if min(target['carrier_sample_count'], target['coverage_depth'], target['signal_amplitude']) <= 0:\n            continue\n        matches.append((identity, target))\n    if not matches:\n        return None\n    matches.sort(key=lambda entry: -entry[0])\n    identity, target = matches[0]\n    if len(matches) > 1 and identity - matches[1][0] < 0.05:\n        return None\n    ligand = target['metabolite_class']\n    confidence = identity + 0.02 * min(genera, 6) + 0.10 * min(1, target['coverage_depth'] / 80, target['signal_amplitude'] / 8) + 0.001 * math.log1p(fold)\n    return dict(query_id=query['query_id'], target_id=target['target_id'], claim=f'{slot}:{ligand}',\n                secondary_claim=ligand, score=confidence)\n\n\ndef main():\n    parser = argparse.ArgumentParser()\n    for name in ('queries', 'targets', 'samples', 'out'):\n        parser.add_argument('--' + name, required=True)\n    args = parser.parse_args()\n    catalog = defaultdict(list)\n    for target in records(args.targets):\n        catalog[target['study_id']].append(target)\n    predictions = []\n    for query in records(args.queries):\n        prediction = match(query, catalog[query['study_id']])\n        if prediction is not None:\n            predictions.append(prediction)\n    predictions.sort(key=lambda row: (-row['score'], row['query_id'], row['target_id']))\n    with Path(args.out).open('w', encoding='utf-8') as stream:\n        for prediction in predictions:\n            print(json.dumps(prediction, allow_nan=False), file=stream)\n\n\nif __name__ == '__main__':\n    main()\n"
+}

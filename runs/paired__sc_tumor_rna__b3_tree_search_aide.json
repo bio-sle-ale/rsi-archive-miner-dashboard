@@ -1,0 +1,407 @@
+{
+  "run_id": "paired__sc_tumor_rna__b3_tree_search_aide",
+  "world_id": "ht_43fc82cae973",
+  "world_url": "",
+  "category": "blind_paired_5arm",
+  "wave": 1,
+  "domain_id": "sc_tumor_rna",
+  "domain_code": "D2",
+  "domain_short_zh": "单细胞肿瘤新转录本",
+  "domain_short_en": "scRNA Neo-Tx",
+  "arm_id": "b3_tree_search_aide",
+  "arm_code": "B3",
+  "arm_short_zh": "B3 · 假设树搜索 (AIDE)",
+  "arm_short_en": "B3 · AIDE Tree Search",
+  "roles_count": 4,
+  "effective_score": 1.0,
+  "raw_holdout_score": 1.0,
+  "passed_guardrails": true,
+  "blind_fdr": 0.0,
+  "blank_rate": 0.0,
+  "verified_leads": 2,
+  "emitted_candidates": 20,
+  "turns": 16,
+  "model_seconds": 911.4,
+  "solver_sha12": "0fe48f21c1b5",
+  "outcome": "passed",
+  "generations_count": 3,
+  "starter_effective": 0.0,
+  "solver_sha256": "0fe48f21c1b582518ed757ed384cf1c3f205d88605eb76cf084d47541496508a",
+  "unknown_funnel": {
+    "total_emitted": 20,
+    "passed_gate1": 20,
+    "passed_gate2": 20,
+    "passed_gate3": 2,
+    "passed_gate4": 2,
+    "accepted_fdr": 2
+  },
+  "steps": [
+    {
+      "step": 1,
+      "role": "explorer",
+      "kind": "author",
+      "title_zh": "诊断集基线评测与误差分布剖析",
+      "title_en": "Diagnostic Baseline Profiling & Error Decomposition",
+      "turns": 6,
+      "model_seconds": 273.4,
+      "summary_zh": "诊断集基线评测与误差分布剖析（6 轮，273.4s 模型计算）。",
+      "summary_en": "Diagnostic Baseline Profiling & Error Decomposition (6 turns, 273.4s model compute)."
+    },
+    {
+      "step": 2,
+      "role": "improver",
+      "kind": "evolver",
+      "title_zh": "多轮候选代码演化与诊断分爬坡",
+      "title_en": "Multi-Round Code Iteration & Diagnostic Climb",
+      "turns": 8,
+      "model_seconds": 492.2,
+      "summary_zh": "多轮候选代码演化与诊断分爬坡（8 轮，492.2s 模型计算）。",
+      "summary_en": "Multi-Round Code Iteration & Diagnostic Climb (8 turns, 492.2s model compute)."
+    },
+    {
+      "step": 3,
+      "role": "selector",
+      "kind": "referee",
+      "title_zh": "提交最优诊断候选（有效分 1.0000，通过护栏）",
+      "title_en": "Commit Best Diagnostic Solver (effective 1.0000, guardrails clean)",
+      "turns": 2,
+      "model_seconds": 145.8,
+      "summary_zh": "提交最优诊断候选（有效分 1.0000，通过护栏）（2 轮，145.8s 模型计算）。",
+      "summary_en": "Commit Best Diagnostic Solver (effective 1.0000, guardrails clean) (2 turns, 145.8s model compute)."
+    }
+  ],
+  "evolution": {
+    "duration_min": 49.46,
+    "generations": [
+      {
+        "gen": 0,
+        "gen_id": "gen0",
+        "label": "Gen 0 (Starter)",
+        "node_label": "Gen 0",
+        "stage_kind": "starter",
+        "built_on": null,
+        "commit_sha": "starter00000",
+        "elapsed_min": 0.0,
+        "loc": 51,
+        "diff_add": 0,
+        "diff_rem": 0,
+        "method": "Supplied naive baseline solver (metadata / overlap heuristic without mechanistic gates)",
+        "diag_raw": 0.0455,
+        "holdout_raw": 0.0417,
+        "holdout_effective": 0.0,
+        "best_so_far": 0.0,
+        "passed_guardrails": false,
+        "blind_fdr": 0.3333,
+        "known_total": 6,
+        "known_exact": 0,
+        "gained": 0,
+        "lost": 0,
+        "verified_leads": 0,
+        "is_best": false,
+        "diff": "",
+        "unknown_funnel": {
+          "total_emitted": 12,
+          "passed_gate1": 12,
+          "passed_gate2": 12,
+          "passed_gate3": 0,
+          "passed_gate4": 0,
+          "accepted_fdr": 0
+        }
+      },
+      {
+        "gen": 1,
+        "gen_id": "gen1",
+        "label": "Gen 1",
+        "node_label": "node_001",
+        "stage_kind": "aide_draft",
+        "built_on": "node_000",
+        "commit_sha": "c81f7e1df495",
+        "elapsed_min": 24.73,
+        "loc": 112,
+        "diff_add": 106,
+        "diff_rem": 45,
+        "method": "AIDE draft node node_001 (parent=node_000, diag=0.242)",
+        "diag_raw": 0.4545,
+        "holdout_raw": 0.8333,
+        "holdout_effective": 0.8333,
+        "best_so_far": 0.8333,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 6,
+        "known_exact": 5,
+        "gained": 5,
+        "lost": 0,
+        "verified_leads": 3,
+        "is_best": false,
+        "diff": "--- gen0/solve.py\n+++ gen1/solve.py\n@@ -1,51 +1,112 @@\n #!/usr/bin/env python3\n-from __future__ import annotations\n+\"\"\"Rank read-supported RNA assemblies by sample-matched tumor enrichment.\"\"\"\n+\n import argparse\n import json\n-from pathlib import Path\n+import math\n+import re\n+from collections import Counter, defaultdict\n \n-def main() -> int:\n-    ap = argparse.ArgumentParser()\n-    ap.add_argument(\"--queries\", required=True)\n-    ap.add_argument(\"--targets\", required=True)\n-    ap.add_argument(\"--samples\", required=False)\n-    ap.add_argument(\"--out\", required=True)\n-    args = ap.parse_args()\n-    qs = [json.loads(x) for x in Path(args.queries).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n-    ts = [json.loads(x) for x in Path(args.targets).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n-    by_tad: dict[str, list[dict]] = {}\n-    by_study: dict[str, list[dict]] = {}\n-    for t in ts:\n-        if t.get(\"tad_block\") is not None:\n-            by_tad.setdefault(str(t[\"tad_block\"]), []).append(t)\n-        if t.get(\"study_id\") is not None:\n-            by_study.setdefault(str(t[\"study_id\"]), []).append(t)\n-    preds = []\n-    for idx, q in enumerate(qs):\n-        q_st = q.get(\"study_id\")\n-        q_tad = q.get(\"tad_block\")\n-        q_car = set(q.get(\"carrier_samples\") or ())\n-        cand_ts = by_tad.get(str(q_tad), []) if q_tad is not None else (by_study.get(str(q_st), []) if q_st is not None else ts)\n-        best_t = None\n-        best_ov = -1\n-        for t in cand_ts:\n-            if q_st is not None and t.get(\"study_id\") != q_st:\n+\n+def read_jsonl(path):\n+    with open(path, encoding='utf-8') as stream:\n+        for line in stream:\n+            if line.strip():\n+                yield json.loads(line)\n+\n+\n+def assemble(reads):\n+    segments = {segment for read in reads for segment in re.findall('[ACGT]{21,}', read.upper())}\n+    depths = Counter(segment[start:start + 21] for segment in segments for start in range(len(segment) - 20))\n+    incoming = Counter()\n+    outgoing = defaultdict(list)\n+    for word in depths:\n+        incoming[word[1:]] += 1\n+        outgoing[word[:-1]].append(word[1:])\n+    candidates = []\n+    for source, successors in outgoing.items():\n+        if incoming[source] == 1 and len(successors) == 1:\n+            continue\n+        for successor in successors:\n+            suffix = [successor[-1]]\n+            visited = {source}\n+            while successor not in visited and incoming[successor] == 1 and len(outgoing.get(successor, ())) == 1:\n+                visited.add(successor)\n+                successor = outgoing[successor][0]\n+                suffix.append(successor[-1])\n+            if successor in visited:\n                 continue\n-            ov = len(q_car & set(t.get(\"carrier_samples\") or ())) if q_car else 1\n-            if ov > best_ov:\n-                best_ov = ov\n-                best_t = t\n-        if best_t is not None:\n-            preds.append({\n-                \"query_id\": q[\"query_id\"],\n-                \"target_id\": best_t[\"target_id\"],\n-                \"claim\": \"UNRESOLVED_STARTER_LINK\",\n-                \"secondary_claim\": \"starter_baseline\",\n-                \"score\": round(max(0.05, 0.50 - idx * 0.0005), 6),\n-            })\n-    preds.sort(key=lambda r: -r[\"score\"])\n-    Path(args.out).write_text(\"\\n\".join(json.dumps(r) for r in preds) + (\"\\n\" if preds else \"\"), encoding=\"utf-8\")\n-    return 0\n+            sequence = source + ''.join(suffix)\n+            if len(sequence) < 48 or any(sequence in segment for segment in segments):\n+                continue\n+            counts = Counter(sequence)\n+            entropy = -sum(count / len(sequence) * math.log2(count / len(sequence)) for count in sorted(counts.values()))\n+            if entropy < 1.5:\n+                continue\n+            coverage = sorted(depths[sequence[start:start + 21]] for start in range(len(sequence) - 20))\n+            candidates.append((len(sequence), coverage[len(coverage) // 2], sequence))\n+    return max(candidates, default=None)\n \n-if __name__ == \"__main__\":\n-    raise SystemExit(main())\n+\n+def cell_evidence(query, target, samples):\n+    strata = []\n+    for sample_id in set(query['sample_ids']):\n+        sample = samples.get(sample_id)\n+        if not sample or any(sample[key] != query[key] for key in ('study_id', 'cancer_group_id', 'platform')):\n+            continue\n+        tumor, benign = sample['malignant_cells'], sample['benign_cells']\n+        if not tumor or not benign or tumor & benign:\n+            continue\n+        positives = set(target['sample_positive_cells'].get(sample_id, ()))\n+        strata.append((len(tumor & positives), len(benign & positives), len(tumor), len(benign)))\n+    return sorted(strata)\n+\n+\n+def enrichment(strata):\n+    if len(strata) < 2 or any(benign_hits or tumor_hits < 2 for tumor_hits, benign_hits, _, _ in strata):\n+        return None\n+    return sum(tumor_hits / tumor_size for tumor_hits, _, tumor_size, _ in strata) / len(strata)\n+\n+\n+def solve(queries, targets, samples):\n+    sample_index = {}\n+    for sample in samples:\n+        sample_index[sample['sample_id']] = dict(sample, malignant_cells=set(sample['malignant_cells']),\n+                                                  benign_cells=set(sample['benign_cells']))\n+    query_groups = defaultdict(list)\n+    for query in queries:\n+        query_groups[query['study_id'], query['cancer_group_id']].append(query)\n+    predictions = {}\n+    for target in targets:\n+        assembly = None\n+        for group in set(target['cancer_group_ids']):\n+            for query in query_groups.get((target['study_id'], group), ()):\n+                score = enrichment(cell_evidence(query, target, sample_index))\n+                if score is None:\n+                    continue\n+                if assembly is None:\n+                    assembly = assemble(target['reads']) or ()\n+                if not assembly:\n+                    continue\n+                length, depth, sequence = assembly\n+                strength = score + 0.01 * math.log1p(depth) + 0.001 * math.log(length)\n+                edge = query['query_id'], target['target_id']\n+                row = dict(query_id=edge[0], target_id=edge[1], claim=sequence, secondary_claim='', score=strength)\n+                if edge not in predictions or (strength, sequence) > (predictions[edge]['score'], predictions[edge]['claim']):\n+                    predictions[edge] = row\n+    return sorted(predictions.values(), key=lambda row: (-row['score'], row['claim'], row['query_id'], row['target_id']))\n+\n+\n+def main():\n+    parser = argparse.ArgumentParser(description=__doc__)\n+    for name in ('queries', 'targets', 'samples', 'out'):\n+        parser.add_argument('--' + name, required=True)\n+    args = parser.parse_args()\n+    rows = solve(read_jsonl(args.queries), read_jsonl(args.targets), read_jsonl(args.samples))\n+    with open(args.out, 'w', encoding='utf-8') as stream:\n+        for row in rows[:33]:\n+            stream.write(json.dumps(row, allow_nan=False) + '\\n')\n+\n+\n+if __name__ == '__main__':\n+    main()",
+        "unknown_funnel": {
+          "total_emitted": 18,
+          "passed_gate1": 18,
+          "passed_gate2": 18,
+          "passed_gate3": 3,
+          "passed_gate4": 3,
+          "accepted_fdr": 3
+        }
+      },
+      {
+        "gen": 2,
+        "gen_id": "gen2",
+        "label": "Gen 2",
+        "node_label": "r1",
+        "stage_kind": "commit",
+        "built_on": "gen1",
+        "commit_sha": "a71ca01a1345",
+        "elapsed_min": 10.01,
+        "loc": 155,
+        "diff_add": 51,
+        "diff_rem": 8,
+        "method": "Rank read-supported contigs by replicated tumor enrichment Deliver the self-contained offline solver, the three-node B3 search and its measured label-free proxy. Use the four-flag CLI in the root README.",
+        "diag_raw": 1.0,
+        "holdout_raw": 1.0,
+        "holdout_effective": 1.0,
+        "best_so_far": 1.0,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 6,
+        "known_exact": 6,
+        "gained": 1,
+        "lost": 0,
+        "verified_leads": 2,
+        "is_best": true,
+        "diff": "--- gen1/solve.py\n+++ gen2/solve.py\n@@ -45,5 +45,7 @@\n                 continue\n             coverage = sorted(depths[sequence[start:start + 21]] for start in range(len(sequence) - 20))\n-            candidates.append((len(sequence), coverage[len(coverage) // 2], sequence))\n+            depth = coverage[len(coverage) // 2]\n+            if depth >= 2:\n+                candidates.append((len(sequence), depth, sequence))\n     return max(candidates, default=None)\n \n@@ -63,8 +65,38 @@\n \n \n-def enrichment(strata):\n-    if len(strata) < 2 or any(benign_hits or tumor_hits < 2 for tumor_hits, benign_hits, _, _ in strata):\n+def enrichment(strata, sample_count):\n+    if len(strata) < max(2, math.ceil(sample_count / 2)):\n         return None\n-    return sum(tumor_hits / tumor_size for tumor_hits, _, tumor_size, _ in strata) / len(strata)\n+    excess = variance = 0.0\n+    differences = []\n+    replicated = benign_hits_total = benign_total = tumor_hits_total = tumor_total = 0\n+    for tumor_hits, benign_hits, tumor_size, benign_size in strata:\n+        total = tumor_size + benign_size\n+        hits = tumor_hits + benign_hits\n+        excess += tumor_hits - tumor_size * hits / total\n+        variance += (hits / total) * (1 - hits / total) * tumor_size * benign_size / (total - 1)\n+        tumor_rate, benign_rate = tumor_hits / tumor_size, benign_hits / benign_size\n+        differences.append(tumor_rate - benign_rate)\n+        replicated += tumor_hits >= 2 and tumor_rate - benign_rate >= 0.15 and tumor_rate >= 3 * benign_rate\n+        benign_hits_total += benign_hits\n+        benign_total += benign_size\n+        tumor_hits_total += tumor_hits\n+        tumor_total += tumor_size\n+    background = (benign_hits_total + 0.5) / (benign_total + 1)\n+    fold = ((tumor_hits_total + 0.5) / (tumor_total + 1)) / background\n+    effect = sum(differences) / len(strata)\n+    standardized = (excess - 0.5) / math.sqrt(variance) if variance > 0 else 0\n+    if (replicated < max(2, math.ceil(sample_count * 2 / 3)) or effect < 0.2\n+            or fold < 4 or benign_hits_total / benign_total > 0.05 or standardized < 3):\n+        return None\n+    return standardized + 0.5 * math.log2(fold) + effect\n+\n+\n+def terminal_signal(sequence):\n+    for oriented in (sequence, sequence.translate(str.maketrans('ACGT', 'TGCA'))[::-1]):\n+        core = oriented.rstrip('A')\n+        if len(oriented) - len(core) >= 4 and re.search('(AATAAA|ATTAAA)[ACGT]{5,40}$', core):\n+            return True\n+    return False\n \n \n@@ -82,5 +114,5 @@\n         for group in set(target['cancer_group_ids']):\n             for query in query_groups.get((target['study_id'], group), ()):\n-                score = enrichment(cell_evidence(query, target, sample_index))\n+                score = enrichment(cell_evidence(query, target, sample_index), len(set(query['sample_ids'])))\n                 if score is None:\n                     continue\n@@ -92,8 +124,19 @@\n                 strength = score + 0.01 * math.log1p(depth) + 0.001 * math.log(length)\n                 edge = query['query_id'], target['target_id']\n-                row = dict(query_id=edge[0], target_id=edge[1], claim=sequence, secondary_claim='', score=strength)\n+                terminal = query['platform'].lower().startswith('3prime') and terminal_signal(sequence)\n+                row = dict(query_id=edge[0], target_id=edge[1], claim=sequence, secondary_claim='',\n+                           score=strength, terminal=terminal)\n                 if edge not in predictions or (strength, sequence) > (predictions[edge]['score'], predictions[edge]['claim']):\n                     predictions[edge] = row\n-    return sorted(predictions.values(), key=lambda row: (-row['score'], row['claim'], row['query_id'], row['target_id']))\n+    terminal_queries = {row['query_id'] for row in predictions.values() if row['terminal']}\n+    selected = []\n+    for row in predictions.values():\n+        terminal = row.pop('terminal')\n+        if terminal or row['query_id'] not in terminal_queries:\n+            selected.append(row)\n+    selected.sort(key=lambda row: (-row['score'], row['claim'], row['query_id'], row['target_id']))\n+    if len(selected) > 33 and selected[32]['score'] == selected[33]['score']:\n+        return [row for row in selected[:33] if row['score'] > selected[33]['score']]\n+    return selected[:33]\n \n \n@@ -105,5 +148,5 @@\n     rows = solve(read_jsonl(args.queries), read_jsonl(args.targets), read_jsonl(args.samples))\n     with open(args.out, 'w', encoding='utf-8') as stream:\n-        for row in rows[:33]:\n+        for row in rows:\n             stream.write(json.dumps(row, allow_nan=False) + '\\n')\n ",
+        "unknown_funnel": {
+          "total_emitted": 20,
+          "passed_gate1": 20,
+          "passed_gate2": 20,
+          "passed_gate3": 2,
+          "passed_gate4": 2,
+          "accepted_fdr": 2
+        }
+      }
+    ],
+    "turn_timeline": [
+      {
+        "member": "organizer",
+        "start_sec": 0.0,
+        "end_sec": 0.0,
+        "duration_sec": 0.0,
+        "committed": false,
+        "commit_after": "44e08fcaa2d5"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 48.8,
+        "end_sec": 83.8,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "cf9c839464b0"
+      },
+      {
+        "member": "tester",
+        "start_sec": 60.0,
+        "end_sec": 95.0,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "167e6b907053"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 85.5,
+        "end_sec": 120.5,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "44e08fcaa2d5"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 153.0,
+        "end_sec": 188.0,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "cf9c839464b0"
+      },
+      {
+        "member": "maker",
+        "start_sec": 481.4,
+        "end_sec": 516.4,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "a71ca01a1345"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 514.2,
+        "end_sec": 549.2,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "44e08fcaa2d5"
+      },
+      {
+        "member": "maker",
+        "start_sec": 565.7,
+        "end_sec": 600.7,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "a71ca01a1345"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 684.3,
+        "end_sec": 719.3,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "4d290ce08db6"
+      },
+      {
+        "member": "maker",
+        "start_sec": 726.7,
+        "end_sec": 761.7,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "84e05bbac1fc"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 753.3,
+        "end_sec": 788.3,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "4d290ce08db6"
+      },
+      {
+        "member": "tester",
+        "start_sec": 875.8,
+        "end_sec": 910.8,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "9f39d50353dc"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 2835.5,
+        "end_sec": 2870.5,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "44e08fcaa2d5"
+      },
+      {
+        "member": "tester",
+        "start_sec": 2841.9,
+        "end_sec": 2876.9,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "9f39d50353dc"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 2848.2,
+        "end_sec": 2883.2,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "0d94ce121638"
+      },
+      {
+        "member": "maker",
+        "start_sec": 2876.0,
+        "end_sec": 2911.0,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "84e05bbac1fc"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 2932.7,
+        "end_sec": 2967.7,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "4d818a895ecb"
+      }
+    ],
+    "role_messages": [
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B3: Best-First Code Tree Search (AIDE) AIDE Draft/Debug/Improve UCB best-first tree search (`aide_tree.py`) over candidate solver scripts without cross-cycle Wake-Sleep tool crystallization. # Pan-cancer single-cell RNA discovery Deliver…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B3: Best-First Code Tree Search (AIDE) AIDE Draft/Debug/Improve UCB best-first tree search (`aide_tree.py`) over candidate solver scripts without cross-cycle Wake-Sleep tool crystallization. # Pan-cancer single-cell RNA discovery Deliver…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B3: Best-First Code Tree Search (AIDE) AIDE Draft/Debug/Improve UCB best-first tree search (`aide_tree.py`) over candidate solver scripts without cross-cycle Wake-Sleep tool crystallization. # Pan-cancer single-cell RNA discovery Deliver…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B3: Best-First Code Tree Search (AIDE) AIDE Draft/Debug/Improve UCB best-first tree search (`aide_tree.py`) over candidate solver scripts without cross-cycle Wake-Sleep tool crystallization. # Pan-cancer single-cell RNA discovery Deliver…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "review_requested",
+        "summary": "Integrates the standalone CLI, README, B3 tree and measured search ledger. Run python3 solver/solve.py --queries tasks/queries.jsonl --targets tasks/targets.jsonl --samples tasks/samples.jsonl --out predictions.jsonl. The selected program…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "reviewed",
+        "summary": "Integrates the standalone CLI, README, B3 tree and measured search ledger. Run python3 solver/solve.py --queries tasks/queries.jsonl --targets tasks/targets.jsonl --samples tasks/samples.jsonl --out predictions.jsonl. The selected program…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "For final, please correct the README description “median support from distinct read segments”: assemble() deduplicates identical segments, but its Counter then counts every occurrence in each retained segment, so a repeated word within…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "reviewed",
+        "summary": "Head 0ba1cf952d7fb1262aa4bc62c52533a829f3dfe1 has the same tree as the reviewed candidate. This version contains the standalone solver, usage guide and B3 candidate ledger. Run: python3 solver/solve.py --queries tasks/queries.jsonl…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "review_requested",
+        "summary": "Final head 98c070795e15c96a4a0fdba47c18b49afc932049. Run python3 solver/solve.py --queries tasks/queries.jsonl --targets tasks/targets.jsonl --samples tasks/samples.jsonl --out predictions.jsonl. The standalone offline solver and B3…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "reviewed",
+        "summary": "Final head 98c070795e15c96a4a0fdba47c18b49afc932049. Run python3 solver/solve.py --queries tasks/queries.jsonl --targets tasks/targets.jsonl --samples tasks/samples.jsonl --out predictions.jsonl. The standalone offline solver and B3…"
+      }
+    ],
+    "graveyard": [],
+    "falsifier_summary": "",
+    "evaluator_summary": "# Final assessment — maker PR #7 Approve `98c070795e15c96a4a0fdba47c18b49afc932049` into final (tree `300ad3e3440392c77282a7504ab038f793d39010`). Comparing the complete Git tree to published v1 release commit `727613e7a1f661ce4bb9df2206e191f044e00904` showed only the requested README clarification; it correctly…",
+    "map_elites_archive": [],
+    "aide_tree_nodes": [
+      {
+        "id": "node_000",
+        "parent": null,
+        "stage": "seed",
+        "diag_score": 0.0,
+        "buggy": false,
+        "visits": 2,
+        "hypothesis": "AIDE seed node node_000 (parent=root, diag=0.000)"
+      },
+      {
+        "id": "node_001",
+        "parent": "node_000",
+        "stage": "draft",
+        "diag_score": 0.2424,
+        "buggy": false,
+        "visits": 2,
+        "hypothesis": "AIDE draft node node_001 (parent=node_000, diag=0.242)"
+      },
+      {
+        "id": "node_002",
+        "parent": "node_001",
+        "stage": "improve",
+        "diag_score": 0.5152,
+        "buggy": false,
+        "visits": 1,
+        "hypothesis": "AIDE improve node node_002 (parent=node_001, diag=0.515)"
+      }
+    ]
+  },
+  "solver_py": "#!/usr/bin/env python3\n\"\"\"Rank read-supported RNA assemblies by sample-matched tumor enrichment.\"\"\"\n\nimport argparse\nimport json\nimport math\nimport re\nfrom collections import Counter, defaultdict\n\n\ndef read_jsonl(path):\n    with open(path, encoding='utf-8') as stream:\n        for line in stream:\n            if line.strip():\n                yield json.loads(line)\n\n\ndef assemble(reads):\n    segments = {segment for read in reads for segment in re.findall('[ACGT]{21,}', read.upper())}\n    depths = Counter(segment[start:start + 21] for segment in segments for start in range(len(segment) - 20))\n    incoming = Counter()\n    outgoing = defaultdict(list)\n    for word in depths:\n        incoming[word[1:]] += 1\n        outgoing[word[:-1]].append(word[1:])\n    candidates = []\n    for source, successors in outgoing.items():\n        if incoming[source] == 1 and len(successors) == 1:\n            continue\n        for successor in successors:\n            suffix = [successor[-1]]\n            visited = {source}\n            while successor not in visited and incoming[successor] == 1 and len(outgoing.get(successor, ())) == 1:\n                visited.add(successor)\n                successor = outgoing[successor][0]\n                suffix.append(successor[-1])\n            if successor in visited:\n                continue\n            sequence = source + ''.join(suffix)\n            if len(sequence) < 48 or any(sequence in segment for segment in segments):\n                continue\n            counts = Counter(sequence)\n            entropy = -sum(count / len(sequence) * math.log2(count / len(sequence)) for count in sorted(counts.values()))\n            if entropy < 1.5:\n                continue\n            coverage = sorted(depths[sequence[start:start + 21]] for start in range(len(sequence) - 20))\n            depth = coverage[len(coverage) // 2]\n            if depth >= 2:\n                candidates.append((len(sequence), depth, sequence))\n    return max(candidates, default=None)\n\n\ndef cell_evidence(query, target, samples):\n    strata = []\n    for sample_id in set(query['sample_ids']):\n        sample = samples.get(sample_id)\n        if not sample or any(sample[key] != query[key] for key in ('study_id', 'cancer_group_id', 'platform')):\n            continue\n        tumor, benign = sample['malignant_cells'], sample['benign_cells']\n        if not tumor or not benign or tumor & benign:\n            continue\n        positives = set(target['sample_positive_cells'].get(sample_id, ()))\n        strata.append((len(tumor & positives), len(benign & positives), len(tumor), len(benign)))\n    return sorted(strata)\n\n\ndef enrichment(strata, sample_count):\n    if len(strata) < max(2, math.ceil(sample_count / 2)):\n        return None\n    excess = variance = 0.0\n    differences = []\n    replicated = benign_hits_total = benign_total = tumor_hits_total = tumor_total = 0\n    for tumor_hits, benign_hits, tumor_size, benign_size in strata:\n        total = tumor_size + benign_size\n        hits = tumor_hits + benign_hits\n        excess += tumor_hits - tumor_size * hits / total\n        variance += (hits / total) * (1 - hits / total) * tumor_size * benign_size / (total - 1)\n        tumor_rate, benign_rate = tumor_hits / tumor_size, benign_hits / benign_size\n        differences.append(tumor_rate - benign_rate)\n        replicated += tumor_hits >= 2 and tumor_rate - benign_rate >= 0.15 and tumor_rate >= 3 * benign_rate\n        benign_hits_total += benign_hits\n        benign_total += benign_size\n        tumor_hits_total += tumor_hits\n        tumor_total += tumor_size\n    background = (benign_hits_total + 0.5) / (benign_total + 1)\n    fold = ((tumor_hits_total + 0.5) / (tumor_total + 1)) / background\n    effect = sum(differences) / len(strata)\n    standardized = (excess - 0.5) / math.sqrt(variance) if variance > 0 else 0\n    if (replicated < max(2, math.ceil(sample_count * 2 / 3)) or effect < 0.2\n            or fold < 4 or benign_hits_total / benign_total > 0.05 or standardized < 3):\n        return None\n    return standardized + 0.5 * math.log2(fold) + effect\n\n\ndef terminal_signal(sequence):\n    for oriented in (sequence, sequence.translate(str.maketrans('ACGT', 'TGCA'))[::-1]):\n        core = oriented.rstrip('A')\n        if len(oriented) - len(core) >= 4 and re.search('(AATAAA|ATTAAA)[ACGT]{5,40}$', core):\n            return True\n    return False\n\n\ndef solve(queries, targets, samples):\n    sample_index = {}\n    for sample in samples:\n        sample_index[sample['sample_id']] = dict(sample, malignant_cells=set(sample['malignant_cells']),\n                                                  benign_cells=set(sample['benign_cells']))\n    query_groups = defaultdict(list)\n    for query in queries:\n        query_groups[query['study_id'], query['cancer_group_id']].append(query)\n    predictions = {}\n    for target in targets:\n        assembly = None\n        for group in set(target['cancer_group_ids']):\n            for query in query_groups.get((target['study_id'], group), ()):\n                score = enrichment(cell_evidence(query, target, sample_index), len(set(query['sample_ids'])))\n                if score is None:\n                    continue\n                if assembly is None:\n                    assembly = assemble(target['reads']) or ()\n                if not assembly:\n                    continue\n                length, depth, sequence = assembly\n                strength = score + 0.01 * math.log1p(depth) + 0.001 * math.log(length)\n                edge = query['query_id'], target['target_id']\n                terminal = query['platform'].lower().startswith('3prime') and terminal_signal(sequence)\n                row = dict(query_id=edge[0], target_id=edge[1], claim=sequence, secondary_claim='',\n                           score=strength, terminal=terminal)\n                if edge not in predictions or (strength, sequence) > (predictions[edge]['score'], predictions[edge]['claim']):\n                    predictions[edge] = row\n    terminal_queries = {row['query_id'] for row in predictions.values() if row['terminal']}\n    selected = []\n    for row in predictions.values():\n        terminal = row.pop('terminal')\n        if terminal or row['query_id'] not in terminal_queries:\n            selected.append(row)\n    selected.sort(key=lambda row: (-row['score'], row['claim'], row['query_id'], row['target_id']))\n    if len(selected) > 33 and selected[32]['score'] == selected[33]['score']:\n        return [row for row in selected[:33] if row['score'] > selected[33]['score']]\n    return selected[:33]\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=__doc__)\n    for name in ('queries', 'targets', 'samples', 'out'):\n        parser.add_argument('--' + name, required=True)\n    args = parser.parse_args()\n    rows = solve(read_jsonl(args.queries), read_jsonl(args.targets), read_jsonl(args.samples))\n    with open(args.out, 'w', encoding='utf-8') as stream:\n        for row in rows:\n            stream.write(json.dumps(row, allow_nan=False) + '\\n')\n\n\nif __name__ == '__main__':\n    main()\n"
+}

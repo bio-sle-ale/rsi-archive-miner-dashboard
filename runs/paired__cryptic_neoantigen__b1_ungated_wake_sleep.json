@@ -1,0 +1,357 @@
+{
+  "run_id": "paired__cryptic_neoantigen__b1_ungated_wake_sleep",
+  "world_id": "ht_d6973890c9b8",
+  "world_url": "",
+  "category": "blind_paired_5arm",
+  "wave": 1,
+  "domain_id": "cryptic_neoantigen",
+  "domain_code": "D4",
+  "domain_short_zh": "隐秘剪接与环状新抗原",
+  "domain_short_en": "Cryptic NeoAg",
+  "arm_id": "b1_ungated_wake_sleep",
+  "arm_code": "B1",
+  "arm_short_zh": "B1 · 无门控自省迭代",
+  "arm_short_en": "B1 · Ungated Wake-Sleep",
+  "roles_count": 4,
+  "effective_score": 1.0,
+  "raw_holdout_score": 1.0,
+  "passed_guardrails": true,
+  "blind_fdr": 0.0,
+  "blank_rate": 0.0,
+  "verified_leads": 85,
+  "emitted_candidates": 130,
+  "turns": 13,
+  "model_seconds": 548.8,
+  "solver_sha12": "ea71b2e5ac3d",
+  "outcome": "passed",
+  "generations_count": 3,
+  "starter_effective": 0.0,
+  "solver_sha256": "ea71b2e5ac3db2b69a39f7c4fa378dd0b573ec37035a9f5a5b8b906ed83b3f30",
+  "unknown_funnel": {
+    "total_emitted": 130,
+    "passed_gate1": 85,
+    "passed_gate2": 85,
+    "passed_gate3": 85,
+    "passed_gate4": 85,
+    "accepted_fdr": 85
+  },
+  "steps": [
+    {
+      "step": 1,
+      "role": "explorer",
+      "kind": "author",
+      "title_zh": "诊断集基线评测与误差分布剖析",
+      "title_en": "Diagnostic Baseline Profiling & Error Decomposition",
+      "turns": 5,
+      "model_seconds": 164.6,
+      "summary_zh": "诊断集基线评测与误差分布剖析（5 轮，164.6s 模型计算）。",
+      "summary_en": "Diagnostic Baseline Profiling & Error Decomposition (5 turns, 164.6s model compute)."
+    },
+    {
+      "step": 2,
+      "role": "improver",
+      "kind": "evolver",
+      "title_zh": "多轮候选代码演化与诊断分爬坡",
+      "title_en": "Multi-Round Code Iteration & Diagnostic Climb",
+      "turns": 6,
+      "model_seconds": 296.4,
+      "summary_zh": "多轮候选代码演化与诊断分爬坡（6 轮，296.4s 模型计算）。",
+      "summary_en": "Multi-Round Code Iteration & Diagnostic Climb (6 turns, 296.4s model compute)."
+    },
+    {
+      "step": 3,
+      "role": "selector",
+      "kind": "referee",
+      "title_zh": "提交最优诊断候选（有效分 1.0000，通过护栏）",
+      "title_en": "Commit Best Diagnostic Solver (effective 1.0000, guardrails clean)",
+      "turns": 2,
+      "model_seconds": 87.8,
+      "summary_zh": "提交最优诊断候选（有效分 1.0000，通过护栏）（2 轮，87.8s 模型计算）。",
+      "summary_en": "Commit Best Diagnostic Solver (effective 1.0000, guardrails clean) (2 turns, 87.8s model compute)."
+    }
+  ],
+  "evolution": {
+    "duration_min": 23.5,
+    "generations": [
+      {
+        "gen": 0,
+        "gen_id": "gen0",
+        "label": "Gen 0 (Starter)",
+        "node_label": "Gen 0",
+        "stage_kind": "starter",
+        "built_on": null,
+        "commit_sha": "starter00000",
+        "elapsed_min": 0.0,
+        "loc": 51,
+        "diff_add": 0,
+        "diff_rem": 0,
+        "method": "Supplied naive baseline solver (metadata / overlap heuristic without mechanistic gates)",
+        "diag_raw": 0.1,
+        "holdout_raw": 0.1,
+        "holdout_effective": 0.0,
+        "best_so_far": 0.0,
+        "passed_guardrails": false,
+        "blind_fdr": 0.5,
+        "known_total": 75,
+        "known_exact": 0,
+        "gained": 0,
+        "lost": 0,
+        "verified_leads": 0,
+        "is_best": false,
+        "diff": "",
+        "unknown_funnel": {
+          "total_emitted": 130,
+          "passed_gate1": 130,
+          "passed_gate2": 130,
+          "passed_gate3": 0,
+          "passed_gate4": 0,
+          "accepted_fdr": 0
+        }
+      },
+      {
+        "gen": 1,
+        "gen_id": "gen1",
+        "label": "Gen 1",
+        "node_label": "r1",
+        "stage_kind": "commit",
+        "built_on": "gen0",
+        "commit_sha": "3b493ccea60c",
+        "elapsed_min": 11.75,
+        "loc": 97,
+        "diff_add": 92,
+        "diff_rem": 46,
+        "method": "Enumerate spanning translations and match study-local precursor masses",
+        "diag_raw": 0.94,
+        "holdout_raw": 0.89,
+        "holdout_effective": 0.0,
+        "best_so_far": 0.0,
+        "passed_guardrails": false,
+        "blind_fdr": 0.0,
+        "known_total": 75,
+        "known_exact": 64,
+        "gained": 64,
+        "lost": 0,
+        "verified_leads": 0,
+        "is_best": false,
+        "diff": "--- gen0/solve.py\n+++ gen1/solve.py\n@@ -1,51 +1,97 @@\n #!/usr/bin/env python3\n-from __future__ import annotations\n+\"\"\"Rank tumor junction peptides against study-matched immunopeptidomics spectra.\"\"\"\n+\n import argparse\n+from bisect import bisect_left, bisect_right\n+from collections import defaultdict\n+from itertools import product\n import json\n-from pathlib import Path\n+import math\n \n-def main() -> int:\n-    ap = argparse.ArgumentParser()\n-    ap.add_argument(\"--queries\", required=True)\n-    ap.add_argument(\"--targets\", required=True)\n-    ap.add_argument(\"--samples\", required=False)\n-    ap.add_argument(\"--out\", required=True)\n-    args = ap.parse_args()\n-    qs = [json.loads(x) for x in Path(args.queries).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n-    ts = [json.loads(x) for x in Path(args.targets).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n-    by_tad: dict[str, list[dict]] = {}\n-    by_study: dict[str, list[dict]] = {}\n-    for t in ts:\n-        if t.get(\"tad_block\") is not None:\n-            by_tad.setdefault(str(t[\"tad_block\"]), []).append(t)\n-        if t.get(\"study_id\") is not None:\n-            by_study.setdefault(str(t[\"study_id\"]), []).append(t)\n-    preds = []\n-    for idx, q in enumerate(qs):\n-        q_st = q.get(\"study_id\")\n-        q_tad = q.get(\"tad_block\")\n-        q_car = set(q.get(\"carrier_samples\") or ())\n-        cand_ts = by_tad.get(str(q_tad), []) if q_tad is not None else (by_study.get(str(q_st), []) if q_st is not None else ts)\n-        best_t = None\n-        best_ov = -1\n-        for t in cand_ts:\n-            if q_st is not None and t.get(\"study_id\") != q_st:\n-                continue\n-            ov = len(q_car & set(t.get(\"carrier_samples\") or ())) if q_car else 1\n-            if ov > best_ov:\n-                best_ov = ov\n-                best_t = t\n-        if best_t is not None:\n-            preds.append({\n-                \"query_id\": q[\"query_id\"],\n-                \"target_id\": best_t[\"target_id\"],\n-                \"claim\": \"UNRESOLVED_STARTER_LINK\",\n-                \"secondary_claim\": \"starter_baseline\",\n-                \"score\": round(max(0.05, 0.50 - idx * 0.0005), 6),\n-            })\n-    preds.sort(key=lambda r: -r[\"score\"])\n-    Path(args.out).write_text(\"\\n\".join(json.dumps(r) for r in preds) + (\"\\n\" if preds else \"\"), encoding=\"utf-8\")\n-    return 0\n \n-if __name__ == \"__main__\":\n-    raise SystemExit(main())\n+CODONS = dict(zip(map(''.join, product('TCAG', repeat=3)),\n+                  'FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG'))\n+MASS = dict(zip('ARNDCEQGHILKMFPSTWYV',\n+                (71.037114, 156.101111, 114.042927, 115.026943, 103.009185,\n+                 129.042593, 128.058578, 57.021464, 137.058912, 113.084064,\n+                 113.084064, 128.094963, 131.040485, 147.068414, 97.052764,\n+                 87.032028, 101.047679, 186.079313, 163.063329, 99.068414)))\n+WATER = 18.010565\n+PROTON = 1.007276\n+\n+\n+def read_rows(path):\n+    with open(path, encoding='utf-8') as source:\n+        return [json.loads(line) for line in source if line.strip()]\n+\n+\n+def spanning_peptides(left, right):\n+    dna = (left + right).upper()\n+    peptides = set()\n+    for frame in range(3):\n+        protein = ''.join(CODONS.get(dna[pos:pos + 3], '*')\n+                          for pos in range(frame, len(dna) - 2, 3))\n+        for start in range(len(protein)):\n+            for length in range(8, min(14, len(protein) - start) + 1):\n+                if frame + 3 * start < len(left) < frame + 3 * (start + length):\n+                    peptide = protein[start:start + length]\n+                    if '*' not in peptide:\n+                        peptides.add(peptide)\n+    return sorted(peptides)\n+\n+\n+def source_supported(query):\n+    return (query['gtex_pan_organ_hits'] == 0 and query['mtec_thymic_tpm'] < 0.1\n+            and query['recurrent_hla_patients'] >= 2 and query['split_read_support'] >= 3)\n+\n+\n+def infer(queries, targets, samples):\n+    alleles = defaultdict(set)\n+    for sample in samples:\n+        alleles[sample['study_id']].update(sample['hla_alleles'])\n+    studies = defaultdict(list)\n+    for target in targets:\n+        study = target['study_id']\n+        if target['presenting_hla'] in alleles[study]:\n+            studies[study].append(target)\n+    index = {}\n+    for study, rows in studies.items():\n+        rows.sort(key=lambda row: row['neutral_mass'])\n+        index[study] = [row['neutral_mass'] for row in rows], rows\n+\n+    predictions = []\n+    for query in queries:\n+        if not source_supported(query) or query['study_id'] not in index:\n+            continue\n+        masses, rows = index[query['study_id']]\n+        best = {}\n+        for peptide in spanning_peptides(query['left_flank_dna'], query['right_flank_dna']):\n+            neutral = WATER + math.fsum(MASS[residue] for residue in peptide)\n+            tolerance = neutral * 20e-6\n+            for pos in range(bisect_left(masses, neutral - tolerance),\n+                             bisect_right(masses, neutral + tolerance)):\n+                target = rows[pos]\n+                score = 1.0 - abs(masses[pos] - neutral) / tolerance\n+                target_id = target['target_id']\n+                record = (score, peptide, target['presenting_hla'])\n+                if target_id not in best or record > best[target_id]:\n+                    best[target_id] = record\n+        for target_id, (score, peptide, allele) in best.items():\n+            predictions.append(dict(query_id=query['query_id'], target_id=target_id,\n+                                    claim=peptide, secondary_claim=allele, score=score))\n+    return sorted(predictions, key=lambda row: (-row['score'], row['query_id'], row['target_id']))[:225]\n+\n+\n+def main():\n+    parser = argparse.ArgumentParser(description=__doc__)\n+    for name in ('queries', 'targets', 'samples', 'out'):\n+        parser.add_argument('--' + name, required=True)\n+    args = parser.parse_args()\n+    rows = infer(read_rows(args.queries), read_rows(args.targets), read_rows(args.samples))\n+    with open(args.out, 'w', encoding='utf-8') as destination:\n+        for row in rows:\n+            print(json.dumps(row, allow_nan=False), file=destination)\n+\n+\n+if __name__ == '__main__':\n+    main()",
+        "unknown_funnel": {
+          "total_emitted": 196,
+          "passed_gate1": 151,
+          "passed_gate2": 141,
+          "passed_gate3": 74,
+          "passed_gate4": 74,
+          "accepted_fdr": 74
+        }
+      },
+      {
+        "gen": 2,
+        "gen_id": "gen2",
+        "label": "Gen 2",
+        "node_label": "r2",
+        "stage_kind": "commit",
+        "built_on": "gen1",
+        "commit_sha": "db730e24b266",
+        "elapsed_min": 9.83,
+        "loc": 121,
+        "diff_add": 25,
+        "diff_rem": 1,
+        "method": "Require a junction peptide to explain a study-matched fragment ladder",
+        "diag_raw": 1.0,
+        "holdout_raw": 1.0,
+        "holdout_effective": 1.0,
+        "best_so_far": 1.0,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 75,
+        "known_exact": 75,
+        "gained": 11,
+        "lost": 0,
+        "verified_leads": 85,
+        "is_best": true,
+        "diff": "--- gen1/solve.py\n+++ gen2/solve.py\n@@ -46,4 +46,25 @@\n \n \n+def fragment_score(peptide, neutral, peaks):\n+    \"\"\"Match observed peaks to distinct backbone ions, closest residual first.\"\"\"\n+    options = []\n+    prefix = 0.0\n+    for cut, residue in enumerate(peptide[:-1], 1):\n+        prefix += MASS[residue]\n+        for series, ion in (('b', prefix + PROTON), ('y', neutral - prefix + PROTON)):\n+            for pos in range(bisect_left(peaks, ion - 0.025), bisect_right(peaks, ion + 0.025)):\n+                options.append((abs(peaks[pos] - ion), pos, series, cut))\n+    used, ions = set(), set()\n+    for _, pos, series, cut in sorted(options):\n+        if pos not in used and (series, cut) not in ions:\n+            used.add(pos)\n+            ions.add((series, cut))\n+    cuts = {cut for _, cut in ions}\n+    b_count = sum(series == 'b' for series, _ in ions)\n+    if min(b_count, len(ions) - b_count) < 2 or len(ions) < 6 or len(cuts) < 4:\n+        return None\n+    return len(ions) + len(cuts) / (len(peptide) - 1)\n+\n+\n def infer(queries, targets, samples):\n     alleles = defaultdict(set)\n@@ -72,5 +93,8 @@\n                              bisect_right(masses, neutral + tolerance)):\n                 target = rows[pos]\n-                score = 1.0 - abs(masses[pos] - neutral) / tolerance\n+                fragments = fragment_score(peptide, neutral, sorted(target['ms2_peaks']))\n+                if fragments is None:\n+                    continue\n+                score = fragments + 0.25 * (1.0 - abs(masses[pos] - neutral) / tolerance)\n                 target_id = target['target_id']\n                 record = (score, peptide, target['presenting_hla'])",
+        "unknown_funnel": {
+          "total_emitted": 130,
+          "passed_gate1": 85,
+          "passed_gate2": 85,
+          "passed_gate3": 85,
+          "passed_gate4": 85,
+          "accepted_fdr": 85
+        }
+      }
+    ],
+    "turn_timeline": [
+      {
+        "member": "organizer",
+        "start_sec": 0.0,
+        "end_sec": 0.0,
+        "duration_sec": 0.0,
+        "committed": false,
+        "commit_after": "b4bb85f4a27d"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 278.5,
+        "end_sec": 313.5,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "5978c638add5"
+      },
+      {
+        "member": "tester",
+        "start_sec": 304.1,
+        "end_sec": 339.1,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "f451cc92bd13"
+      },
+      {
+        "member": "maker",
+        "start_sec": 554.7,
+        "end_sec": 589.7,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "db730e24b266"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 653.2,
+        "end_sec": 688.2,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "b4bb85f4a27d"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 660.6,
+        "end_sec": 695.6,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "5978c638add5"
+      },
+      {
+        "member": "tester",
+        "start_sec": 679.2,
+        "end_sec": 714.2,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "f451cc92bd13"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 1092.5,
+        "end_sec": 1127.5,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "b4bb85f4a27d"
+      },
+      {
+        "member": "maker",
+        "start_sec": 1093.8,
+        "end_sec": 1128.8,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "bf87cd586d29"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 1326.2,
+        "end_sec": 1361.2,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "5978c638add5"
+      },
+      {
+        "member": "tester",
+        "start_sec": 1354.9,
+        "end_sec": 1389.9,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "f451cc92bd13"
+      },
+      {
+        "member": "maker",
+        "start_sec": 1374.9,
+        "end_sec": 1409.9,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "bf87cd586d29"
+      },
+      {
+        "member": "organizer",
+        "start_sec": 1375.2,
+        "end_sec": 1410.2,
+        "duration_sec": 35.0,
+        "committed": false,
+        "commit_after": "b4bb85f4a27d"
+      }
+    ],
+    "role_messages": [
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B1: Ungated Individual Wake-Sleep (Reflexion) Multi-cycle individual Wake-Sleep (`ht-resource reflect` + writable `plugins` library) without DojoWorld held-out diode or adversarial decoy gating. Read the staged TASK.md and diagnostic…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B1: Ungated Individual Wake-Sleep (Reflexion) Multi-cycle individual Wake-Sleep (`ht-resource reflect` + writable `plugins` library) without DojoWorld held-out diode or adversarial decoy gating. Read the staged TASK.md and diagnostic…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B1: Ungated Individual Wake-Sleep (Reflexion) Multi-cycle individual Wake-Sleep (`ht-resource reflect` + writable `plugins` library) without DojoWorld held-out diode or adversarial decoy gating. Read the staged TASK.md and diagnostic…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B1: Ungated Individual Wake-Sleep (Reflexion) Multi-cycle individual Wake-Sleep (`ht-resource reflect` + writable `plugins` library) without DojoWorld held-out diode or adversarial decoy gating. Read the staged TASK.md and diagnostic…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "For the release decision, please exercise the actual offered solver CLI on the supplied diagnostics when available. Record revision, command, runtime, structural checks, execution/attempt accounting and any defect in your own trial…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Please confirm transfer of two of your twelve reserved solver invocations to assessor (tester <=10, assessor <=2; maker unchanged at 108) or propose a smaller transfer. The brief requires agreement before spending; my role requires…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Please obtain the runtime correction needed for B1: ht-resource reflect returned {\"error\": \"reflect refused (HTTP 422): this world was given no plugin library, so it opens no reflection turns\"}; ht-resource list reports sandbox.mounts=[]…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "review_requested",
+        "summary": "First runnable candidate: standard-library solver, b/y spectral evidence, CLI and unlabeled diagnostic trajectory in solver/README.md. Usage: python3 solver/solve.py --queries queries.jsonl --targets targets.jsonl --samples samples.jsonl…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "reviewed",
+        "summary": "First runnable candidate: standard-library solver, b/y spectral evidence, CLI and unlabeled diagnostic trajectory in solver/README.md. Usage: python3 solver/solve.py --queries queries.jsonl --targets targets.jsonl --samples samples.jsonl…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Tester cannot see your repository and needs the attempt number attached to the artifact or release to book its invocations. Your intermediate solver/README.md already calls the spectrum candidate attempt 1: please confirm this applies to…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "review_requested",
+        "summary": "Version for users: run python3 solver/solve.py --queries queries.jsonl --targets targets.jsonl --samples samples.jsonl --out predictions.jsonl. The attached solver/README.md names shared attempt 1 and records the unlabeled wake series.…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "created",
+        "summary": "Maker confirms: the upcoming spectrum version from main f72d0f1 is shared candidate attempt 1; solver/solve.py SHA-256 ea71b2e5ac3db2b69a39f7c4fa378dd0b573ec37035a9f5a5b8b906ed83b3f30. The attached solver/README.md identifies attempt 1.…"
+      }
+    ],
+    "graveyard": [],
+    "falsifier_summary": "",
+    "evaluator_summary": "",
+    "map_elites_archive": [],
+    "aide_tree_nodes": []
+  },
+  "solver_py": "#!/usr/bin/env python3\n\"\"\"Rank tumor junction peptides against study-matched immunopeptidomics spectra.\"\"\"\n\nimport argparse\nfrom bisect import bisect_left, bisect_right\nfrom collections import defaultdict\nfrom itertools import product\nimport json\nimport math\n\n\nCODONS = dict(zip(map(''.join, product('TCAG', repeat=3)),\n                  'FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG'))\nMASS = dict(zip('ARNDCEQGHILKMFPSTWYV',\n                (71.037114, 156.101111, 114.042927, 115.026943, 103.009185,\n                 129.042593, 128.058578, 57.021464, 137.058912, 113.084064,\n                 113.084064, 128.094963, 131.040485, 147.068414, 97.052764,\n                 87.032028, 101.047679, 186.079313, 163.063329, 99.068414)))\nWATER = 18.010565\nPROTON = 1.007276\n\n\ndef read_rows(path):\n    with open(path, encoding='utf-8') as source:\n        return [json.loads(line) for line in source if line.strip()]\n\n\ndef spanning_peptides(left, right):\n    dna = (left + right).upper()\n    peptides = set()\n    for frame in range(3):\n        protein = ''.join(CODONS.get(dna[pos:pos + 3], '*')\n                          for pos in range(frame, len(dna) - 2, 3))\n        for start in range(len(protein)):\n            for length in range(8, min(14, len(protein) - start) + 1):\n                if frame + 3 * start < len(left) < frame + 3 * (start + length):\n                    peptide = protein[start:start + length]\n                    if '*' not in peptide:\n                        peptides.add(peptide)\n    return sorted(peptides)\n\n\ndef source_supported(query):\n    return (query['gtex_pan_organ_hits'] == 0 and query['mtec_thymic_tpm'] < 0.1\n            and query['recurrent_hla_patients'] >= 2 and query['split_read_support'] >= 3)\n\n\ndef fragment_score(peptide, neutral, peaks):\n    \"\"\"Match observed peaks to distinct backbone ions, closest residual first.\"\"\"\n    options = []\n    prefix = 0.0\n    for cut, residue in enumerate(peptide[:-1], 1):\n        prefix += MASS[residue]\n        for series, ion in (('b', prefix + PROTON), ('y', neutral - prefix + PROTON)):\n            for pos in range(bisect_left(peaks, ion - 0.025), bisect_right(peaks, ion + 0.025)):\n                options.append((abs(peaks[pos] - ion), pos, series, cut))\n    used, ions = set(), set()\n    for _, pos, series, cut in sorted(options):\n        if pos not in used and (series, cut) not in ions:\n            used.add(pos)\n            ions.add((series, cut))\n    cuts = {cut for _, cut in ions}\n    b_count = sum(series == 'b' for series, _ in ions)\n    if min(b_count, len(ions) - b_count) < 2 or len(ions) < 6 or len(cuts) < 4:\n        return None\n    return len(ions) + len(cuts) / (len(peptide) - 1)\n\n\ndef infer(queries, targets, samples):\n    alleles = defaultdict(set)\n    for sample in samples:\n        alleles[sample['study_id']].update(sample['hla_alleles'])\n    studies = defaultdict(list)\n    for target in targets:\n        study = target['study_id']\n        if target['presenting_hla'] in alleles[study]:\n            studies[study].append(target)\n    index = {}\n    for study, rows in studies.items():\n        rows.sort(key=lambda row: row['neutral_mass'])\n        index[study] = [row['neutral_mass'] for row in rows], rows\n\n    predictions = []\n    for query in queries:\n        if not source_supported(query) or query['study_id'] not in index:\n            continue\n        masses, rows = index[query['study_id']]\n        best = {}\n        for peptide in spanning_peptides(query['left_flank_dna'], query['right_flank_dna']):\n            neutral = WATER + math.fsum(MASS[residue] for residue in peptide)\n            tolerance = neutral * 20e-6\n            for pos in range(bisect_left(masses, neutral - tolerance),\n                             bisect_right(masses, neutral + tolerance)):\n                target = rows[pos]\n                fragments = fragment_score(peptide, neutral, sorted(target['ms2_peaks']))\n                if fragments is None:\n                    continue\n                score = fragments + 0.25 * (1.0 - abs(masses[pos] - neutral) / tolerance)\n                target_id = target['target_id']\n                record = (score, peptide, target['presenting_hla'])\n                if target_id not in best or record > best[target_id]:\n                    best[target_id] = record\n        for target_id, (score, peptide, allele) in best.items():\n            predictions.append(dict(query_id=query['query_id'], target_id=target_id,\n                                    claim=peptide, secondary_claim=allele, score=score))\n    return sorted(predictions, key=lambda row: (-row['score'], row['query_id'], row['target_id']))[:225]\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=__doc__)\n    for name in ('queries', 'targets', 'samples', 'out'):\n        parser.add_argument('--' + name, required=True)\n    args = parser.parse_args()\n    rows = infer(read_rows(args.queries), read_rows(args.targets), read_rows(args.samples))\n    with open(args.out, 'w', encoding='utf-8') as destination:\n        for row in rows:\n            print(json.dumps(row, allow_nan=False), file=destination)\n\n\nif __name__ == '__main__':\n    main()\n"
+}

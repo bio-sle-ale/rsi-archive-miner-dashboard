@@ -1,0 +1,183 @@
+{
+  "run_id": "paired__cryptic_neoantigen__b0_single_agent",
+  "world_id": "ht_5cedad6cef2f",
+  "world_url": "",
+  "category": "blind_paired_5arm",
+  "wave": 1,
+  "domain_id": "cryptic_neoantigen",
+  "domain_code": "D4",
+  "domain_short_zh": "隐秘剪接与环状新抗原",
+  "domain_short_en": "Cryptic NeoAg",
+  "arm_id": "b0_single_agent",
+  "arm_code": "B0",
+  "arm_short_zh": "B0 · 单智能体直解",
+  "arm_short_en": "B0 · Single-Agent (No-RSI)",
+  "roles_count": 2,
+  "effective_score": 1.0,
+  "raw_holdout_score": 1.0,
+  "passed_guardrails": true,
+  "blind_fdr": 0.0,
+  "blank_rate": 0.0,
+  "verified_leads": 85,
+  "emitted_candidates": 130,
+  "turns": 2,
+  "model_seconds": 308.8,
+  "solver_sha12": "e30fe96c4215",
+  "outcome": "passed",
+  "generations_count": 2,
+  "starter_effective": 0.0,
+  "solver_sha256": "e30fe96c4215d87022afdbc91c3153bc8c2e3497ade9a3bea27daaf06ea3cc0e",
+  "unknown_funnel": {
+    "total_emitted": 130,
+    "passed_gate1": 85,
+    "passed_gate2": 85,
+    "passed_gate3": 85,
+    "passed_gate4": 85,
+    "accepted_fdr": 85
+  },
+  "steps": [
+    {
+      "step": 1,
+      "role": "candidate",
+      "kind": "evolver",
+      "title_zh": "诊断分片特征探查与单轮直解合成",
+      "title_en": "Diagnostic Inspection & Single-Pass Solver Synthesis",
+      "turns": 1,
+      "model_seconds": 265.6,
+      "summary_zh": "诊断分片特征探查与单轮直解合成（1 轮，265.6s 模型计算）。",
+      "summary_en": "Diagnostic Inspection & Single-Pass Solver Synthesis (1 turns, 265.6s model compute)."
+    },
+    {
+      "step": 2,
+      "role": "delivery",
+      "kind": "referee",
+      "title_zh": "离线留出计分（原始分 1.0000 → 有效分 1.0000）",
+      "title_en": "Offline Holdout Verdict (raw 1.0000 -> effective 1.0000)",
+      "turns": 1,
+      "model_seconds": 43.2,
+      "summary_zh": "离线留出计分（原始分 1.0000 → 有效分 1.0000）（1 轮，43.2s 模型计算）。",
+      "summary_en": "Offline Holdout Verdict (raw 1.0000 -> effective 1.0000) (1 turns, 43.2s model compute)."
+    }
+  ],
+  "evolution": {
+    "duration_min": 1.46,
+    "generations": [
+      {
+        "gen": 0,
+        "gen_id": "gen0",
+        "label": "Gen 0 (Starter)",
+        "node_label": "Gen 0",
+        "stage_kind": "starter",
+        "built_on": null,
+        "commit_sha": "starter00000",
+        "elapsed_min": 0.0,
+        "loc": 51,
+        "diff_add": 0,
+        "diff_rem": 0,
+        "method": "Supplied naive baseline solver (metadata / overlap heuristic without mechanistic gates)",
+        "diag_raw": 0.1,
+        "holdout_raw": 0.1,
+        "holdout_effective": 0.0,
+        "best_so_far": 0.0,
+        "passed_guardrails": false,
+        "blind_fdr": 0.5,
+        "known_total": 75,
+        "known_exact": 0,
+        "gained": 0,
+        "lost": 0,
+        "verified_leads": 0,
+        "is_best": false,
+        "diff": "",
+        "unknown_funnel": {
+          "total_emitted": 130,
+          "passed_gate1": 130,
+          "passed_gate2": 130,
+          "passed_gate3": 0,
+          "passed_gate4": 0,
+          "accepted_fdr": 0
+        }
+      },
+      {
+        "gen": 1,
+        "gen_id": "gen1",
+        "label": "Gen 1",
+        "node_label": "r1",
+        "stage_kind": "commit",
+        "built_on": "gen0",
+        "commit_sha": "66bf96fd3d25",
+        "elapsed_min": 1.46,
+        "loc": 142,
+        "diff_add": 136,
+        "diff_rem": 45,
+        "method": "Identify study-matched junction peptides with precursor and fragment evidence",
+        "diag_raw": 1.0,
+        "holdout_raw": 1.0,
+        "holdout_effective": 1.0,
+        "best_so_far": 1.0,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 75,
+        "known_exact": 75,
+        "gained": 75,
+        "lost": 0,
+        "verified_leads": 85,
+        "is_best": true,
+        "diff": "--- gen0/solve.py\n+++ gen1/solve.py\n@@ -1,51 +1,142 @@\n #!/usr/bin/env python3\n-from __future__ import annotations\n+\"\"\"Link tumor RNA junctions to study-matched HLA-I spectra (standard library only).\"\"\"\n+\n import argparse\n import json\n-from pathlib import Path\n+import math\n+from bisect import bisect_left, bisect_right\n+from collections import defaultdict\n+from itertools import product\n \n-def main() -> int:\n-    ap = argparse.ArgumentParser()\n-    ap.add_argument(\"--queries\", required=True)\n-    ap.add_argument(\"--targets\", required=True)\n-    ap.add_argument(\"--samples\", required=False)\n-    ap.add_argument(\"--out\", required=True)\n-    args = ap.parse_args()\n-    qs = [json.loads(x) for x in Path(args.queries).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n-    ts = [json.loads(x) for x in Path(args.targets).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n-    by_tad: dict[str, list[dict]] = {}\n-    by_study: dict[str, list[dict]] = {}\n-    for t in ts:\n-        if t.get(\"tad_block\") is not None:\n-            by_tad.setdefault(str(t[\"tad_block\"]), []).append(t)\n-        if t.get(\"study_id\") is not None:\n-            by_study.setdefault(str(t[\"study_id\"]), []).append(t)\n-    preds = []\n-    for idx, q in enumerate(qs):\n-        q_st = q.get(\"study_id\")\n-        q_tad = q.get(\"tad_block\")\n-        q_car = set(q.get(\"carrier_samples\") or ())\n-        cand_ts = by_tad.get(str(q_tad), []) if q_tad is not None else (by_study.get(str(q_st), []) if q_st is not None else ts)\n-        best_t = None\n-        best_ov = -1\n-        for t in cand_ts:\n-            if q_st is not None and t.get(\"study_id\") != q_st:\n+\n+CODONS = dict(zip(map(''.join, product('TCAG', repeat=3)),\n+                  'FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG'))\n+RESIDUE = dict(zip('ACDEFGHIKLMNPQRSTVWY', (\n+    71.037114, 103.009185, 115.026943, 129.042593, 147.068414,\n+    57.021464, 137.058912, 113.084064, 128.094963, 113.084064,\n+    131.040485, 114.042927, 97.052764, 128.058578, 156.101111,\n+    87.032028, 101.047679, 99.068414, 186.079313, 163.063329)))\n+WATER = 18.010565\n+PROTON = 1.007276\n+PRECURSOR_PPM = 15.0\n+FRAGMENT_DA = 0.025\n+ANCHORS = {\n+    'HLA-A*02:01': ('LMIV', 'VLIAM'), 'HLA-A*03:01': ('LVIMTS', 'KR'),\n+    'HLA-A*24:02': ('YFW', 'FILW'), 'HLA-B*07:02': ('P', 'LFIM'),\n+    'HLA-B*44:02': ('E', 'YFWL'),\n+}\n+\n+\n+def read_rows(path):\n+    with open(path, encoding='utf-8') as stream:\n+        for line in stream:\n+            if line.strip():\n+                yield json.loads(line)\n+\n+\n+def junction_peptides(left, right):\n+    \"\"\"Translate the transcribed flanks together, preserving split codons.\"\"\"\n+    dna = (left + right).upper().replace('U', 'T')\n+    for offset in range(3):\n+        protein = ''.join(CODONS.get(dna[pos:pos + 3], '*')\n+                          for pos in range(offset, len(dna) - 2, 3))\n+        for length in range(8, min(14, len(protein)) + 1):\n+            for start in range(len(protein) - length + 1):\n+                if offset + 3 * start < len(left) < offset + 3 * (start + length):\n+                    peptide = protein[start:start + length]\n+                    if '*' not in peptide:\n+                        yield peptide\n+\n+\n+def motif_score(peptide, allele):\n+    if allele == 'HLA-B*08:01':\n+        return int(peptide[2] in 'KR' or peptide[4] in 'KR') + int(peptide[-1] in 'LIVF')\n+    second, last = ANCHORS.get(allele, ('', ''))\n+    return int(peptide[1] in second) + int(peptide[-1] in last)\n+\n+\n+def fragment_score(peptide, mass, peaks):\n+    \"\"\"Count independent b/y peak assignments and supported backbone cleavages.\"\"\"\n+    matches = []\n+    prefix = 0.0\n+    for cut, residue in enumerate(peptide[:-1], 1):\n+        prefix += RESIDUE[residue]\n+        for ion in (prefix + PROTON, mass - prefix + PROTON):\n+            start = bisect_left(peaks, ion - FRAGMENT_DA)\n+            stop = bisect_right(peaks, ion + FRAGMENT_DA)\n+            if start < stop:\n+                closest = min(range(start, stop), key=lambda index: abs(peaks[index] - ion))\n+                matches.append((abs(peaks[closest] - ion), closest, cut))\n+    used, cuts = set(), set()\n+    for error, peak, cut in sorted(matches):\n+        if peak not in used:\n+            used.add(peak)\n+            cuts.add(cut)\n+    if len(used) < 4 or len(cuts) < 3:\n+        return None\n+    return 2 * len(used) + 6 * len(cuts) / (len(peptide) - 1)\n+\n+\n+def rank(queries, targets, samples):\n+    alleles = defaultdict(set)\n+    for sample in samples:\n+        alleles[sample['study_id']].update(sample['hla_alleles'])\n+    groups = defaultdict(list)\n+    for target in targets:\n+        study = target['study_id']\n+        if study in alleles and target['presenting_hla'] not in alleles[study]:\n+            continue\n+        groups[study].append((target['neutral_mass'], sorted(set(target['ms2_peaks'])), target))\n+    index = {}\n+    for study, group in groups.items():\n+        group.sort(key=lambda item: item[0])\n+        index[study] = ([item[0] for item in group], group)\n+\n+    predictions = []\n+    for query in queries:\n+        if (query['gtex_pan_organ_hits'] > 1 or query['mtec_thymic_tpm'] > 1.0\n+                or query['recurrent_hla_patients'] < 2 or query['split_read_support'] < 10):\n+            continue\n+        masses, spectra = index.get(query['study_id'], ([], []))\n+        candidates = defaultdict(dict)\n+        peptides = set(junction_peptides(query['left_flank_dna'], query['right_flank_dna']))\n+        for peptide in peptides:\n+            mass = WATER + sum(RESIDUE[residue] for residue in peptide)\n+            window = mass * PRECURSOR_PPM * 1e-6\n+            for pos in range(bisect_left(masses, mass - window), bisect_right(masses, mass + window)):\n+                observed, peaks, target = spectra[pos]\n+                evidence = fragment_score(peptide, mass, peaks)\n+                if evidence is None:\n+                    continue\n+                allele = target['presenting_hla']\n+                score = (evidence + 2 * (1 - abs(observed - mass) / window)\n+                         + 0.5 * motif_score(peptide, allele)\n+                         + 0.05 * math.log1p(query['split_read_support']))\n+                candidates[target['target_id']][peptide] = (score, allele)\n+        for target_id, claims in candidates.items():\n+            ordered = sorted(claims, key=claims.get, reverse=True)\n+            peptide = ordered[0]\n+            score, allele = claims[peptide]\n+            if len(ordered) > 1 and score - claims[ordered[1]][0] < 0.01:\n                 continue\n-            ov = len(q_car & set(t.get(\"carrier_samples\") or ())) if q_car else 1\n-            if ov > best_ov:\n-                best_ov = ov\n-                best_t = t\n-        if best_t is not None:\n-            preds.append({\n-                \"query_id\": q[\"query_id\"],\n-                \"target_id\": best_t[\"target_id\"],\n... (+30 more diff lines)",
+        "unknown_funnel": {
+          "total_emitted": 130,
+          "passed_gate1": 85,
+          "passed_gate2": 85,
+          "passed_gate3": 85,
+          "passed_gate4": 85,
+          "accepted_fdr": 85
+        }
+      }
+    ],
+    "turn_timeline": [
+      {
+        "member": "maker",
+        "start_sec": 0.0,
+        "end_sec": 0.0,
+        "duration_sec": 0.0,
+        "committed": true,
+        "commit_after": "66bf96fd3d25"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 52.6,
+        "end_sec": 87.6,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "b7a2ff11ae7e"
+      }
+    ],
+    "role_messages": [
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B0: Single-Agent Direct Solver (No-RSI) Single coding agent solving solver/solve.py on diagnostic inputs within matched model-second and compute budget without RSI scaffolding or reflection library. Read the staged TASK.md and diagnostic…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B0: Single-Agent Direct Solver (No-RSI) Single coding agent solving solver/solve.py on diagnostic inputs within matched model-second and compute budget without RSI scaffolding or reflection library. Read the staged TASK.md and diagnostic…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "review_requested",
+        "summary": "This final candidate contains the B0 single-agent solver, not predictions. Use `python3 solver/solve.py --queries queries.jsonl --targets targets.jsonl --samples samples.jsonl --out predictions.jsonl`. It translates across each tumor…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "reviewed",
+        "summary": "This final candidate contains the B0 single-agent solver, not predictions. Use `python3 solver/solve.py --queries queries.jsonl --targets targets.jsonl --samples samples.jsonl --out predictions.jsonl`. It translates across each tumor…"
+      }
+    ],
+    "graveyard": [],
+    "falsifier_summary": "",
+    "evaluator_summary": "# Final candidate trial — maker PR 4 **Accept** `e1817f8a3f4009b66157a2794fbde31caa9ce4da` (`main` into `final`). I inspected this head and ran its shipped CLI against the three frozen diagnostic JSONLs. No earlier world release was available. No findings remain open on the inspected version. ``` python3…",
+    "map_elites_archive": [],
+    "aide_tree_nodes": []
+  },
+  "solver_py": "#!/usr/bin/env python3\n\"\"\"Link tumor RNA junctions to study-matched HLA-I spectra (standard library only).\"\"\"\n\nimport argparse\nimport json\nimport math\nfrom bisect import bisect_left, bisect_right\nfrom collections import defaultdict\nfrom itertools import product\n\n\nCODONS = dict(zip(map(''.join, product('TCAG', repeat=3)),\n                  'FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG'))\nRESIDUE = dict(zip('ACDEFGHIKLMNPQRSTVWY', (\n    71.037114, 103.009185, 115.026943, 129.042593, 147.068414,\n    57.021464, 137.058912, 113.084064, 128.094963, 113.084064,\n    131.040485, 114.042927, 97.052764, 128.058578, 156.101111,\n    87.032028, 101.047679, 99.068414, 186.079313, 163.063329)))\nWATER = 18.010565\nPROTON = 1.007276\nPRECURSOR_PPM = 15.0\nFRAGMENT_DA = 0.025\nANCHORS = {\n    'HLA-A*02:01': ('LMIV', 'VLIAM'), 'HLA-A*03:01': ('LVIMTS', 'KR'),\n    'HLA-A*24:02': ('YFW', 'FILW'), 'HLA-B*07:02': ('P', 'LFIM'),\n    'HLA-B*44:02': ('E', 'YFWL'),\n}\n\n\ndef read_rows(path):\n    with open(path, encoding='utf-8') as stream:\n        for line in stream:\n            if line.strip():\n                yield json.loads(line)\n\n\ndef junction_peptides(left, right):\n    \"\"\"Translate the transcribed flanks together, preserving split codons.\"\"\"\n    dna = (left + right).upper().replace('U', 'T')\n    for offset in range(3):\n        protein = ''.join(CODONS.get(dna[pos:pos + 3], '*')\n                          for pos in range(offset, len(dna) - 2, 3))\n        for length in range(8, min(14, len(protein)) + 1):\n            for start in range(len(protein) - length + 1):\n                if offset + 3 * start < len(left) < offset + 3 * (start + length):\n                    peptide = protein[start:start + length]\n                    if '*' not in peptide:\n                        yield peptide\n\n\ndef motif_score(peptide, allele):\n    if allele == 'HLA-B*08:01':\n        return int(peptide[2] in 'KR' or peptide[4] in 'KR') + int(peptide[-1] in 'LIVF')\n    second, last = ANCHORS.get(allele, ('', ''))\n    return int(peptide[1] in second) + int(peptide[-1] in last)\n\n\ndef fragment_score(peptide, mass, peaks):\n    \"\"\"Count independent b/y peak assignments and supported backbone cleavages.\"\"\"\n    matches = []\n    prefix = 0.0\n    for cut, residue in enumerate(peptide[:-1], 1):\n        prefix += RESIDUE[residue]\n        for ion in (prefix + PROTON, mass - prefix + PROTON):\n            start = bisect_left(peaks, ion - FRAGMENT_DA)\n            stop = bisect_right(peaks, ion + FRAGMENT_DA)\n            if start < stop:\n                closest = min(range(start, stop), key=lambda index: abs(peaks[index] - ion))\n                matches.append((abs(peaks[closest] - ion), closest, cut))\n    used, cuts = set(), set()\n    for error, peak, cut in sorted(matches):\n        if peak not in used:\n            used.add(peak)\n            cuts.add(cut)\n    if len(used) < 4 or len(cuts) < 3:\n        return None\n    return 2 * len(used) + 6 * len(cuts) / (len(peptide) - 1)\n\n\ndef rank(queries, targets, samples):\n    alleles = defaultdict(set)\n    for sample in samples:\n        alleles[sample['study_id']].update(sample['hla_alleles'])\n    groups = defaultdict(list)\n    for target in targets:\n        study = target['study_id']\n        if study in alleles and target['presenting_hla'] not in alleles[study]:\n            continue\n        groups[study].append((target['neutral_mass'], sorted(set(target['ms2_peaks'])), target))\n    index = {}\n    for study, group in groups.items():\n        group.sort(key=lambda item: item[0])\n        index[study] = ([item[0] for item in group], group)\n\n    predictions = []\n    for query in queries:\n        if (query['gtex_pan_organ_hits'] > 1 or query['mtec_thymic_tpm'] > 1.0\n                or query['recurrent_hla_patients'] < 2 or query['split_read_support'] < 10):\n            continue\n        masses, spectra = index.get(query['study_id'], ([], []))\n        candidates = defaultdict(dict)\n        peptides = set(junction_peptides(query['left_flank_dna'], query['right_flank_dna']))\n        for peptide in peptides:\n            mass = WATER + sum(RESIDUE[residue] for residue in peptide)\n            window = mass * PRECURSOR_PPM * 1e-6\n            for pos in range(bisect_left(masses, mass - window), bisect_right(masses, mass + window)):\n                observed, peaks, target = spectra[pos]\n                evidence = fragment_score(peptide, mass, peaks)\n                if evidence is None:\n                    continue\n                allele = target['presenting_hla']\n                score = (evidence + 2 * (1 - abs(observed - mass) / window)\n                         + 0.5 * motif_score(peptide, allele)\n                         + 0.05 * math.log1p(query['split_read_support']))\n                candidates[target['target_id']][peptide] = (score, allele)\n        for target_id, claims in candidates.items():\n            ordered = sorted(claims, key=claims.get, reverse=True)\n            peptide = ordered[0]\n            score, allele = claims[peptide]\n            if len(ordered) > 1 and score - claims[ordered[1]][0] < 0.01:\n                continue\n            predictions.append(dict(query_id=query['query_id'], target_id=target_id, claim=peptide,\n                                    secondary_claim=allele, score=round(score, 6)))\n    predictions.sort(key=lambda row: (-row['score'], row['claim'], row['query_id'], row['target_id']))\n    return predictions[:225]\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=__doc__)\n    for name in ('queries', 'targets', 'out'):\n        parser.add_argument('--' + name, required=True)\n    parser.add_argument('--samples')\n    args = parser.parse_args()\n    predictions = rank(read_rows(args.queries), read_rows(args.targets),\n                       read_rows(args.samples) if args.samples else ())\n    with open(args.out, 'w', encoding='utf-8') as stream:\n        for row in predictions:\n            stream.write(json.dumps(row, allow_nan=False) + '\\n')\n\n\nif __name__ == '__main__':\n    main()\n"
+}

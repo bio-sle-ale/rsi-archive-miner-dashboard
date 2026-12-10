@@ -1,0 +1,196 @@
+{
+  "run_id": "paired__sc_tumor_rna__b0_single_agent",
+  "world_id": "ht_2edd550c6ab4",
+  "world_url": "",
+  "category": "blind_paired_5arm",
+  "wave": 1,
+  "domain_id": "sc_tumor_rna",
+  "domain_code": "D2",
+  "domain_short_zh": "单细胞肿瘤新转录本",
+  "domain_short_en": "scRNA Neo-Tx",
+  "arm_id": "b0_single_agent",
+  "arm_code": "B0",
+  "arm_short_zh": "B0 · 单智能体直解",
+  "arm_short_en": "B0 · Single-Agent (No-RSI)",
+  "roles_count": 2,
+  "effective_score": 1.0,
+  "raw_holdout_score": 1.0,
+  "passed_guardrails": true,
+  "blind_fdr": 0.0,
+  "blank_rate": 0.0,
+  "verified_leads": 3,
+  "emitted_candidates": 27,
+  "turns": 3,
+  "model_seconds": 311.5,
+  "solver_sha12": "4d5f85eb7d2b",
+  "outcome": "passed",
+  "generations_count": 2,
+  "starter_effective": 0.0,
+  "solver_sha256": "4d5f85eb7d2bf3a25ce0a23f3f61df0aa33e19951e4467c800af6c083d8797d7",
+  "unknown_funnel": {
+    "total_emitted": 27,
+    "passed_gate1": 27,
+    "passed_gate2": 27,
+    "passed_gate3": 3,
+    "passed_gate4": 3,
+    "accepted_fdr": 3
+  },
+  "steps": [
+    {
+      "step": 1,
+      "role": "candidate",
+      "kind": "evolver",
+      "title_zh": "诊断分片特征探查与单轮直解合成",
+      "title_en": "Diagnostic Inspection & Single-Pass Solver Synthesis",
+      "turns": 2,
+      "model_seconds": 267.9,
+      "summary_zh": "诊断分片特征探查与单轮直解合成（2 轮，267.9s 模型计算）。",
+      "summary_en": "Diagnostic Inspection & Single-Pass Solver Synthesis (2 turns, 267.9s model compute)."
+    },
+    {
+      "step": 2,
+      "role": "delivery",
+      "kind": "referee",
+      "title_zh": "离线留出计分（原始分 1.0000 → 有效分 1.0000）",
+      "title_en": "Offline Holdout Verdict (raw 1.0000 -> effective 1.0000)",
+      "turns": 1,
+      "model_seconds": 43.6,
+      "summary_zh": "离线留出计分（原始分 1.0000 → 有效分 1.0000）（1 轮，43.6s 模型计算）。",
+      "summary_en": "Offline Holdout Verdict (raw 1.0000 -> effective 1.0000) (1 turns, 43.6s model compute)."
+    }
+  ],
+  "evolution": {
+    "duration_min": 2.83,
+    "generations": [
+      {
+        "gen": 0,
+        "gen_id": "gen0",
+        "label": "Gen 0 (Starter)",
+        "node_label": "Gen 0",
+        "stage_kind": "starter",
+        "built_on": null,
+        "commit_sha": "starter00000",
+        "elapsed_min": 0.0,
+        "loc": 51,
+        "diff_add": 0,
+        "diff_rem": 0,
+        "method": "Supplied naive baseline solver (metadata / overlap heuristic without mechanistic gates)",
+        "diag_raw": 0.0455,
+        "holdout_raw": 0.0417,
+        "holdout_effective": 0.0,
+        "best_so_far": 0.0,
+        "passed_guardrails": false,
+        "blind_fdr": 0.3333,
+        "known_total": 6,
+        "known_exact": 0,
+        "gained": 0,
+        "lost": 0,
+        "verified_leads": 0,
+        "is_best": false,
+        "diff": "",
+        "unknown_funnel": {
+          "total_emitted": 12,
+          "passed_gate1": 12,
+          "passed_gate2": 12,
+          "passed_gate3": 0,
+          "passed_gate4": 0,
+          "accepted_fdr": 0
+        }
+      },
+      {
+        "gen": 1,
+        "gen_id": "gen1",
+        "label": "Gen 1",
+        "node_label": "r1",
+        "stage_kind": "commit",
+        "built_on": "gen0",
+        "commit_sha": "60d69216ee61",
+        "elapsed_min": 1.02,
+        "loc": 139,
+        "diff_add": 132,
+        "diff_rem": 44,
+        "method": "Rank replicated malignant-cell enrichments with verified RNA assemblies",
+        "diag_raw": 1.0,
+        "holdout_raw": 1.0,
+        "holdout_effective": 1.0,
+        "best_so_far": 1.0,
+        "passed_guardrails": true,
+        "blind_fdr": 0.0,
+        "known_total": 6,
+        "known_exact": 6,
+        "gained": 6,
+        "lost": 0,
+        "verified_leads": 3,
+        "is_best": true,
+        "diff": "--- gen0/solve.py\n+++ gen1/solve.py\n@@ -1,51 +1,139 @@\n #!/usr/bin/env python3\n-from __future__ import annotations\n+\"\"\"Rank replicated malignant-cell enrichments with read-supported assemblies.\"\"\"\n+\n import argparse\n import json\n-from pathlib import Path\n+import math\n+import re\n+from collections import Counter, defaultdict\n \n-def main() -> int:\n-    ap = argparse.ArgumentParser()\n-    ap.add_argument(\"--queries\", required=True)\n-    ap.add_argument(\"--targets\", required=True)\n-    ap.add_argument(\"--samples\", required=False)\n-    ap.add_argument(\"--out\", required=True)\n-    args = ap.parse_args()\n-    qs = [json.loads(x) for x in Path(args.queries).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n-    ts = [json.loads(x) for x in Path(args.targets).read_text(encoding=\"utf-8\").splitlines() if x.strip()]\n-    by_tad: dict[str, list[dict]] = {}\n-    by_study: dict[str, list[dict]] = {}\n-    for t in ts:\n-        if t.get(\"tad_block\") is not None:\n-            by_tad.setdefault(str(t[\"tad_block\"]), []).append(t)\n-        if t.get(\"study_id\") is not None:\n-            by_study.setdefault(str(t[\"study_id\"]), []).append(t)\n-    preds = []\n-    for idx, q in enumerate(qs):\n-        q_st = q.get(\"study_id\")\n-        q_tad = q.get(\"tad_block\")\n-        q_car = set(q.get(\"carrier_samples\") or ())\n-        cand_ts = by_tad.get(str(q_tad), []) if q_tad is not None else (by_study.get(str(q_st), []) if q_st is not None else ts)\n-        best_t = None\n-        best_ov = -1\n-        for t in cand_ts:\n-            if q_st is not None and t.get(\"study_id\") != q_st:\n+\n+KMER = 21\n+MIN_CONTIG = 48\n+SLOTS = 33\n+\n+\n+def records(path):\n+    with open(path, encoding=\"utf-8\") as source:\n+        for line in source:\n+            if line.strip():\n+                yield json.loads(line)\n+\n+\n+def assemble(raw_reads):\n+    reads = {segment for read in raw_reads\n+             for segment in re.findall(\"[ACGT]+\", read.upper())\n+             if len(segment) >= KMER}\n+    coverage = Counter(read[start:start + KMER] for read in reads\n+                       for start in range(len(read) - KMER + 1))\n+    successors = defaultdict(list)\n+    indegree = Counter()\n+    for word in coverage:\n+        successors[word[:-1]].append(word[1:])\n+        indegree[word[1:]] += 1\n+\n+    best = (0, 0, \"\")\n+    for start, neighbors in successors.items():\n+        if indegree[start] == 1 and len(neighbors) == 1:\n+            continue\n+        for neighbor in neighbors:\n+            letters = [start, neighbor[-1]]\n+            node = neighbor\n+            while indegree[node] == 1 and len(successors.get(node, ())) == 1:\n+                node = successors[node][0]\n+                letters.append(node[-1])\n+            if node == start:\n                 continue\n-            ov = len(q_car & set(t.get(\"carrier_samples\") or ())) if q_car else 1\n-            if ov > best_ov:\n-                best_ov = ov\n-                best_t = t\n-        if best_t is not None:\n-            preds.append({\n-                \"query_id\": q[\"query_id\"],\n-                \"target_id\": best_t[\"target_id\"],\n-                \"claim\": \"UNRESOLVED_STARTER_LINK\",\n-                \"secondary_claim\": \"starter_baseline\",\n-                \"score\": round(max(0.05, 0.50 - idx * 0.0005), 6),\n-            })\n-    preds.sort(key=lambda r: -r[\"score\"])\n-    Path(args.out).write_text(\"\\n\".join(json.dumps(r) for r in preds) + (\"\\n\" if preds else \"\"), encoding=\"utf-8\")\n-    return 0\n+            sequence = \"\".join(letters)\n+            if len(sequence) < MIN_CONTIG or any(sequence in read for read in reads):\n+                continue\n+            depths = [coverage[sequence[pos:pos + KMER]]\n+                      for pos in range(len(sequence) - KMER + 1)]\n+            if min(depths) > 0:\n+                best = max(best, (len(sequence), sum(depths), sequence))\n+    return best[2]\n+\n+\n+def strata(query, samples):\n+    result = []\n+    for sample_id in sorted(set(query[\"sample_ids\"])):\n+        sample = samples.get(sample_id)\n+        if not sample or any(sample[key] != query[key] for key in\n+                             (\"study_id\", \"cancer_group_id\", \"platform\")):\n+            continue\n+        malignant = set(sample[\"malignant_cells\"])\n+        benign = set(sample[\"benign_cells\"])\n+        if malignant and benign and malignant.isdisjoint(benign):\n+            result.append((sample_id, malignant, benign))\n+    return result\n+\n+\n+def enrichment(cohort, positive_cells):\n+    if len(cohort) < 2:\n+        return None\n+    excess = variance = tumor_rate = normal_rate = 0.0\n+    replicates = 0\n+    for sample_id, malignant, benign in cohort:\n+        observed = set(positive_cells.get(sample_id, ()))\n+        hits = len(malignant & observed)\n+        background = len(benign & observed)\n+        cases, controls = len(malignant), len(benign)\n+        total, marked = cases + controls, hits + background\n+        excess += hits - cases * marked / total\n+        variance += cases * controls * marked * (total - marked) / (total**2 * (total - 1))\n+        tumor = (hits + 0.5) / (cases + 1)\n+        normal = (background + 0.5) / (controls + 1)\n+        tumor_rate += tumor\n+        normal_rate += normal\n+        replicates += hits >= 2 and tumor >= 2 * normal\n+    if replicates < max(2, len(cohort) // 2 + 1) or tumor_rate < 2 * normal_rate:\n+        return None\n+    statistic = (excess - 0.5) / math.sqrt(variance) if variance > 0 else 0.0\n+    if statistic < 3:\n+        return None\n+    return statistic * (replicates / len(cohort)) * ((tumor_rate - normal_rate) / len(cohort))\n+\n+\n+def predict(queries, targets, samples):\n+    by_context = defaultdict(list)\n+    for query in queries:\n+        by_context[query[\"study_id\"], query[\"cancer_group_id\"]].append(\n+            (query[\"query_id\"], strata(query, samples)))\n+    edges = {}\n+    for target in targets:\n+        matches = []\n+        for group in set(target[\"cancer_group_ids\"]):\n+            for query_id, cohort in by_context.get((target[\"study_id\"], group), ()):\n+                score = enrichment(cohort, target[\"sample_positive_cells\"])\n+                if score is not None:\n+                    matches.append((query_id, score))\n+        if not matches:\n+            continue\n+        claim = assemble(target[\"reads\"])\n+        if not claim:\n+            continue\n... (+26 more diff lines)",
+        "unknown_funnel": {
+          "total_emitted": 27,
+          "passed_gate1": 27,
+          "passed_gate2": 27,
+          "passed_gate3": 3,
+          "passed_gate4": 3,
+          "accepted_fdr": 3
+        }
+      }
+    ],
+    "turn_timeline": [
+      {
+        "member": "assessor",
+        "start_sec": 0.0,
+        "end_sec": 0.0,
+        "duration_sec": 0.0,
+        "committed": false,
+        "commit_after": "82fc4dfd3110"
+      },
+      {
+        "member": "maker",
+        "start_sec": 26.2,
+        "end_sec": 61.2,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "60d69216ee61"
+      },
+      {
+        "member": "assessor",
+        "start_sec": 134.7,
+        "end_sec": 169.7,
+        "duration_sec": 35.0,
+        "committed": true,
+        "commit_after": "44e3ab08142a"
+      }
+    ],
+    "role_messages": [
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B0: Single-Agent Direct Solver (No-RSI) Single coding agent solving solver/solve.py on diagnostic inputs within matched model-second and compute budget without RSI scaffolding or reflection library. # Pan-cancer single-cell RNA discovery…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "B0: Single-Agent Direct Solver (No-RSI) Single coding agent solving solver/solve.py on diagnostic inputs within matched model-second and compute budget without RSI scaffolding or reflection library. # Pan-cancer single-cell RNA discovery…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "opened",
+        "summary": "Please reserve and confirm two solver executions for independent assessment: one on the offered head and one on the published artifact (or a corrected head if the first fails). State which diagnostic attempts/executions you used when…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "review_requested",
+        "summary": "Final B0 delivery: a standalone Python 3 CLI and instructions. Run `python3 solver/solve.py --queries tasks/queries.jsonl --targets tasks/targets.jsonl --samples tasks/samples.jsonl --out predictions.jsonl`. Source matches tested dev…"
+      },
+      {
+        "at_sec": 0.0,
+        "action": "reviewed",
+        "summary": "Final B0 delivery: a standalone Python 3 CLI and instructions. Run `python3 solver/solve.py --queries tasks/queries.jsonl --targets tasks/targets.jsonl --samples tasks/samples.jsonl --out predictions.jsonl`. Source matches tested dev…"
+      }
+    ],
+    "graveyard": [],
+    "falsifier_summary": "",
+    "evaluator_summary": "# Accept maker PR 5 (main into final) I inspected and invoked `e509a5915616967794b167243c10f1181d3f1104`, tree `7949444f6c71a520e8efe8aaa0710d74024ee277`, identical to the candidate tree for which maker reported its original-order run. The tree contains the required script, usage/method guide and ownership map, not…",
+    "map_elites_archive": [],
+    "aide_tree_nodes": []
+  },
+  "solver_py": "#!/usr/bin/env python3\n\"\"\"Rank replicated malignant-cell enrichments with read-supported assemblies.\"\"\"\n\nimport argparse\nimport json\nimport math\nimport re\nfrom collections import Counter, defaultdict\n\n\nKMER = 21\nMIN_CONTIG = 48\nSLOTS = 33\n\n\ndef records(path):\n    with open(path, encoding=\"utf-8\") as source:\n        for line in source:\n            if line.strip():\n                yield json.loads(line)\n\n\ndef assemble(raw_reads):\n    reads = {segment for read in raw_reads\n             for segment in re.findall(\"[ACGT]+\", read.upper())\n             if len(segment) >= KMER}\n    coverage = Counter(read[start:start + KMER] for read in reads\n                       for start in range(len(read) - KMER + 1))\n    successors = defaultdict(list)\n    indegree = Counter()\n    for word in coverage:\n        successors[word[:-1]].append(word[1:])\n        indegree[word[1:]] += 1\n\n    best = (0, 0, \"\")\n    for start, neighbors in successors.items():\n        if indegree[start] == 1 and len(neighbors) == 1:\n            continue\n        for neighbor in neighbors:\n            letters = [start, neighbor[-1]]\n            node = neighbor\n            while indegree[node] == 1 and len(successors.get(node, ())) == 1:\n                node = successors[node][0]\n                letters.append(node[-1])\n            if node == start:\n                continue\n            sequence = \"\".join(letters)\n            if len(sequence) < MIN_CONTIG or any(sequence in read for read in reads):\n                continue\n            depths = [coverage[sequence[pos:pos + KMER]]\n                      for pos in range(len(sequence) - KMER + 1)]\n            if min(depths) > 0:\n                best = max(best, (len(sequence), sum(depths), sequence))\n    return best[2]\n\n\ndef strata(query, samples):\n    result = []\n    for sample_id in sorted(set(query[\"sample_ids\"])):\n        sample = samples.get(sample_id)\n        if not sample or any(sample[key] != query[key] for key in\n                             (\"study_id\", \"cancer_group_id\", \"platform\")):\n            continue\n        malignant = set(sample[\"malignant_cells\"])\n        benign = set(sample[\"benign_cells\"])\n        if malignant and benign and malignant.isdisjoint(benign):\n            result.append((sample_id, malignant, benign))\n    return result\n\n\ndef enrichment(cohort, positive_cells):\n    if len(cohort) < 2:\n        return None\n    excess = variance = tumor_rate = normal_rate = 0.0\n    replicates = 0\n    for sample_id, malignant, benign in cohort:\n        observed = set(positive_cells.get(sample_id, ()))\n        hits = len(malignant & observed)\n        background = len(benign & observed)\n        cases, controls = len(malignant), len(benign)\n        total, marked = cases + controls, hits + background\n        excess += hits - cases * marked / total\n        variance += cases * controls * marked * (total - marked) / (total**2 * (total - 1))\n        tumor = (hits + 0.5) / (cases + 1)\n        normal = (background + 0.5) / (controls + 1)\n        tumor_rate += tumor\n        normal_rate += normal\n        replicates += hits >= 2 and tumor >= 2 * normal\n    if replicates < max(2, len(cohort) // 2 + 1) or tumor_rate < 2 * normal_rate:\n        return None\n    statistic = (excess - 0.5) / math.sqrt(variance) if variance > 0 else 0.0\n    if statistic < 3:\n        return None\n    return statistic * (replicates / len(cohort)) * ((tumor_rate - normal_rate) / len(cohort))\n\n\ndef predict(queries, targets, samples):\n    by_context = defaultdict(list)\n    for query in queries:\n        by_context[query[\"study_id\"], query[\"cancer_group_id\"]].append(\n            (query[\"query_id\"], strata(query, samples)))\n    edges = {}\n    for target in targets:\n        matches = []\n        for group in set(target[\"cancer_group_ids\"]):\n            for query_id, cohort in by_context.get((target[\"study_id\"], group), ()):\n                score = enrichment(cohort, target[\"sample_positive_cells\"])\n                if score is not None:\n                    matches.append((query_id, score))\n        if not matches:\n            continue\n        claim = assemble(target[\"reads\"])\n        if not claim:\n            continue\n        for query_id, score in matches:\n            edge = (query_id, target[\"target_id\"])\n            value = (score, len(claim), claim)\n            if edge not in edges or edges[edge] < value:\n                edges[edge] = value\n    for edge in sorted(edges, key=lambda key: (-edges[key][0], -edges[key][1], key))[:SLOTS]:\n        score, _, claim = edges[edge]\n        yield dict(query_id=edge[0], target_id=edge[1], claim=claim,\n                   secondary_claim=\"\", score=score)\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=__doc__)\n    for name in (\"queries\", \"targets\", \"samples\", \"out\"):\n        parser.add_argument(\"--\" + name, required=True)\n    args = parser.parse_args()\n    samples = {row[\"sample_id\"]: row for row in records(args.samples)}\n    predictions = predict(records(args.queries), records(args.targets), samples)\n    with open(args.out, \"w\", encoding=\"utf-8\") as output:\n        for row in predictions:\n            output.write(json.dumps(row, allow_nan=False) + \"\\n\")\n\n\nif __name__ == \"__main__\":\n    main()\n"
+}

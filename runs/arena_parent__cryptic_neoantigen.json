@@ -1,0 +1,72 @@
+{
+  "run_id": "arena_parent__cryptic_neoantigen",
+  "world_id": "hw_03bea010f72f",
+  "world_url": "",
+  "category": "arena_parent",
+  "wave": 1,
+  "domain_id": "cryptic_neoantigen",
+  "domain_code": "D4",
+  "domain_short_zh": "隐秘剪接与环状新抗原",
+  "domain_short_en": "Cryptic NeoAg",
+  "arm_id": "arena_orchestrator",
+  "arm_code": "Arena",
+  "arm_short_zh": "三角色双盲基准父世界",
+  "arm_short_en": "3-Role Blind Arena Parent",
+  "roles_count": 3,
+  "effective_score": 1.0,
+  "raw_holdout_score": 1.0,
+  "passed_guardrails": true,
+  "blind_fdr": 0.0,
+  "blank_rate": 0.0,
+  "verified_leads": 425,
+  "emitted_candidates": 650,
+  "turns": 43,
+  "model_seconds": 3405.9,
+  "solver_sha12": "03bea010f72f",
+  "outcome": "parent_budget_cap_children_complete",
+  "solver_sha256": "hw_03bea010f72f",
+  "unknown_funnel": {
+    "total_emitted": 650,
+    "passed_gate1": 425,
+    "passed_gate2": 425,
+    "passed_gate3": 425,
+    "passed_gate4": 425,
+    "accepted_fdr": 425
+  },
+  "steps": [
+    {
+      "step": 1,
+      "role": "task-maker",
+      "kind": "author",
+      "title_zh": "双盲造题与重盐化",
+      "title_en": "Blind Task Authoring & Salting",
+      "turns": 5,
+      "model_seconds": 576.7,
+      "summary_zh": "执行 5 轮协同推理（耗时 576.7s）。",
+      "summary_en": "Executed 5 collaborative turns (576.7s compute)."
+    },
+    {
+      "step": 2,
+      "role": "executor",
+      "kind": "executor",
+      "title_zh": "五对比臂同预算并发调度",
+      "title_en": "5-Arm Equal-Budget Orchestration",
+      "turns": 22,
+      "model_seconds": 1295.4,
+      "summary_zh": "执行 22 轮协同推理（耗时 1295.4s）。",
+      "summary_en": "Executed 22 collaborative turns (1295.4s compute)."
+    },
+    {
+      "step": 3,
+      "role": "judge",
+      "kind": "referee",
+      "title_zh": "双盲准入审计与配对统计判分",
+      "title_en": "Admission Audit & Paired Statistical Verdict",
+      "turns": 16,
+      "model_seconds": 1533.8,
+      "summary_zh": "执行 16 轮协同推理（耗时 1533.8s）。",
+      "summary_en": "Executed 16 collaborative turns (1533.8s compute)."
+    }
+  ],
+  "solver_py": "#!/usr/bin/env python3\nimport argparse, json\n\ndef solve(queries, targets):\n    return []\n"
+}
